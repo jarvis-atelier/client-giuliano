@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Admin · Email log — {{ BRAND_NAME }}{% endblock %}
+
+{% block content %}
+<section class="spring-in">
+  <header class="page-head row row--between">
+    <div>
+      <h1 class="title-1">Email log</h1>
+      <p class="label-secondary">{{ result.total }} envío(s) registrado(s).</p>
+    </div>
+  </header>
+
+  <nav class="tracking-filters" aria-label="Filtrar por estado">
+    <a class="chip {% if not status %}chip--active{% endif %}" href="{{ url_for('admin.email_log') }}">Todos</a>
+    <a class="chip {% if status == 'sent' %}chip--active{% endif %}" href="{{ url_for('admin.email_log', status='sent') }}">Enviados</a>
+    <a class="chip {% if status == 'failed' %}chip--active{% endif %}" href="{{ url_for('admin.email_log', status='failed') }}">Fallidos</a>
+    <a class="chip {% if status == 'skipped' %}chip--active{% endif %}" href="{{ url_for('admin.email_log', status='skipped') }}">Omitidos</a>
+  </nav>
+
+  {% if not result.entries %}
+    <div class="admin-empty"><p>Sin envíos en esta vista.</p></div>
+  {% else %}
+    <div class="admin-table-wrap">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>Fecha</th>
+            <th>Evento</th>
+            <th>Destinatario</th>
+            <th>Asunto</th>
+            <th>Estado</th>
+            <th>Error</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for e in result.entries %}
+            <tr>
+              <td>{{ e.created_at.strftime('%d/%m/%Y %H:%M') }}</td>
+              <td><code style="font-size:var(--fs-caption);">{{ e.event_type }}</code></td>
+              <td>{{ e.recipient_email }}</td>
+              <td>{{ e.subject }}</td>
+              <td><span class="adm-badge adm-badge--{{ 'approved' if e.status.value == 'sent' else 'rejected' if e.status.value == 'failed' else 'pending' }}">{{ e.status.value }}</span></td>
+              <td><small class="text-footnote label-tertiary">{{ (e.error or '')[:80] }}</small></td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    {% if result.pages > 1 %}
+      <nav class="row row--center" style="margin-top:var(--space-4);gap:var(--space-3);">
+        {% if result.has_prev %}<a class="btn btn--ghost btn--sm" href="?page={{ result.page - 1 }}{% if status %}&status={{ status }}{% endif %}">Anterior</a>{% endif %}
+        <span class="label-secondary">Página {{ result.page }} de {{ result.pages }}</span>
+        {% if result.has_next %}<a class="btn btn--ghost btn--sm" href="?page={{ result.page + 1 }}{% if status %}&status={{ status }}{% endif %}">Siguiente</a>{% endif %}
+      </nav>
+    {% endif %}
+  {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,10 @@
+¡Bienvenido a {{ BRAND_NAME }}, {{ user.email }}!
+
+Gracias por sumarte. Ya podés cargar tu vehículo, pedir cotizaciones a talleres
+cercanos y comprar repuestos a tiendas verificadas — todo en un solo lugar.
+
+Empezá ahora: {{ url_for('core.index', _external=True) }}
+
+Si tenés dudas, respondé este email — leemos todos los mensajes.
+
+— Equipo {{ BRAND_NAME }}

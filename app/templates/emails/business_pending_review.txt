@@ -1,0 +1,10 @@
+Hola {{ user.email }},
+
+Recibimos tu registro como negocio en AutoBit. Estamos validando tus datos
+manualmente — te avisaremos por email apenas la cuenta sea aprobada.
+
+Mientras tanto no podrás iniciar sesión.
+
+Gracias por sumarte.
+
+— Equipo AutoBit

@@ -1,0 +1,144 @@
+{% set is_admin = current_user.is_authenticated and current_user.role and current_user.role.value == 'admin' %}
+<!doctype html>
+<html lang="es-PE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#8E1F2A" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0B0B0E" media="(prefers-color-scheme: dark)">
+  <title>{% block title %}{{ BRAND_NAME }}{% endblock %}</title>
+
+  <link rel="manifest" href="{{ url_for('static', filename='manifest.webmanifest') }}">
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='img/favicon.svg') }}">
+
+  <link rel="stylesheet" href="{{ url_for('static', v=ASSET_VERSION, filename='css/tokens.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', v=ASSET_VERSION, filename='css/base.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', v=ASSET_VERSION, filename='css/layout.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', v=ASSET_VERSION, filename='css/components.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', v=ASSET_VERSION, filename='css/modules/auth.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', v=ASSET_VERSION, filename='css/modules/vehicles.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', v=ASSET_VERSION, filename='css/modules/workshops.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', v=ASSET_VERSION, filename='css/modules/quotes.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', v=ASSET_VERSION, filename='css/modules/order_success.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', v=ASSET_VERSION, filename='css/modules/parts.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', v=ASSET_VERSION, filename='css/modules/checkout.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', v=ASSET_VERSION, filename='css/modules/tracking.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', v=ASSET_VERSION, filename='css/modules/admin.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', v=ASSET_VERSION, filename='css/modules/landing.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', v=ASSET_VERSION, filename='css/modules/polish.css') }}">
+
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (t === 'dark' || t === 'light') {
+          document.documentElement.setAttribute('data-theme', t);
+        }
+      } catch (_) {}
+    })();
+  </script>
+
+  {% block head_extra %}{% endblock %}
+
+  {% if is_admin %}
+  <style>
+    /* INLINE FORCE-LAYOUT for admin — guarantees grid even if cascade fails */
+    body.app-shell[data-role="admin"] {
+      display: grid !important;
+      grid-template-columns: 240px minmax(0, 1fr) !important;
+      grid-template-rows: auto !important;
+      grid-template-areas: "sidebar main" !important;
+      align-items: stretch !important;
+      min-height: 100vh !important;
+    }
+    body.app-shell[data-role="admin"] > .admin-sidebar {
+      grid-area: sidebar !important;
+      position: sticky !important;
+      top: 0 !important;
+      width: 240px !important;
+      height: auto !important;
+      max-height: 100vh !important;
+      overflow-y: auto !important;
+      align-self: start !important;
+    }
+    body.app-shell[data-role="admin"] > .app-main {
+      grid-area: main !important;
+      max-width: none !important;
+      width: auto !important;
+      margin: 0 !important;
+      padding: 24px !important;
+      padding-bottom: 24px !important;
+    }
+    @media (max-width: 600px) {
+      body.app-shell[data-role="admin"] {
+        display: block !important;
+      }
+      body.app-shell[data-role="admin"] > .admin-sidebar {
+        position: fixed !important;
+        top: 0; left: 0; bottom: 0;
+        transform: translateX(-100%);
+        z-index: 1000;
+      }
+      body.app-shell[data-role="admin"] > .admin-sidebar.is-open { transform: translateX(0); }
+      body.app-shell[data-role="admin"] > .app-main {
+        padding-top: 64px !important;
+      }
+    }
+
+    /* Floating "hamburger" button — visible ONLY in mobile for admin role.
+       Opens the drawer that holds nav + theme toggle + logout. */
+    .admin-drawer-fab {
+      display: none;
+      position: fixed;
+      top: 12px;
+      left: 12px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--brand-red, #8E1F2A);
+      color: #fff;
+      border: none;
+      box-shadow: 0 6px 16px rgba(142, 31, 42, 0.32);
+      z-index: 999;
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+    }
+    .admin-drawer-fab svg { display: block; }
+    @media (max-width: 600px) {
+      body.app-shell[data-role="admin"] .admin-drawer-fab {
+        display: flex !important;
+      }
+    }
+  </style>
+  {% endif %}
+
+{% set is_admin = current_user.is_authenticated and current_user.role and current_user.role.value == 'admin' %}
+<body class="app-shell" data-role="{{ current_user.role.value if current_user.is_authenticated and current_user.role else 'guest' }}">
+  <a href="#main" class="skip-to-main">Saltar al contenido principal</a>
+  {% if is_admin %}
+    <button type="button" class="admin-drawer-fab" data-action="admin-drawer-open" aria-label="Abrir menú admin">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    {% include "partials/_admin_sidebar.html" %}
+  {% else %}
+    {% include "partials/_header.html" %}
+  {% endif %}
+
+  <main class="app-main" id="main">
+    {% include "partials/_flash.html" %}
+    {% block content %}{% endblock %}
+  </main>
+
+  {% if not is_admin %}
+    {% include "partials/_bottom_nav.html" %}
+  {% endif %}
+
+  {% include "partials/_confirm_modal.html" %}
+
+  <script src="{{ url_for('static', filename='js/htmx.min.js') }}" defer></script>
+  <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+  <script src="{{ url_for('static', filename='js/confirm_modal.js') }}" defer></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

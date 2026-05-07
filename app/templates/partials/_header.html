@@ -1,0 +1,38 @@
+{% set role = current_user.role.value if current_user.is_authenticated and current_user.role else None %}
+<header class="app-header">
+  {% if role == 'admin' %}
+    <button type="button" class="icon-btn admin-drawer-toggle" data-action="admin-drawer-open" aria-label="Abrir menú">
+      {% include "icons/filter.svg" ignore missing %}
+    </button>
+  {% endif %}
+
+  <a class="app-header__logo" href="{{ url_for('core.index') }}">
+    <span class="app-header__logo-mark">A</span>
+    <span class="hide-mobile">{{ BRAND_NAME }}</span>
+  </a>
+
+  {% if current_user.is_authenticated and role %}
+    <span class="app-header__role-badge" data-role="{{ role }}">{{ role }}</span>
+  {% endif %}
+
+  <div class="app-header__actions">
+    <button type="button" class="icon-btn" data-action="theme-toggle" aria-label="Cambiar tema">
+      <span class="theme-toggle__icon theme-toggle__icon--light" aria-hidden="true">
+        {% include "icons/sun.svg" ignore missing %}
+      </span>
+      <span class="theme-toggle__icon theme-toggle__icon--dark" aria-hidden="true">
+        {% include "icons/moon.svg" ignore missing %}
+      </span>
+    </button>
+    {% if current_user.is_authenticated %}
+      <form method="post" action="{{ url_for('auth.logout') }}" class="header-logout-form">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button type="submit" class="icon-btn" aria-label="Cerrar sesión">
+          {% include "icons/log-out.svg" ignore missing %}
+        </button>
+      </form>
+    {% else %}
+      <a class="btn btn--ghost" href="{{ url_for('auth.login') }}">Ingresar</a>
+    {% endif %}
+  </div>
+</header>

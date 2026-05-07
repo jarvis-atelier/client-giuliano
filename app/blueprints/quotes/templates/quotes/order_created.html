@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+
+{% block title %}Pedido #{{ order.id }} · {{ BRAND_NAME }}{% endblock %}
+
+{% block content %}
+<section class="order-success container">
+  <div class="order-success__hero spring-in">
+    <div class="order-success__check" aria-hidden="true">
+      {% include "icons/check.svg" ignore missing %}
+    </div>
+    <h1 class="title-1">Pedido #{{ order.id }}</h1>
+    <p class="label-secondary">
+      Aceptaste la cotización. Antes de pagar podés agregar repuestos sugeridos por el taller.
+    </p>
+
+    <dl class="order-success__summary">
+      <div>
+        <dt>Total</dt>
+        <dd>{{ order.total|currency_pen }}</dd>
+      </div>
+      <div>
+        <dt>Estado</dt>
+        <dd>{{ order.status.value }}</dd>
+      </div>
+    </dl>
+  </div>
+
+  <section class="order-items card">
+    <h2 class="title-3">Items del pedido</h2>
+    <ul class="order-items__list">
+      {% for item in order.items %}
+        <li class="order-items__row">
+          <div class="order-items__info">
+            <strong>{{ item.descripcion }}</strong>
+            <span class="label-tertiary">x{{ item.qty }}</span>
+          </div>
+          <div class="order-items__sub">
+            {{ item.subtotal|currency_pen }}
+            {% if item.type.value == 'part' %}
+              <form method="post"
+                    action="{{ url_for('parts.remove_item', order_id=order.id, item_id=item.id) }}"
+                    style="display:inline">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button type="submit" class="btn btn--ghost btn--sm btn--danger" aria-label="Quitar repuesto">×</button>
+              </form>
+            {% endif %}
+          </div>
+        </li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  {% if suggested_parts %}
+    <section class="order-suggested">
+      <h2 class="title-3">Repuestos sugeridos por el taller</h2>
+      <p class="label-secondary">Buscá proveedores y agregá los que necesites a este pedido.</p>
+      <ul class="order-suggested__list">
+        {% for s in suggested_parts %}
+          <li class="order-suggested__row">
+            <div>
+              <strong>{{ s.nombre }}</strong>
+              {% if s.cantidad %} <span class="label-tertiary">x{{ s.cantidad }}</span>{% endif %}
+            </div>
+            <a class="btn btn--ghost btn--sm"
+               href="{{ url_for('parts.search', q=s.nombre) }}?order_id={{ order.id }}">
+              Buscar proveedores
+            </a>
+          </li>
+        {% endfor %}
+      </ul>
+    </section>
+  {% endif %}
+
+  <div class="row form-actions">
+    <a class="btn btn--brand btn--lg" href="{{ url_for('checkout.review', order_id=order.id) }}">
+      Continuar al pago
+    </a>
+    <a class="btn btn--ghost" href="{{ url_for('parts.search', order_id=order.id) }}">Buscar más repuestos</a>
+    <a class="btn btn--ghost" href="{{ url_for('quotes.index') }}">Volver a mis cotizaciones</a>
+  </div>
+  <p class="text-footnote label-tertiary">
+    PMV: el pago es simulado para validación. La pasarela real se integra en producción.
+  </p>
+</section>
+{% endblock %}

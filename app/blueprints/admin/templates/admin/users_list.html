@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% block title %}Admin · Usuarios — {{ BRAND_NAME }}{% endblock %}
+
+{% block content %}
+<section class="spring-in">
+  <header class="page-head row row--between">
+    <div>
+      <h1 class="title-1">Usuarios</h1>
+      <p class="label-secondary">{{ result.total }} cuenta(s) coincidente(s).</p>
+    </div>
+  </header>
+
+  <form class="admin-filter-bar" method="get" action="{{ url_for('admin.users_list') }}">
+    <div class="form-group">
+      <label class="form-label" for="role">Rol</label>
+      {{ form.role(id="role", class_="select") }}
+    </div>
+    <div class="form-group">
+      <label class="form-label" for="status">Estado</label>
+      {{ form.status(id="status", class_="select") }}
+    </div>
+    <div class="form-group" style="flex: 2 1 240px;">
+      <label class="form-label" for="q">Email</label>
+      {{ form.q(id="q", class_="input", placeholder="usuario@correo.com") }}
+    </div>
+    <button type="submit" class="btn btn--brand">Filtrar</button>
+  </form>
+
+  {% if not result.entries %}
+    <div class="admin-empty">
+      <p>Sin resultados con esos filtros.</p>
+    </div>
+  {% else %}
+    <div class="admin-table-wrap">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>Email</th>
+            <th>Rol</th>
+            <th>Estado</th>
+            <th>Verificado</th>
+            <th>Último login</th>
+            <th>Creado</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for u in result.entries %}
+            <tr>
+              <td><strong>{{ u.email }}</strong></td>
+              <td><span class="adm-badge">{{ u.role.value }}</span></td>
+              <td><span class="adm-badge adm-badge--{{ u.status.value }}">{{ u.status.value|replace('_',' ') }}</span></td>
+              <td>{{ 'Sí' if u.email_verified else 'No' }}</td>
+              <td>{{ u.last_login_at.strftime('%d/%m/%Y %H:%M') if u.last_login_at else '—' }}</td>
+              <td>{{ u.created_at.strftime('%d/%m/%Y') }}</td>
+              <td class="row-actions">
+                <a class="btn btn--ghost btn--sm" href="{{ url_for('admin.users_detail', user_id=u.id) }}">Ver</a>
+                {% if u.status.value != 'suspended' and u.id != current_user.id %}
+                  <form method="post" action="{{ url_for('admin.users_suspend', user_id=u.id) }}" style="display:inline;">
+                    {{ action_form.hidden_tag() }}
+                    <button type="submit" class="btn btn--ghost btn--sm" data-confirm="¿Suspender {{ u.email }}? No podrá iniciar sesión.">Suspender</button>
+                  </form>
+                {% elif u.status.value == 'suspended' %}
+                  <form method="post" action="{{ url_for('admin.users_activate', user_id=u.id) }}" style="display:inline;">
+                    {{ action_form.hidden_tag() }}
+                    <button type="submit" class="btn btn--brand btn--sm">Activar</button>
+                  </form>
+                {% endif %}
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    {% if result.pages > 1 %}
+      <nav class="row row--center" style="margin-top:var(--space-4);gap:var(--space-3);">
+        {% if result.has_prev %}<a class="btn btn--ghost btn--sm" href="?page={{ result.page - 1 }}{% if role %}&role={{ role }}{% endif %}{% if status %}&status={{ status }}{% endif %}{% if q %}&q={{ q }}{% endif %}">Anterior</a>{% endif %}
+        <span class="label-secondary">Página {{ result.page }} de {{ result.pages }}</span>
+        {% if result.has_next %}<a class="btn btn--ghost btn--sm" href="?page={{ result.page + 1 }}{% if role %}&role={{ role }}{% endif %}{% if status %}&status={{ status }}{% endif %}{% if q %}&q={{ q }}{% endif %}">Siguiente</a>{% endif %}
+      </nav>
+    {% endif %}
+  {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block title %}Admin · Transacciones — {{ BRAND_NAME }}{% endblock %}
+
+{% block content %}
+<section class="spring-in">
+  <header class="page-head row row--between">
+    <div>
+      <h1 class="title-1">Transacciones</h1>
+      <p class="label-secondary">{{ result.total }} transacción(es) coincidente(s).</p>
+    </div>
+  </header>
+
+  <div class="admin-summary-bar">
+    <div class="admin-summary-bar__item">
+      <span class="admin-summary-bar__label">Total transado</span>
+      <span class="admin-summary-bar__value">{{ totals.amount|currency_pen }}</span>
+    </div>
+    <div class="admin-summary-bar__item">
+      <span class="admin-summary-bar__label">Comisión acumulada</span>
+      <span class="admin-summary-bar__value admin-summary-bar__value--brand">{{ totals.comision|currency_pen }}</span>
+    </div>
+    <div class="admin-summary-bar__item">
+      <span class="admin-summary-bar__label">Cantidad</span>
+      <span class="admin-summary-bar__value">{{ result.total }}</span>
+    </div>
+  </div>
+
+  <form class="admin-filter-bar" method="get" action="{{ url_for('admin.transactions_list') }}">
+    <div class="form-group">
+      <label class="form-label" for="status">Estado</label>
+      {{ form.status(id="status", class_="select") }}
+    </div>
+    <div class="form-group">
+      <label class="form-label" for="from_date">Desde</label>
+      {{ form.from_date(id="from_date", class_="input", type="date") }}
+    </div>
+    <div class="form-group">
+      <label class="form-label" for="to_date">Hasta</label>
+      {{ form.to_date(id="to_date", class_="input", type="date") }}
+    </div>
+    <button type="submit" class="btn btn--brand">Filtrar</button>
+  </form>
+
+  {% if not result.entries %}
+    <div class="admin-empty"><p>Sin transacciones registradas.</p></div>
+  {% else %}
+    <div class="admin-table-wrap">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Orden</th>
+            <th>Payment ID</th>
+            <th>Monto</th>
+            <th>Estado</th>
+            <th>Creada</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for tx in result.entries %}
+            <tr>
+              <td>#{{ tx.id }}</td>
+              <td><a href="{{ url_for('tracking.detail', order_id=tx.order_id) }}">#{{ tx.order_id }}</a></td>
+              <td><code style="font-size:var(--fs-caption);">{{ tx.mp_payment_id }}</code></td>
+              <td><strong>{{ tx.monto|currency_pen }}</strong></td>
+              <td><span class="adm-badge adm-badge--{{ 'approved' if tx.status == 'approved' else 'rejected' }}">{{ tx.status }}</span></td>
+              <td>{{ tx.created_at.strftime('%d/%m/%Y %H:%M') }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    {% if result.pages > 1 %}
+      <nav class="row row--center" style="margin-top:var(--space-4);gap:var(--space-3);">
+        {% if result.has_prev %}<a class="btn btn--ghost btn--sm" href="?page={{ result.page - 1 }}">Anterior</a>{% endif %}
+        <span class="label-secondary">Página {{ result.page }} de {{ result.pages }}</span>
+        {% if result.has_next %}<a class="btn btn--ghost btn--sm" href="?page={{ result.page + 1 }}">Siguiente</a>{% endif %}
+      </nav>
+    {% endif %}
+  {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% from "partials/_empty_state.html" import empty_state %}
+
+{% block title %}Mis cotizaciones · {{ BRAND_NAME }}{% endblock %}
+
+{% block content %}
+<section class="page-head row row--between">
+  <div>
+    <h1 class="title-1">Mis cotizaciones</h1>
+    <p class="label-secondary">Seguí el estado de cada solicitud.</p>
+  </div>
+  <a class="btn btn--brand" href="{{ url_for('quotes.new') }}">
+    {% include "icons/plus-circle.svg" ignore missing %}
+    <span>Nueva solicitud</span>
+  </a>
+</section>
+
+{% if draft and draft_vehicle %}
+<aside class="draft-banner spring-in" role="status" aria-live="polite">
+  <div class="draft-banner__icon" aria-hidden="true">
+    {% include "icons/clock.svg" ignore missing %}
+  </div>
+  <div class="draft-banner__body">
+    <h3 class="draft-banner__title">Tenés un pedido a medio cargar</h3>
+    <p class="draft-banner__desc">
+      <strong>{{ draft_vehicle.marca }} {{ draft_vehicle.modelo }} {{ draft_vehicle.anio }}:</strong>
+      {{ draft.descripcion[:120] }}{% if draft.descripcion|length > 120 %}…{% endif %}
+    </p>
+    <p class="text-footnote">Te falta elegir los talleres para enviar el pedido.</p>
+  </div>
+  <div class="draft-banner__actions">
+    <a class="btn btn--brand" href="{{ url_for('quotes.new_step2') }}">
+      Continuar pedido
+    </a>
+    <form method="post" action="{{ url_for('quotes.discard_draft') }}" class="draft-banner__discard" data-confirm="¿Descartar este borrador? Vas a perder lo que cargaste.">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button type="submit" class="btn btn--ghost">Descartar</button>
+    </form>
+  </div>
+</aside>
+{% endif %}
+
+{% if requests %}
+  <ul class="quote-list">
+    {% for qr in requests %}
+      <li class="quote-list__item spring-in">
+        <a class="quote-list__link" href="{{ url_for('quotes.detail', request_id=qr.id) }}">
+          <div class="quote-list__head">
+            <h3 class="quote-list__title">{{ qr.descripcion[:80] }}{% if qr.descripcion|length > 80 %}…{% endif %}</h3>
+            <span class="badge badge--status badge--status-{{ qr.status.value }}">{{ qr.status.value|replace('_', ' ') }}</span>
+          </div>
+          <p class="text-footnote">
+            {{ qr.created_at.strftime('%d/%m/%Y %H:%M') }} · Urgencia {{ qr.urgencia.value }}
+          </p>
+          <div class="quote-list__meta">
+            <span class="badge">{{ qr.quotes|length }} respuesta(s)</span>
+            {% if qr.expires_at %}
+              <span class="badge">Expira {{ qr.expires_at.strftime('%d/%m') }}</span>
+            {% endif %}
+          </div>
+        </a>
+      </li>
+    {% endfor %}
+  </ul>
+{% else %}
+  {{ empty_state(
+      icon='inbox',
+      title='Aún no pediste cotizaciones',
+      body='Cuando pidas una, las respuestas de los talleres aparecen acá.',
+      cta_label='Pedir mi primera cotización',
+      cta_href=url_for('quotes.new'),
+  ) }}
+{% endif %}
+{% endblock %}

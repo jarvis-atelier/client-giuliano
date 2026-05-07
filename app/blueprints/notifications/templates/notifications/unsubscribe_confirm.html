@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}{% if success %}Cancelaste la suscripción{% else %}Enlace inválido{% endif %} — {{ BRAND_NAME }}{% endblock %}
+
+{% block content %}
+<section class="container" style="max-width:560px;padding:var(--space-7) var(--space-4);">
+  {% if success %}
+    <h1 class="title-1">Listo, cancelaste la suscripción</h1>
+    <p class="label-secondary">Ya no vas a recibir emails opcionales de {{ BRAND_NAME }}.
+    Vas a seguir recibiendo solo lo crítico — comprobantes de pago, seguridad de cuenta y aprobaciones.</p>
+    {% if user %}
+      <p style="margin-top:var(--space-4);"><strong>Email:</strong> {{ user.email }}</p>
+    {% endif %}
+  {% else %}
+    <h1 class="title-1">Enlace inválido o vencido</h1>
+    <p class="label-secondary">No pudimos validar este enlace. Si querés cancelar la suscripción,
+    pedinos uno nuevo respondiendo cualquier email reciente nuestro.</p>
+  {% endif %}
+  <p style="margin-top:var(--space-5);">
+    <a class="btn btn--brand" href="{{ url_for('core.index') }}">Volver al inicio</a>
+  </p>
+</section>
+{% endblock %}

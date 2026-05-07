@@ -1,0 +1,149 @@
+{% from "partials/_empty_state.html" import empty_state %}
+<section id="compare-results"
+         class="quote-compare__results spring-in"
+         data-quote-count="{{ quotes|length }}">
+
+  {% if not quotes %}
+    {% if qr.status.value == 'cerrada' %}
+      {{ empty_state(
+          icon='check',
+          title='Esta solicitud ya fue cerrada',
+          body='Volvé al detalle para ver el ganador.',
+      ) }}
+    {% else %}
+      <div class="empty-state">
+        <span class="empty-state__pulse" aria-hidden="true"></span>
+        <h3 class="title-3">Estamos esperando respuestas</h3>
+        <p class="label-secondary">Te avisamos cuando lleguen. La página se actualiza sola cada 30 segundos.</p>
+      </div>
+    {% endif %}
+  {% else %}
+
+    {# Desktop: table layout (≥1024px). Mobile: card stack. Same DOM, swapped via CSS. #}
+    <div class="quote-compare__cards" role="list">
+      {% for q in quotes %}
+        {% set w = workshops_by_id.get(q.workshop_id) %}
+        {% set is_best_price = (metrics.best_quote_id == q.id) %}
+        {% set is_fastest = (metrics.fastest_quote_id == q.id) %}
+        {% set savings = ((metrics.avg_precio - (q.precio_estimado|float)) / metrics.avg_precio * 100) if metrics.avg_precio else 0 %}
+
+        <article class="quote-card spring-in {% if is_best_price %}quote-card--best{% endif %}" role="listitem">
+          <header class="quote-card__head">
+            <div class="quote-card__workshop">
+              {% if w and w.logo_path %}
+                <img class="quote-card__logo" src="{{ url_for('media.serve', path=w.logo_path) }}" alt="">
+              {% else %}
+                <div class="quote-card__logo-placeholder" aria-hidden="true">
+                  {% include "icons/wrench.svg" ignore missing %}
+                </div>
+              {% endif %}
+              <div>
+                <h3 class="quote-card__title">{{ w.nombre if w else 'Taller' }}</h3>
+                <p class="text-footnote label-secondary">
+                  {% if w %}{{ w.barrio or w.ciudad }}{% endif %}
+                </p>
+                <div class="quote-card__rating">
+                  {% if w and w.rating_count > 0 %}
+                    <span class="badge">
+                      {% include "icons/star.svg" ignore missing %}
+                      {{ '%.1f'|format(w.rating_avg|float) }}
+                      <span class="label-tertiary">({{ w.rating_count }})</span>
+                    </span>
+                  {% else %}
+                    <span class="badge">Sin valoraciones</span>
+                  {% endif %}
+                </div>
+              </div>
+            </div>
+            <div class="quote-card__badges">
+              {% if is_best_price %}
+                <span class="badge badge--accent" title="Mejor precio entre las cotizaciones recibidas">Mejor precio</span>
+              {% endif %}
+              {% if is_fastest %}
+                <span class="badge badge--brand">Más rápido</span>
+              {% endif %}
+            </div>
+          </header>
+
+          <dl class="quote-card__rows">
+            <div class="quote-card__row quote-card__row--price">
+              <dt>Precio</dt>
+              <dd>
+                <strong class="quote-card__price">{{ q.precio_estimado|currency_pen }}</strong>
+                {% if savings > 5 %}
+                  <span class="quote-card__savings">Ahorrás {{ (metrics.avg_precio - (q.precio_estimado|float))|currency_pen }} vs promedio</span>
+                {% elif savings < -5 %}
+                  <span class="quote-card__savings quote-card__savings--more">{{ ((q.precio_estimado|float) - metrics.avg_precio)|currency_pen }} sobre el promedio</span>
+                {% endif %}
+              </dd>
+            </div>
+            <div class="quote-card__row">
+              <dt>Tiempo estimado</dt>
+              <dd>{{ q.tiempo_estimado_dias }} día{{ '' if q.tiempo_estimado_dias == 1 else 's' }}</dd>
+            </div>
+            <div class="quote-card__row">
+              <dt>Trabajo</dt>
+              <dd class="quote-card__desc">{{ q.descripcion_trabajo }}</dd>
+            </div>
+            {% if q.repuestos_sugeridos %}
+              <div class="quote-card__row">
+                <dt>Repuestos sugeridos</dt>
+                <dd>
+                  <ul class="quote-card__parts">
+                    {% for p in q.repuestos_sugeridos %}
+                      <li>{{ p.nombre }}{% if p.cantidad and p.cantidad > 1 %} × {{ p.cantidad }}{% endif %}</li>
+                    {% endfor %}
+                  </ul>
+                </dd>
+              </div>
+            {% endif %}
+            {% if q.validity_until %}
+              <div class="quote-card__row">
+                <dt>Validez</dt>
+                <dd>Hasta {{ q.validity_until.strftime('%d/%m %H:%M') }}</dd>
+              </div>
+            {% endif %}
+          </dl>
+
+          {% if qr.status.value == 'abierta' and q.status.value == 'enviada' %}
+            <form class="quote-card__cta"
+                  method="post"
+                  action="{{ url_for('quotes.accept', request_id=qr.id) }}">
+              {{ accept_form.hidden_tag() }}
+              <input type="hidden" name="quote_id" value="{{ q.id }}">
+              <button type="submit"
+                      class="btn btn--brand btn--lg btn--block btn--accept"
+                      data-confirm="¿Aceptar esta cotización? Vamos a notificar al taller y se cierran las otras.">
+                Aceptar y continuar
+              </button>
+            </form>
+          {% else %}
+            <p class="quote-card__cta-locked text-footnote label-tertiary">
+              {% if q.status.value == 'seleccionada' %}Cotización aceptada{% else %}Cotización cerrada{% endif %}
+            </p>
+          {% endif %}
+        </article>
+      {% endfor %}
+    </div>
+
+  {% endif %}
+</section>
+<script>
+  (function () {
+    // Use the styled appConfirm modal (loaded from confirm_modal.js).
+    document.querySelectorAll('form.quote-card__cta button[data-confirm]').forEach(btn => {
+      btn.addEventListener('click', function (e) {
+        if (this.dataset.confirmed === '1') return;
+        e.preventDefault();
+        const self = this;
+        const fn = window.appConfirm || function (msg, ok) { if (window.confirm(msg)) ok(); };
+        fn(self.dataset.confirm, function () {
+          self.dataset.confirmed = '1';
+          self.disabled = true;
+          self.textContent = 'Procesando…';
+          self.form.submit();
+        });
+      });
+    });
+  })();
+</script>

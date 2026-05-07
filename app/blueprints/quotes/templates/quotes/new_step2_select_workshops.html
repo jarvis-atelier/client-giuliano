@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+
+{% block title %}Elegí talleres · {{ BRAND_NAME }}{% endblock %}
+
+{% block content %}
+<section class="form-shell form-shell--wide quote-flow">
+  <header class="form-shell__head">
+    <ol class="quote-flow__steps" aria-label="Pasos">
+      <li class="quote-flow__step quote-flow__step--done">
+        <span class="quote-flow__step-num">1</span>
+        <span>Vehículo y problema</span>
+      </li>
+      <li class="quote-flow__step quote-flow__step--active" aria-current="step">
+        <span class="quote-flow__step-num">2</span>
+        <span>Elegí talleres</span>
+      </li>
+    </ol>
+    <h1 class="title-1">Elegí hasta 5 talleres</h1>
+    <p class="label-secondary">
+      Vamos a enviarles tu solicitud. Cuando respondan, te avisamos por email
+      y vas a poder compararlas en una sola pantalla.
+    </p>
+  </header>
+
+  <form method="post" enctype="multipart/form-data" class="quote-pick">
+    {# Render CSRF only — DO NOT use form.hidden_tag() because it also renders
+       form.targets_csv with empty value, duplicating the input below and making
+       WTForms read the empty one (which fails DataRequired). #}
+    {{ form.csrf_token }}
+    <input type="hidden" name="targets_csv" id="targets-csv" value="{{ pre_selected }}">
+
+    <div class="quote-pick__counter" data-counter>
+      <span data-counter-value>0</span> / 5 seleccionados
+    </div>
+
+    <ol class="quote-pick__list">
+      {% for w in workshops %}
+        <li class="quote-pick__card spring-in" data-workshop-id="{{ w.id }}">
+          <div class="quote-pick__media">
+            {% if w.logo_path %}
+              <img src="{{ url_for('media.serve', path=w.logo_path) }}" alt="">
+            {% else %}
+              <div class="quote-pick__media-placeholder" aria-hidden="true">
+                {% include "icons/wrench.svg" ignore missing %}
+              </div>
+            {% endif %}
+          </div>
+          <div class="quote-pick__body">
+            <h3 class="quote-pick__title">{{ w.nombre }}</h3>
+            <p class="text-footnote">{{ w.barrio or w.ciudad }}</p>
+            <div class="quote-pick__meta">
+              {% if w.rating_count > 0 %}
+                <span class="badge">
+                  {% include "icons/star.svg" ignore missing %}
+                  {{ '%.1f'|format(w.rating_avg|float) }}
+                  <span class="label-tertiary">({{ w.rating_count }})</span>
+                </span>
+              {% else %}
+                <span class="badge">Sin valoraciones</span>
+              {% endif %}
+            </div>
+          </div>
+          <button type="button"
+                  class="btn btn--ghost quote-pick__toggle"
+                  data-toggle-pick="{{ w.id }}">
+            <span data-pick-add>Agregar</span>
+            <span data-pick-remove hidden>Quitar</span>
+          </button>
+        </li>
+      {% endfor %}
+    </ol>
+
+    <div class="row row--between form-actions">
+      <a class="btn btn--ghost" href="{{ url_for('quotes.new') }}">Volver</a>
+      {{ form.submit(class_='btn btn--brand btn--lg', disabled=true, id='quote-submit') }}
+    </div>
+  </form>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  (function () {
+    const csv = document.getElementById('targets-csv');
+    const counterValue = document.querySelector('[data-counter-value]');
+    const submitBtn = document.getElementById('quote-submit');
+    const MAX = 5;
+
+    function getSelected() {
+      return new Set((csv.value || '').split(',').filter(Boolean));
+    }
+    function render() {
+      const selected = getSelected();
+      counterValue.textContent = selected.size;
+      submitBtn.disabled = selected.size === 0;
+      document.querySelectorAll('[data-toggle-pick]').forEach(btn => {
+        const id = btn.dataset.togglePick;
+        const card = btn.closest('.quote-pick__card');
+        const isOn = selected.has(id);
+        card.classList.toggle('quote-pick__card--selected', isOn);
+        btn.querySelector('[data-pick-add]').hidden = isOn;
+        btn.querySelector('[data-pick-remove]').hidden = !isOn;
+        btn.classList.toggle('btn--brand', isOn);
+        btn.classList.toggle('btn--ghost', !isOn);
+        btn.disabled = !isOn && selected.size >= MAX;
+      });
+    }
+    document.querySelectorAll('[data-toggle-pick]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.togglePick;
+        const selected = getSelected();
+        if (selected.has(id)) {
+          selected.delete(id);
+        } else if (selected.size < MAX) {
+          selected.add(id);
+        }
+        csv.value = Array.from(selected).join(',');
+        render();
+      });
+    });
+    render();
+  })();
+</script>
+{% endblock %}

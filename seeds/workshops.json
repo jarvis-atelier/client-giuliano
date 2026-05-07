@@ -1,0 +1,476 @@
+{
+  "_doc": "20 talleres aprobados distribuidos por Lima. Idempotent natural key: slug. Coords aproximadas dentro de cada distrito limeño. Each workshop owner is created as role=taller, status=active, approval_status=approved.",
+  "talleres": [
+    {
+      "owner_email": "taller@taller.com",
+      "slug": "taller-demo",
+      "nombre": "Taller Demo",
+      "direccion": "Av. Larco 1234",
+      "ciudad": "Lima",
+      "barrio": "Miraflores",
+      "lat": -12.1196,
+      "lng": -77.0298,
+      "telefono": "+51 999 000 001",
+      "email": "contacto@tallerdemo.pe",
+      "descripcion": "Taller de demo para login facil.",
+      "rating_avg": 4.7,
+      "rating_count": 12,
+      "services": [
+        "aceite",
+        "frenos",
+        "bateria"
+      ]
+    },
+    {
+      "slug": "taller-mecanico-los-olivos",
+      "nombre": "Taller Mecánico Los Olivos",
+      "owner_email": "olivos@taller.pe",
+      "direccion": "Av. Antúnez de Mayolo 1450",
+      "ciudad": "Lima",
+      "barrio": "Los Olivos",
+      "lat": -11.9898,
+      "lng": -77.0716,
+      "telefono": "+51 985 421 333",
+      "email": "contacto@olivos.pe",
+      "rating_avg": 4.6,
+      "rating_count": 38,
+      "descripcion": "Taller multimarca con 15 años en Los Olivos. Especialistas en mecánica general y diagnóstico computarizado.",
+      "services": [
+        "frenos",
+        "aceite",
+        "diagnostico",
+        "suspension"
+      ]
+    },
+    {
+      "slug": "servitec-surco",
+      "nombre": "Servitec Surco",
+      "owner_email": "surco@servitec.pe",
+      "direccion": "Av. Tomás Marsano 2980",
+      "ciudad": "Lima",
+      "barrio": "Santiago de Surco",
+      "lat": -12.1342,
+      "lng": -76.9967,
+      "telefono": "+51 987 110 220",
+      "email": "ventas@servitec.pe",
+      "rating_avg": 4.7,
+      "rating_count": 52,
+      "descripcion": "Centro de servicio Toyota / Hyundai. Servicio de planchado y pintura propio.",
+      "services": [
+        "frenos",
+        "aceite",
+        "afinamiento",
+        "alineacion"
+      ]
+    },
+    {
+      "slug": "repuestos-servicios-miraflores",
+      "nombre": "Repuestos y Servicios Miraflores",
+      "owner_email": "miraflores@rys.pe",
+      "direccion": "Av. José Pardo 720",
+      "ciudad": "Lima",
+      "barrio": "Miraflores",
+      "lat": -12.1218,
+      "lng": -77.0297,
+      "telefono": "+51 989 332 110",
+      "email": "info@rysmiraflores.pe",
+      "rating_avg": 4.4,
+      "rating_count": 27,
+      "descripcion": "Mecánica express y venta de repuestos OEM. Atención el mismo día para servicios menores.",
+      "services": [
+        "aceite",
+        "bujias",
+        "bateria"
+      ]
+    },
+    {
+      "slug": "automotriz-san-isidro",
+      "nombre": "Automotriz San Isidro",
+      "owner_email": "sanisidro@automotriz.pe",
+      "direccion": "Calle Las Begonias 415",
+      "ciudad": "Lima",
+      "barrio": "San Isidro",
+      "lat": -12.0974,
+      "lng": -77.0367,
+      "telefono": "+51 981 770 552",
+      "email": "atencion@automotrizsi.pe",
+      "rating_avg": 4.8,
+      "rating_count": 64,
+      "descripcion": "Taller premium para vehículos europeos y asiáticos. Garantía escrita en cada servicio.",
+      "services": [
+        "diagnostico",
+        "frenos",
+        "aceite",
+        "suspension",
+        "afinamiento"
+      ]
+    },
+    {
+      "slug": "garage-lince-express",
+      "nombre": "Garage Lince Express",
+      "owner_email": "lince@garage.pe",
+      "direccion": "Av. Petit Thouars 1820",
+      "ciudad": "Lima",
+      "barrio": "Lince",
+      "lat": -12.0893,
+      "lng": -77.0381,
+      "telefono": "+51 988 102 887",
+      "email": "lince@garage.pe",
+      "rating_avg": 4.2,
+      "rating_count": 19,
+      "descripcion": "Servicio rápido para autos urbanos. Especialidad en cambio de aceite y filtros.",
+      "services": [
+        "aceite",
+        "bateria",
+        "frenos"
+      ]
+    },
+    {
+      "slug": "tecnicentro-magdalena",
+      "nombre": "Tecnicentro Magdalena",
+      "owner_email": "magdalena@tecnicentro.pe",
+      "direccion": "Av. Brasil 3450",
+      "ciudad": "Lima",
+      "barrio": "Magdalena del Mar",
+      "lat": -12.0895,
+      "lng": -77.0712,
+      "telefono": "+51 982 661 005",
+      "email": "tecnicentro.magdalena@gmail.com",
+      "rating_avg": 4.5,
+      "rating_count": 31,
+      "descripcion": "Taller multimarca con escáner OBD-II y rectificación de discos.",
+      "services": [
+        "frenos",
+        "alineacion",
+        "diagnostico"
+      ]
+    },
+    {
+      "slug": "mecanica-jesus-maria",
+      "nombre": "Mecánica Jesús María",
+      "owner_email": "jmaria@mecanica.pe",
+      "direccion": "Jr. Mariano H. Cornejo 528",
+      "ciudad": "Lima",
+      "barrio": "Jesús María",
+      "lat": -12.0741,
+      "lng": -77.0461,
+      "telefono": "+51 986 992 144",
+      "email": "contacto@mecanicajm.pe",
+      "rating_avg": 4.3,
+      "rating_count": 22,
+      "descripcion": "Mecánica integral, electricidad automotriz y aire acondicionado.",
+      "services": [
+        "aire",
+        "diagnostico",
+        "bateria",
+        "aceite"
+      ]
+    },
+    {
+      "slug": "auto-pueblo-libre",
+      "nombre": "Auto Pueblo Libre",
+      "owner_email": "pueblolibre@auto.pe",
+      "direccion": "Av. La Marina 870",
+      "ciudad": "Lima",
+      "barrio": "Pueblo Libre",
+      "lat": -12.0753,
+      "lng": -77.0623,
+      "telefono": "+51 989 776 333",
+      "email": "info@autopueblolibre.pe",
+      "rating_avg": 4.1,
+      "rating_count": 16,
+      "descripcion": "Servicio mecánico familiar con 20 años de trayectoria.",
+      "services": [
+        "aceite",
+        "frenos",
+        "suspension"
+      ]
+    },
+    {
+      "slug": "san-borja-motors",
+      "nombre": "San Borja Motors",
+      "owner_email": "sanborja@motors.pe",
+      "direccion": "Av. San Borja Sur 1140",
+      "ciudad": "Lima",
+      "barrio": "San Borja",
+      "lat": -12.1086,
+      "lng": -76.9978,
+      "telefono": "+51 985 887 224",
+      "email": "ventas@sanborjamotors.pe",
+      "rating_avg": 4.6,
+      "rating_count": 41,
+      "descripcion": "Servicio especializado Hyundai / Kia. Repuestos originales en stock.",
+      "services": [
+        "afinamiento",
+        "diagnostico",
+        "frenos",
+        "aceite"
+      ]
+    },
+    {
+      "slug": "la-molina-autoservice",
+      "nombre": "La Molina Autoservice",
+      "owner_email": "lamolina@autoservice.pe",
+      "direccion": "Av. Javier Prado Este 4920",
+      "ciudad": "Lima",
+      "barrio": "La Molina",
+      "lat": -12.0843,
+      "lng": -76.9468,
+      "telefono": "+51 988 421 091",
+      "email": "contacto@lmolina-as.pe",
+      "rating_avg": 4.4,
+      "rating_count": 28,
+      "descripcion": "Centro automotriz con dos pisos, 6 elevadores y bahía de electrónica.",
+      "services": [
+        "diagnostico",
+        "alineacion",
+        "frenos",
+        "aire"
+      ]
+    },
+    {
+      "slug": "surquillo-rapido",
+      "nombre": "Surquillo Rápido",
+      "owner_email": "surquillo@rapido.pe",
+      "direccion": "Av. Angamos Este 1550",
+      "ciudad": "Lima",
+      "barrio": "Surquillo",
+      "lat": -12.1136,
+      "lng": -77.0193,
+      "telefono": "+51 986 554 110",
+      "email": "surquillo.rapido@gmail.com",
+      "rating_avg": 3.9,
+      "rating_count": 11,
+      "descripcion": "Mantenimiento express en menos de 60 minutos.",
+      "services": [
+        "aceite",
+        "bateria"
+      ]
+    },
+    {
+      "slug": "callao-truck-and-car",
+      "nombre": "Callao Truck & Car",
+      "owner_email": "callao@truckcar.pe",
+      "direccion": "Av. Saenz Peña 245",
+      "ciudad": "Callao",
+      "barrio": "Callao",
+      "lat": -12.0561,
+      "lng": -77.1181,
+      "telefono": "+51 985 003 117",
+      "email": "info@callaotruckcar.pe",
+      "rating_avg": 4.0,
+      "rating_count": 14,
+      "descripcion": "Atendemos vehículos comerciales, pickups y SUVs. Servicio diésel.",
+      "services": [
+        "aceite",
+        "frenos",
+        "suspension"
+      ]
+    },
+    {
+      "slug": "barranco-classic-motors",
+      "nombre": "Barranco Classic Motors",
+      "owner_email": "barranco@classic.pe",
+      "direccion": "Av. Grau 470",
+      "ciudad": "Lima",
+      "barrio": "Barranco",
+      "lat": -12.1487,
+      "lng": -77.0226,
+      "telefono": "+51 989 110 778",
+      "email": "barranco@classic.pe",
+      "rating_avg": 4.7,
+      "rating_count": 33,
+      "descripcion": "Especialistas en autos clásicos y restauración. Mantenimiento preventivo cuidadoso.",
+      "services": [
+        "aceite",
+        "diagnostico",
+        "afinamiento"
+      ]
+    },
+    {
+      "slug": "chorrillos-mecanica-integral",
+      "nombre": "Chorrillos Mecánica Integral",
+      "owner_email": "chorrillos@mecint.pe",
+      "direccion": "Av. Defensores del Morro 980",
+      "ciudad": "Lima",
+      "barrio": "Chorrillos",
+      "lat": -12.1717,
+      "lng": -77.0185,
+      "telefono": "+51 982 220 884",
+      "email": "ventas@chorrillosmi.pe",
+      "rating_avg": 4.3,
+      "rating_count": 25,
+      "descripcion": "Mecánica general + electricidad + aire acondicionado.",
+      "services": [
+        "aire",
+        "frenos",
+        "aceite",
+        "bateria"
+      ]
+    },
+    {
+      "slug": "san-miguel-precision",
+      "nombre": "San Miguel Precisión",
+      "owner_email": "sanmiguel@precision.pe",
+      "direccion": "Av. La Marina 2870",
+      "ciudad": "Lima",
+      "barrio": "San Miguel",
+      "lat": -12.0796,
+      "lng": -77.0917,
+      "telefono": "+51 988 663 992",
+      "email": "info@smprecision.pe",
+      "rating_avg": 4.5,
+      "rating_count": 36,
+      "descripcion": "Servicio de precisión con calibración computarizada.",
+      "services": [
+        "alineacion",
+        "frenos",
+        "afinamiento",
+        "diagnostico"
+      ]
+    },
+    {
+      "slug": "ate-truck-service",
+      "nombre": "Ate Truck Service",
+      "owner_email": "ate@truckservice.pe",
+      "direccion": "Av. Carretera Central 4520",
+      "ciudad": "Lima",
+      "barrio": "Ate",
+      "lat": -12.0344,
+      "lng": -76.9162,
+      "telefono": "+51 986 882 110",
+      "email": "contacto@atetruck.pe",
+      "rating_avg": 4.0,
+      "rating_count": 17,
+      "descripcion": "Especialistas en SUV y pickups. Atención de flotas corporativas.",
+      "services": [
+        "aceite",
+        "frenos",
+        "suspension"
+      ]
+    },
+    {
+      "slug": "san-juan-de-lurigancho-auto",
+      "nombre": "San Juan de Lurigancho Auto",
+      "owner_email": "sjl@auto.pe",
+      "direccion": "Av. Próceres de la Independencia 2210",
+      "ciudad": "Lima",
+      "barrio": "San Juan de Lurigancho",
+      "lat": -12.0064,
+      "lng": -77.0042,
+      "telefono": "+51 985 119 442",
+      "email": "info@sjlauto.pe",
+      "rating_avg": 3.8,
+      "rating_count": 9,
+      "descripcion": "Servicio rápido y económico para autos económicos.",
+      "services": [
+        "aceite",
+        "bateria",
+        "frenos"
+      ]
+    },
+    {
+      "slug": "comas-motors",
+      "nombre": "Comas Motors",
+      "owner_email": "comas@motors.pe",
+      "direccion": "Av. Túpac Amaru 5740",
+      "ciudad": "Lima",
+      "barrio": "Comas",
+      "lat": -11.9505,
+      "lng": -77.0508,
+      "telefono": "+51 988 005 117",
+      "email": "comas@motors.pe",
+      "rating_avg": 4.2,
+      "rating_count": 21,
+      "descripcion": "Taller barrial con buena reputación, atención personalizada.",
+      "services": [
+        "aceite",
+        "diagnostico",
+        "frenos"
+      ]
+    },
+    {
+      "slug": "villa-el-salvador-mecanica",
+      "nombre": "Villa El Salvador Mecánica",
+      "owner_email": "ves@mecanica.pe",
+      "direccion": "Av. Revolución 1190",
+      "ciudad": "Lima",
+      "barrio": "Villa El Salvador",
+      "lat": -12.2138,
+      "lng": -76.9352,
+      "telefono": "+51 986 778 003",
+      "email": "ves.mecanica@gmail.com",
+      "rating_avg": 4.0,
+      "rating_count": 13,
+      "descripcion": "Taller mecánico cooperativo, precios accesibles.",
+      "services": [
+        "aceite",
+        "frenos",
+        "bateria"
+      ]
+    },
+    {
+      "slug": "independencia-tuning",
+      "nombre": "Independencia Tuning",
+      "owner_email": "independencia@tuning.pe",
+      "direccion": "Av. Túpac Amaru 1980",
+      "ciudad": "Lima",
+      "barrio": "Independencia",
+      "lat": -11.9856,
+      "lng": -77.0489,
+      "telefono": "+51 989 002 117",
+      "email": "tuning@independencia.pe",
+      "rating_avg": 4.4,
+      "rating_count": 24,
+      "descripcion": "Mecánica deportiva, performance y modificaciones legales.",
+      "services": [
+        "afinamiento",
+        "suspension",
+        "frenos",
+        "diagnostico"
+      ]
+    }
+  ],
+  "service_catalog": [
+    {
+      "codigo": "aceite",
+      "nombre": "Cambio de aceite y filtros"
+    },
+    {
+      "codigo": "frenos",
+      "nombre": "Reparación y cambio de frenos"
+    },
+    {
+      "codigo": "bateria",
+      "nombre": "Diagnóstico y cambio de batería"
+    },
+    {
+      "codigo": "diagnostico",
+      "nombre": "Diagnóstico computarizado"
+    },
+    {
+      "codigo": "afinamiento",
+      "nombre": "Afinamiento de motor"
+    },
+    {
+      "codigo": "alineacion",
+      "nombre": "Alineación y balanceo"
+    },
+    {
+      "codigo": "suspension",
+      "nombre": "Reparación de suspensión"
+    },
+    {
+      "codigo": "aire",
+      "nombre": "Aire acondicionado"
+    },
+    {
+      "codigo": "bujias",
+      "nombre": "Cambio de bujías"
+    },
+    {
+      "codigo": "neumaticos",
+      "nombre": "Cambio de neumáticos"
+    }
+  ]
+}

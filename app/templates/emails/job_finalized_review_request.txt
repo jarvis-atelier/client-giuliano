@@ -1,0 +1,9 @@
+¿Cómo te fue con tu servicio? — {{ BRAND_NAME }}
+
+Hola {{ user.email }},
+
+El servicio del pedido #{{ order.id }} está finalizado. Tu opinión ayuda a otros usuarios a elegir mejor.
+
+Dejar reseña: {{ url_for('tracking.detail', order_id=order.id, _external=True) }}
+
+— Equipo {{ BRAND_NAME }}

@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% from "partials/_empty_state.html" import empty_state %}
+
+{% block title %}Mi garage · {{ BRAND_NAME }}{% endblock %}
+
+{% block content %}
+<section class="page-head row row--between">
+  <div>
+    <h1 class="title-1">Mi garage</h1>
+    <p class="label-secondary">Tus vehículos en un solo lugar.</p>
+  </div>
+  <a class="btn btn--brand" href="{{ url_for('vehicles.new') }}">
+    {% include "icons/plus-circle.svg" ignore missing %}
+    <span>Agregar vehículo</span>
+  </a>
+</section>
+
+{% if vehicles %}
+  <div class="grid grid--auto" id="garage-grid">
+    {% for v in vehicles %}
+      <a class="garage-card spring-in" href="{{ url_for('vehicles.detail', vehicle_id=v.id) }}">
+        <div class="garage-card__photo">
+          {% if v.foto_path %}
+            <img src="{{ url_for('media.serve', path=v.foto_path) }}" alt="{{ v.marca }} {{ v.modelo }}">
+          {% else %}
+            <div class="garage-card__photo-placeholder" aria-hidden="true">
+              {% include "icons/car.svg" ignore missing %}
+            </div>
+          {% endif %}
+        </div>
+        <div class="garage-card__info">
+          <h2 class="title-3">{{ v.marca }} {{ v.modelo }} <span class="label-secondary">{{ v.anio }}</span></h2>
+          {% if v.patente %}<p class="text-footnote">{{ v.patente }}</p>{% endif %}
+          <div class="garage-card__metrics">
+            {% if v.kilometraje is not none %}
+              <span class="badge"><b>{{ '{:,}'.format(v.kilometraje).replace(',', '.') }}</b> km</span>
+            {% endif %}
+            {% if v.proxima_revision %}
+              <span class="badge badge--brand">Revisión {{ v.proxima_revision.strftime('%d/%m/%Y') }}</span>
+            {% endif %}
+          </div>
+        </div>
+      </a>
+    {% endfor %}
+  </div>
+{% else %}
+  {{ empty_state(
+      icon='car',
+      title='Aún no tenés vehículos cargados',
+      body='Agregá tu primer auto para empezar a pedir cotizaciones.',
+      cta_label='Agregá tu primer auto',
+      cta_href=url_for('vehicles.new'),
+  ) }}
+{% endif %}
+{% endblock %}

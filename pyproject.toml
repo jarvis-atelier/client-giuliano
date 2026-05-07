@@ -1,0 +1,19 @@
+[project]
+name = "giuliano"
+version = "0.1.0"
+description = "PMV Marketplace Automotriz — Flask + SQLite + AUTOBIT/Apple"
+readme = "README.md"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q --tb=short"
+filterwarnings = ["ignore::DeprecationWarning"]
+
+[tool.coverage.run]
+source = ["app"]
+omit = ["app/cli.py", "tests/*", "migrations/*"]
+
+[tool.coverage.report]
+fail_under = 70
+show_missing = true

@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Trabajos asignados — {{ BRAND_NAME }}{% endblock %}
+
+{% block content %}
+<section class="container tracking-shell">
+  <header class="tracking-shell__header">
+    <h1 class="title-1">Trabajos asignados</h1>
+    <p class="label-secondary">{{ workshop.nombre }} — gestioná los servicios contratados.</p>
+  </header>
+
+  <nav class="tracking-filters" aria-label="Filtrar por estado">
+    <a class="chip {% if not status %}chip--active{% endif %}" href="{{ url_for('tracking.dashboard') }}">Todos</a>
+    <a class="chip {% if status == 'pendiente' %}chip--active{% endif %}" href="{{ url_for('tracking.dashboard', status='pendiente') }}">Pendientes</a>
+    <a class="chip {% if status == 'en_proceso' %}chip--active{% endif %}" href="{{ url_for('tracking.dashboard', status='en_proceso') }}">En proceso</a>
+    <a class="chip {% if status == 'finalizado' %}chip--active{% endif %}" href="{{ url_for('tracking.dashboard', status='finalizado') }}">Finalizados</a>
+  </nav>
+
+  {% if not result.entries %}
+    <div class="empty-state">
+      <h3 class="title-3">Sin trabajos en esta vista.</h3>
+      <p class="label-secondary">Cuando un cliente confirme un pago, vas a verlo acá.</p>
+    </div>
+  {% else %}
+    <ul class="job-list">
+      {% for order in result.entries %}
+        <li>
+          <a class="job-card job-card--actionable" href="{{ url_for('tracking.detail', order_id=order.id) }}">
+            <header class="job-card__head">
+              <h3 class="job-card__title">Pedido #{{ order.id }}</h3>
+              <span class="status-badge status-badge--{{ (order.service_status.value if order.service_status else 'pendiente') }}">
+                {% if order.service_status and order.service_status.value == 'en_proceso' %}En proceso
+                {% elif order.service_status and order.service_status.value == 'finalizado' %}Finalizado
+                {% else %}Pendiente{% endif %}
+              </span>
+            </header>
+            <dl class="job-card__meta">
+              <div><dt>Total</dt><dd>{{ order.total|currency_pen }}</dd></div>
+              <div><dt>Pagado</dt><dd>{{ order.paid_at.strftime('%d/%m/%Y') if order.paid_at else '—' }}</dd></div>
+            </dl>
+            <span class="job-card__cta">Gestionar →</span>
+          </a>
+        </li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+</section>
+{% endblock %}

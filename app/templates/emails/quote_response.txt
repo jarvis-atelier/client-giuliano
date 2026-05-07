@@ -1,0 +1,12 @@
+Tenés una respuesta a tu cotización — {{ BRAND_NAME }}
+
+Hola {{ user.email }},
+
+Un taller respondió a tu solicitud. Compará precios, tiempos y elegí la mejor opción.
+
+{% if quote %}Precio: {{ CURRENCY_SYMBOL }} {{ '%.2f'|format(quote.precio_estimado|float) }}
+Tiempo estimado: {{ quote.tiempo_estimado_dias }} días{% endif %}
+
+Ver comparativa: {{ url_for('quotes.compare', request_id=(quote.request_id if quote else 0), _external=True) }}
+
+— Equipo {{ BRAND_NAME }}

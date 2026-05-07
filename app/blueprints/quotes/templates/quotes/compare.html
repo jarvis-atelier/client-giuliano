@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+
+{% block title %}Comparar cotizaciones · {{ BRAND_NAME }}{% endblock %}
+
+{% block content %}
+<section class="quote-compare"
+        data-request-id="{{ qr.id }}"
+        data-status="{{ qr.status.value }}"
+        hx-get="{{ url_for('quotes.compare', request_id=qr.id, sort=sort) }}"
+        hx-trigger="every 30s [document.querySelector('.quote-compare')?.dataset.status === 'abierta']"
+        hx-target="#compare-results"
+        hx-select="#compare-results">
+  <header class="quote-compare__head">
+    <div>
+      <p class="label-tertiary text-footnote">Solicitud #{{ qr.id }}</p>
+      <h1 class="title-1">Compará y elegí</h1>
+      <p class="label-secondary">{{ metrics.count }} respuesta(s) recibida(s){% if metrics.avg_precio %} · promedio {{ metrics.avg_precio|currency_pen }}{% endif %}</p>
+    </div>
+
+    <nav class="quote-compare__sort" role="tablist" aria-label="Ordenar por">
+      {% set sort_options = [('precio', 'Precio'), ('rating', 'Rating'), ('tiempo', 'Tiempo')] %}
+      {% for value, label in sort_options %}
+        <button type="button"
+                class="chip {% if sort == value %}chip--active{% endif %}"
+                aria-selected="{{ 'true' if sort == value else 'false' }}"
+                hx-get="{{ url_for('quotes.compare', request_id=qr.id, sort=value) }}"
+                hx-target="#compare-results"
+                hx-select="#compare-results"
+                hx-swap="outerHTML"
+                hx-push-url="true">
+          {{ label }}
+        </button>
+      {% endfor %}
+    </nav>
+  </header>
+
+  {% include "quotes/_compare_results.html" %}
+</section>
+
+<div id="compare-toast" class="compare-toast" hidden role="status" aria-live="polite"></div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  (function () {
+    // Toast on new quote arrival — diff response count between swaps.
+    let lastCount = parseInt(document.querySelector('[data-quote-count]')?.dataset.quoteCount || '0', 10);
+    document.body.addEventListener('htmx:afterSwap', function (evt) {
+      if (!evt.detail.target || evt.detail.target.id !== 'compare-results') return;
+      const newCount = parseInt(document.querySelector('[data-quote-count]')?.dataset.quoteCount || '0', 10);
+      if (newCount > lastCount) {
+        const toast = document.getElementById('compare-toast');
+        if (!toast) return;
+        toast.textContent = '¡Nueva cotización recibida!';
+        toast.hidden = false;
+        toast.classList.add('compare-toast--in');
+        setTimeout(() => {
+          toast.classList.remove('compare-toast--in');
+          setTimeout(() => { toast.hidden = true; }, 320);
+        }, 3200);
+      }
+      lastCount = newCount;
+    });
+  })();
+</script>
+{% endblock %}

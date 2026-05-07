@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}Pago confirmado · Pedido #{{ order.id }} · {{ BRAND_NAME }}{% endblock %}
+
+{% block content %}
+<section class="checkout-success container">
+  <div class="checkout-success__hero">
+    <div class="checkout-success__check checkout-success__check--spring" aria-hidden="true">
+      {% include "icons/check.svg" ignore missing %}
+    </div>
+    <h1 class="title-1">¡Pago confirmado!</h1>
+    <p class="label-secondary">Pedido #{{ order.id }} acreditado correctamente.</p>
+  </div>
+
+  <article class="checkout-success__summary card">
+    <dl class="checkout-success__rows">
+      <div class="checkout-success__row">
+        <dt>Total pagado</dt>
+        <dd>{{ order.total|currency_pen }}</dd>
+      </div>
+      <div class="checkout-success__row">
+        <dt>Estado</dt>
+        <dd><span class="badge badge--success">Pagada</span></dd>
+      </div>
+      {% if transaction %}
+      <div class="checkout-success__row">
+        <dt>Comprobante</dt>
+        <dd class="checkout-success__txid">{{ transaction.mp_payment_id }}</dd>
+      </div>
+      {% endif %}
+      {% if order.paid_at %}
+      <div class="checkout-success__row">
+        <dt>Fecha</dt>
+        <dd>{{ order.paid_at.strftime('%d/%m/%Y %H:%M') }}</dd>
+      </div>
+      {% endif %}
+    </dl>
+
+    <ul class="checkout-success__items" role="list">
+      {% for item in order.items %}
+        <li class="checkout-success__item">
+          <span class="checkout-success__item-desc">{{ item.descripcion }}</span>
+          <span class="checkout-success__item-amount">{{ item.subtotal|currency_pen }}</span>
+        </li>
+      {% endfor %}
+    </ul>
+  </article>
+
+  <p class="checkout-success__pmv-note text-footnote label-tertiary">
+    Pago simulado en modo PMV. La pasarela real se activa en producción.
+  </p>
+
+  <div class="checkout-success__cta">
+    {# Tracking detail per-order ships in Lote 7. Keep the URL stable so the link
+       doesn't break when /jobs/<id> gets wired. #}
+    <a class="btn btn--brand btn--lg" href="/jobs/{{ order.id }}">Ver tracking</a>
+    <a class="btn btn--ghost" href="{{ url_for('quotes.index') }}">Volver a mis pedidos</a>
+  </div>
+</section>
+{% endblock %}

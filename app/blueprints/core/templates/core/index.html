@@ -1,0 +1,260 @@
+{% extends "base.html" %}
+{% block title %}{{ BRAND_NAME }} · La plataforma que arregla cómo arreglás tu auto{% endblock %}
+
+{% block content %}
+<div class="landing">
+
+  {# ============================================================
+     HERO — slogan principal + mockup
+     ============================================================ #}
+  <section class="landing-hero">
+    <div class="landing-hero__copy">
+      <span class="landing-hero__pill">
+        <span aria-hidden="true">🇵🇪</span> Hecho para Perú
+      </span>
+
+      <h1 class="landing-hero__title">
+        La plataforma que <em>arregla</em>
+        cómo <em>arreglás</em> tu auto.
+      </h1>
+
+      <p class="landing-hero__lead">
+        Marketplace automotriz transparente. Compará talleres reales,
+        elegí la mejor opción y pagá in-app, todo desde el browser.
+      </p>
+
+      <ul class="landing-hero__features">
+        <li class="landing-hero__feature">
+          <span class="landing-hero__feature-icon">{% include "icons/search.svg" ignore missing %}</span>
+          <span><strong>Compará</strong> talleres</span>
+        </li>
+        <li class="landing-hero__feature">
+          <span class="landing-hero__feature-icon">{% include "icons/check.svg" ignore missing %}</span>
+          <span><strong>Elegí</strong> mejor</span>
+        </li>
+        <li class="landing-hero__feature">
+          <span class="landing-hero__feature-icon">{% include "icons/credit-card.svg" ignore missing %}</span>
+          <span><strong>Pagá</strong> transparente</span>
+        </li>
+      </ul>
+
+      <div class="landing-hero__cta">
+        {% if current_user.is_authenticated %}
+          <a class="btn btn--brand btn--lg" href="{{ url_for('quotes.new') }}">
+            Pedir cotización
+          </a>
+        {% else %}
+          <a class="btn btn--brand btn--lg" href="{{ url_for('auth.register') }}">
+            Crear cuenta gratis
+          </a>
+        {% endif %}
+        <a class="btn btn--ghost btn--lg" href="{{ url_for('workshops.index') }}">
+          Ver talleres
+        </a>
+      </div>
+
+      <ul class="landing-hero__tags">
+        <li>Marketplace automotriz</li>
+        <li aria-hidden="true">·</li>
+        <li>WebApp PWA</li>
+        <li aria-hidden="true">·</li>
+        <li>Sin descargas</li>
+      </ul>
+    </div>
+
+    <div class="landing-hero__visual" aria-hidden="true">
+      <div class="landing-hero__phone">
+        <img src="{{ url_for('static', filename='img/landing/mockup-compare.png') }}"
+             alt="Pantalla comparativa de cotizaciones de AutoBit"
+             loading="eager"
+             width="320" height="640">
+      </div>
+      <span class="landing-hero__blob landing-hero__blob--a"></span>
+      <span class="landing-hero__blob landing-hero__blob--b"></span>
+    </div>
+  </section>
+
+  {# ============================================================
+     CÓMO FUNCIONA — 3 pasos
+     ============================================================ #}
+  <section class="landing-how">
+    <header class="landing-how__head">
+      <p class="landing-how__eyebrow">¿Cómo funciona?</p>
+      <h2 class="landing-how__title">3 pasos. 10 minutos. Sin vueltas.</h2>
+    </header>
+    <ol class="landing-how__steps">
+      <li class="landing-how__step">
+        <span class="landing-how__num" aria-hidden="true">1</span>
+        <h3 class="landing-how__step-title">Contá qué le pasa</h3>
+        <p class="landing-how__step-body">
+          Cargás tu vehículo, describís el problema y elegís
+          hasta 5 talleres cercanos.
+        </p>
+      </li>
+      <li class="landing-how__step">
+        <span class="landing-how__num" aria-hidden="true">2</span>
+        <h3 class="landing-how__step-title">Comparás cotizaciones</h3>
+        <p class="landing-how__step-body">
+          Los talleres responden con precio, tiempo y descripción.
+          Vista comparativa con badges de mejor precio.
+        </p>
+      </li>
+      <li class="landing-how__step">
+        <span class="landing-how__num" aria-hidden="true">3</span>
+        <h3 class="landing-how__step-title">Elegís y pagás</h3>
+        <p class="landing-how__step-body">
+          Aceptás la cotización ganadora, pagás dentro de la
+          plataforma y seguís el avance del trabajo.
+        </p>
+      </li>
+    </ol>
+  </section>
+
+  {# ============================================================
+     PROPUESTA DE VALOR — 3 cards
+     ============================================================ #}
+  <section class="landing-why">
+    <header class="landing-why__head">
+      <p class="landing-why__eyebrow">¿Por qué AutoBit?</p>
+      <h2 class="landing-why__title">Transparencia donde nunca la hubo.</h2>
+      <p class="landing-why__lead">
+        El mercado automotriz vive de la asimetría de información.
+        Nosotros la rompemos.
+      </p>
+    </header>
+
+    <div class="landing-why__grid">
+      <article class="landing-card">
+        <div class="landing-card__icon">{% include "icons/star.svg" ignore missing %}</div>
+        <h3 class="landing-card__title">Talleres verificados</h3>
+        <p class="landing-card__body">
+          Cada taller es revisado y aprobado por nuestro equipo
+          antes de aparecer en la plataforma.
+        </p>
+      </article>
+
+      <article class="landing-card">
+        <div class="landing-card__icon">{% include "icons/wrench.svg" ignore missing %}</div>
+        <h3 class="landing-card__title">Comparativa en serio</h3>
+        <p class="landing-card__body">
+          Precio, tiempo y rating lado a lado. El "mejor precio"
+          y el "mejor rating" se marcan automáticamente.
+        </p>
+      </article>
+
+      <article class="landing-card">
+        <div class="landing-card__icon">{% include "icons/credit-card.svg" ignore missing %}</div>
+        <h3 class="landing-card__title">Pago seguro</h3>
+        <p class="landing-card__body">
+          Tu pago queda en la plataforma hasta que confirmes
+          el trabajo. Sin sorpresas, sin extras escondidos.
+        </p>
+      </article>
+
+      <article class="landing-card">
+        <div class="landing-card__icon">{% include "icons/map-pin.svg" ignore missing %}</div>
+        <h3 class="landing-card__title">Cerca tuyo</h3>
+        <p class="landing-card__body">
+          Búsqueda geolocalizada con mapa. Filtros por servicio,
+          rating y radio. Hoy en Lima, pronto en todo Perú.
+        </p>
+      </article>
+
+      <article class="landing-card">
+        <div class="landing-card__icon">{% include "icons/package.svg" ignore missing %}</div>
+        <h3 class="landing-card__title">Repuestos también</h3>
+        <p class="landing-card__body">
+          ¿Necesitás un repuesto? El catálogo de tiendas aliadas
+          está integrado al flujo de cotización.
+        </p>
+      </article>
+
+      <article class="landing-card">
+        <div class="landing-card__icon">{% include "icons/clock.svg" ignore missing %}</div>
+        <h3 class="landing-card__title">Tracking en vivo</h3>
+        <p class="landing-card__body">
+          Pendiente · En proceso · Finalizado. Sabés en qué etapa
+          está tu auto sin tener que llamar.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  {# ============================================================
+     PARA QUIÉN — 3 audiencias
+     ============================================================ #}
+  <section class="landing-audience">
+    <header class="landing-audience__head">
+      <p class="landing-audience__eyebrow">¿Para quién?</p>
+      <h2 class="landing-audience__title">Tres mundos, una plataforma.</h2>
+    </header>
+
+    <div class="landing-audience__grid">
+      <article class="landing-audience__card landing-audience__card--user">
+        <h3 class="landing-audience__card-title">Para vos</h3>
+        <p class="landing-audience__card-tag">Dueño de vehículo</p>
+        <ul class="landing-audience__list">
+          <li>Cotizaciones rápidas</li>
+          <li>Precios transparentes</li>
+          <li>Pago seguro in-app</li>
+          <li>Historial de tu auto</li>
+        </ul>
+        <a class="btn btn--brand"
+           href="{{ url_for('auth.register') if not current_user.is_authenticated else url_for('vehicles.new') }}">
+          Empezar
+        </a>
+      </article>
+
+      <article class="landing-audience__card landing-audience__card--workshop">
+        <h3 class="landing-audience__card-title">Para tu taller</h3>
+        <p class="landing-audience__card-tag">Mecánica · Servicios</p>
+        <ul class="landing-audience__list">
+          <li>Solicitudes en tu zona</li>
+          <li>Cobrás por la app</li>
+          <li>Reseñas verificadas</li>
+          <li>Cero comisión hasta operar</li>
+        </ul>
+        <a class="btn btn--ghost" href="{{ url_for('auth.register') }}?role=taller">
+          Sumá tu taller
+        </a>
+      </article>
+
+      <article class="landing-audience__card landing-audience__card--store">
+        <h3 class="landing-audience__card-title">Para tu tienda</h3>
+        <p class="landing-audience__card-tag">Repuestos · Insumos</p>
+        <ul class="landing-audience__list">
+          <li>Catálogo en línea</li>
+          <li>Pedidos del marketplace</li>
+          <li>Stock con reservas</li>
+          <li>Envíos coordinados</li>
+        </ul>
+        <a class="btn btn--ghost" href="{{ url_for('auth.register') }}?role=tienda">
+          Sumá tu tienda
+        </a>
+      </article>
+    </div>
+  </section>
+
+  {# ============================================================
+     CTA FINAL — banner brand
+     ============================================================ #}
+  <section class="landing-final-cta">
+    <h2 class="landing-final-cta__title">
+      Tu próximo arreglo, sin sorpresas.
+    </h2>
+    <p class="landing-final-cta__body">
+      Crear cuenta es gratis. Pedir tu primera cotización lleva 2 minutos.
+    </p>
+    {% if current_user.is_authenticated %}
+      <a class="btn btn--lg landing-final-cta__btn" href="{{ url_for('quotes.new') }}">
+        Pedir cotización
+      </a>
+    {% else %}
+      <a class="btn btn--lg landing-final-cta__btn" href="{{ url_for('auth.register') }}">
+        Empezar ahora gratis
+      </a>
+    {% endif %}
+  </section>
+
+</div>
+{% endblock %}

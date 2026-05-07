@@ -1,0 +1,269 @@
+🧠 1. VISIÓN DEL PRODUCTO (Ajustada a la realidad del cliente)
+🎯 Objetivo del PMV
+
+Validar una plataforma marketplace automotriz que:
+
+Conecta:
+Usuarios (dueños de vehículos)
+Talleres mecánicos
+Tiendas de repuestos
+Permite:
+Cotizar servicios
+Comparar precios reales (transparencia)
+Comprar repuestos directamente
+Coordinar servicios/logística
+
+👉 Insight clave de negocio (de la conversación):
+
+Problema principal: asimetría de información + abuso de precios
+Propuesta de valor: transparencia + comparación + conveniencia
+Monetización: comisión por transacción (NO suscripción)
+
+🚀 2. ESTRATEGIA PMV (CRÍTICA)
+⚠️ Decisión clave (según cliente)
+
+NO app nativa inicialmente → WEBAPP tipo PWA
+
+✔ Justificación
+Evita fricción de descarga
+Permite iterar rápido
+Reduce costos
+Ideal para validación con inversores
+
+👥 3. ACTORES DEL SISTEMA
+3.1 Usuario (Dueño del vehículo)
+Busca talleres
+Solicita cotizaciones
+Compra repuestos
+Agenda servicios
+Recibe beneficios/puntos
+3.2 Taller
+Recibe solicitudes
+Cotiza servicios
+Gestiona trabajos
+Compra repuestos (internamente o vía plataforma)
+3.3 Tienda de Repuestos
+Publica catálogo
+Gestiona stock
+Recibe pedidos
+Despacha productos
+3.4 Administrador
+Modera plataforma
+Gestiona actores
+Controla métricas
+
+🧩 4. ALCANCE DEL PMV (REDEFINIDO vs PDF)
+
+El PDF plantea un sistema completo (ERP + marketplace)
+👉 Para PMV lo reducimos estratégicamente:
+
+🎯 CORE PMV (OBLIGATORIO)
+1. Autenticación
+Registro/Login
+Roles: usuario / taller / tienda
+2. Gestión básica de vehículos
+Alta vehículo
+Datos:
+Marca
+Modelo
+Año
+Kilometraje
+3. Búsqueda de talleres
+Listado geolocalizado
+Filtros:
+Rating
+Tipo de servicio
+Perfil de taller
+4. Solicitud de cotización
+Usuario describe problema
+Adjunta datos del vehículo
+Envía a múltiples talleres
+
+5. Respuesta de talleres
+Precio estimado
+Descripción
+Tiempo
+
+6. Comparación de cotizaciones
+
+👉 DIFERENCIAL CLAVE DEL NEGOCIO
+
+Vista comparativa
+Ranking por:
+Precio
+Rating
+
+7. Integración con repuestos (MVP SIMPLIFICADO)
+
+👉 No full ecommerce todavía
+
+Taller sugiere repuestos
+Usuario puede:
+Ver precios en tiendas
+Elegir proveedor
+
+8. Checkout básico
+Pago dentro de la plataforma
+Comisión incluida
+
+9. Tracking básico
+Estado:
+Pendiente
+En proceso
+Finalizado
+10. Notificaciones básicas
+Email (MVP)
+Eventos:
+Nueva cotización
+Aprobación
+Estado servicio
+❌ FUERA DEL PMV (POSTERIOR)
+Logística avanzada (tracking delivery)
+App mobile nativa
+Sistema de stock complejo
+ERP de talleres
+Chat en tiempo real (puede ser WhatsApp link)
+IA / recomendaciones
+Programa de fidelización (solo conceptual)
+🔄 5. FLUJOS PRINCIPALES
+🔹 Flujo 1: Cotización
+Usuario registra vehículo
+Solicita servicio
+Sistema notifica talleres
+Talleres envían cotización
+Usuario compara
+Usuario elige
+Usuario paga
+Servicio inicia
+🔹 Flujo 2: Compra de repuesto
+Taller indica repuesto
+Usuario consulta precios
+Usuario compra en tienda
+Tienda envía al taller
+🔹 Flujo 3: Onboarding de negocios
+Registro de taller/tienda
+Validación manual (admin)
+Activación
+
+🧱 6. MODELO DE DATOS (ALTO NIVEL)
+Entidades principales:
+Usuario
+Vehículo
+Taller
+Tienda
+Servicio (cotización)
+Cotización
+Pedido (repuesto)
+Producto
+Transacción
+Review
+
+⚙️ 7. REQUERIMIENTOS FUNCIONALES
+RF-01 Registro de usuarios
+Email + contraseña
+Validación básica
+RF-02 Registro de talleres/tiendas
+Datos comerciales
+Estado: pendiente/aprobado
+RF-03 Gestión de vehículos
+CRUD
+RF-04 Solicitud de cotización
+Formulario estructurado
+RF-05 Recepción de cotizaciones
+Múltiples respuestas
+RF-06 Comparación
+UI comparativa
+RF-07 Selección y pago
+Integración pasarela (ej: MercadoPago)
+RF-08 Gestión de pedidos de repuestos
+Flujo básico
+RF-09 Panel de negocio
+Ver solicitudes
+Enviar cotizaciones
+RF-10 Panel admin
+Aprobar actores
+Ver métricas
+
+🔐 8. REQUERIMIENTOS NO FUNCIONALES
+Rendimiento
+< 3s carga
+Seguridad
+JWT Auth
+HTTPS
+Escalabilidad
+Backend modular
+Usabilidad
+Mobile-first (clave por contexto de uso)
+
+🏗️ 9. ARQUITECTURA PROPUESTA
+Frontend
+React (PWA)
+Backend
+Node.js (NestJS)
+DB
+PostgreSQL
+Infraestructura
+AWS / GCP
+Integraciones
+Maps (Google)
+Pagos (MercadoPago)
+
+👉 Alineado con PDF pero simplificado
+
+💰 10. MODELO DE NEGOCIO (CLARO PARA INVERSOR)
+Ingresos:
+Comisión por transacción:
+Servicios (taller)
+Venta de repuestos
+No ingresos en PMV:
+Suscripciones
+Ads
+⚠️ 11. RIESGOS IDENTIFICADOS
+1. Marketplace vacío
+
+👉 Solución:
+
+Carga manual inicial de talleres
+2. Desintermediación
+
+👉 Solución:
+
+(fase 2) programa de fidelización
+3. Baja adopción
+
+👉 Solución:
+
+WebApp sin fricción
+4. Stock desactualizado
+
+👉 MVP: responsabilidad del comercio
+
+📊 12. ROADMAP PROPUESTO
+Fase 1 (PMV - 4 a 6 semanas)
+WebApp funcional
+Cotización + comparación
+Pago básico
+Fase 2
+Ecommerce completo
+Logística
+Fase 3
+App mobile
+Fidelización
+🧪 13. CRITERIOS DE ÉXITO PMV
+≥ 50 usuarios activos
+≥ 20 talleres registrados
+≥ 30 cotizaciones reales
+≥ 10 transacciones
+🎯 14. CONCLUSIÓN ESTRATÉGICA
+
+Este NO es solo un ecommerce.
+
+👉 Es un:
+
+Marketplace + comparador de servicios + integrador logístico automotriz
+
+Y el PMV debe enfocarse SOLO en validar:
+
+✔ Que la gente quiere comparar talleres
+✔ Que paga dentro de la app
+✔ Que valora transparencia

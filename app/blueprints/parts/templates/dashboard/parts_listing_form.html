@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Editar repuesto' if mode == 'edit' else 'Nuevo repuesto' }} — {{ BRAND_NAME }}{% endblock %}
+
+{% block content %}
+<section class="dashboard-form container">
+  <header class="dashboard-form__head">
+    <h1 class="title-1">{{ 'Editar repuesto' if mode == 'edit' else 'Nuevo repuesto' }}</h1>
+    <a class="back-link" href="{{ url_for('parts.dashboard_listings') }}">← Volver al listado</a>
+  </header>
+
+  <form method="post" enctype="multipart/form-data" class="form-stack">
+    {{ form.hidden_tag() }}
+
+    <fieldset class="form-fieldset">
+      <legend>Datos del repuesto</legend>
+      <div class="form-field">
+        {{ form.nombre.label }} {{ form.nombre(class="input") }}
+        {% for e in form.nombre.errors %}<small class="form-error">{{ e }}</small>{% endfor %}
+      </div>
+      <div class="form-row">
+        <div class="form-field">{{ form.marca.label }} {{ form.marca(class="input") }}</div>
+        <div class="form-field">{{ form.modelo_compatible.label }} {{ form.modelo_compatible(class="input") }}</div>
+      </div>
+      <div class="form-row">
+        <div class="form-field">{{ form.anio_compat_min.label }} {{ form.anio_compat_min(class="input") }}</div>
+        <div class="form-field">{{ form.anio_compat_max.label }} {{ form.anio_compat_max(class="input") }}</div>
+      </div>
+      <div class="form-row">
+        <div class="form-field">{{ form.codigo_oem.label }} {{ form.codigo_oem(class="input") }}</div>
+        <div class="form-field">{{ form.sku.label }} {{ form.sku(class="input") }}</div>
+      </div>
+    </fieldset>
+
+    <fieldset class="form-fieldset">
+      <legend>Comercialización</legend>
+      <div class="form-row">
+        <div class="form-field">
+          {{ form.precio.label }} {{ form.precio(class="input", step="0.01") }}
+          {% for e in form.precio.errors %}<small class="form-error">{{ e }}</small>{% endfor %}
+        </div>
+        <div class="form-field">
+          {{ form.stock.label }} {{ form.stock(class="input") }}
+          {% for e in form.stock.errors %}<small class="form-error">{{ e }}</small>{% endfor %}
+        </div>
+        <div class="form-field">
+          {{ form.dias_entrega.label }} {{ form.dias_entrega(class="input") }}
+        </div>
+      </div>
+      <div class="form-field">{{ form.descripcion.label }} {{ form.descripcion(class="input", rows="3") }}</div>
+      <div class="form-field">{{ form.observaciones.label }} {{ form.observaciones(class="input", rows="2") }}</div>
+      <div class="form-field form-field--inline">
+        {{ form.active() }} {{ form.active.label }}
+      </div>
+      <div class="form-field">
+        {{ form.foto.label }} {{ form.foto() }}
+        {% if listing and listing.foto_path %}
+          <p class="label-tertiary">Foto actual: {{ listing.foto_path }}</p>
+        {% endif %}
+      </div>
+    </fieldset>
+
+    <div class="form-actions">
+      <a class="btn btn--ghost" href="{{ url_for('parts.dashboard_listings') }}">Cancelar</a>
+      <button type="submit" class="btn btn--brand">{{ 'Guardar cambios' if mode == 'edit' else 'Publicar repuesto' }}</button>
+    </div>
+  </form>
+</section>
+{% endblock %}

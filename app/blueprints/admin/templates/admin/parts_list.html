@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block title %}Admin · Catálogo — {{ BRAND_NAME }}{% endblock %}
+
+{% block content %}
+<section class="spring-in">
+  <header class="page-head row row--between">
+    <div>
+      <h1 class="title-1">Catálogo de repuestos</h1>
+      <p class="label-secondary">{{ result.total }} pieza(s) en total — moderación admin.</p>
+    </div>
+  </header>
+
+  <form class="admin-filter-bar" method="get" action="{{ url_for('admin.parts_list') }}">
+    <div class="form-group" style="flex: 2 1 240px;">
+      <label class="form-label" for="q">Buscar</label>
+      <input id="q" name="q" class="input" value="{{ q or '' }}" placeholder="Nombre, marca o SKU">
+    </div>
+    <div class="form-group">
+      <label class="form-label">
+        <input type="checkbox" name="only_inactive" value="1" {% if only_inactive %}checked{% endif %}>
+        Solo ocultos
+      </label>
+    </div>
+    <button type="submit" class="btn btn--brand">Filtrar</button>
+  </form>
+
+  {% if not result.entries %}
+    <div class="admin-empty"><p>Sin resultados.</p></div>
+  {% else %}
+    <div class="admin-table-wrap">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>Nombre</th>
+            <th>Marca</th>
+            <th>Tienda</th>
+            <th>Precio</th>
+            <th>Stock</th>
+            <th>Estado</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for p in result.entries %}
+            <tr>
+              <td><strong>{{ p.nombre }}</strong>{% if p.sku %} <span class="label-tertiary">· {{ p.sku }}</span>{% endif %}</td>
+              <td>{{ p.marca or '—' }}</td>
+              <td>#{{ p.store_id }}</td>
+              <td>{{ p.precio|currency_pen }}</td>
+              <td>{{ p.stock }}</td>
+              <td><span class="adm-badge adm-badge--{{ 'active' if p.active else 'inactive' }}">{{ 'visible' if p.active else 'oculto' }}</span></td>
+              <td class="row-actions">
+                <a class="btn btn--ghost btn--sm" href="{{ url_for('admin.parts_edit', part_id=p.id) }}">Editar</a>
+                <form method="post" action="{{ url_for('admin.parts_toggle', part_id=p.id) }}" style="display:inline;">
+                  {{ action_form.hidden_tag() }}
+                  <button type="submit" class="btn btn--ghost btn--sm">{% if p.active %}Ocultar{% else %}Mostrar{% endif %}</button>
+                </form>
+                <form method="post" action="{{ url_for('admin.parts_delete', part_id=p.id) }}" style="display:inline;">
+                  {{ action_form.hidden_tag() }}
+                  <button type="submit" class="btn btn--ghost btn--sm" data-confirm="¿Eliminar {{ p.nombre }}? Esta acción no se puede deshacer.">Eliminar</button>
+                </form>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    {% if result.pages > 1 %}
+      <nav class="row row--center" style="margin-top:var(--space-4);gap:var(--space-3);">
+        {% if result.has_prev %}<a class="btn btn--ghost btn--sm" href="?page={{ result.page - 1 }}{% if q %}&q={{ q }}{% endif %}{% if only_inactive %}&only_inactive=1{% endif %}">Anterior</a>{% endif %}
+        <span class="label-secondary">Página {{ result.page }} de {{ result.pages }}</span>
+        {% if result.has_next %}<a class="btn btn--ghost btn--sm" href="?page={{ result.page + 1 }}{% if q %}&q={{ q }}{% endif %}{% if only_inactive %}&only_inactive=1{% endif %}">Siguiente</a>{% endif %}
+      </nav>
+    {% endif %}
+  {% endif %}
+</section>
+{% endblock %}

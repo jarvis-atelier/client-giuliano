@@ -1,0 +1,301 @@
+/* ========================================================================
+   Phase 13 — Visual polish AUTOBIT (cross-cutting refinements)
+
+   Lives at the END of the cascade, only refines existing components.
+   - Glass card variants (elevated, brand)
+   - Brand-red dark-mode adjust (already in tokens.css, adds subtle gradient)
+   - Quote-compare investor polish (best-card glow + accept hover)
+   - Checkout success spring
+   - Bottom-nav active dot indicator
+   - App header desktop wordmark + role-pill polish
+   - Form validation error treatment
+   ====================================================================== */
+
+/* Glass card variants */
+.glass-card,
+.card.card--glass-elev,
+.card.card--brand {
+  /* enhances the existing .card, additive only. */
+}
+.card--glass-elev {
+  background: var(--fill-glass);
+  backdrop-filter: var(--blur-thick);
+  -webkit-backdrop-filter: var(--blur-thick);
+  box-shadow: var(--shadow-3);
+}
+.card--brand {
+  background: linear-gradient(135deg, var(--brand-red-tint) 0%, var(--background-elevated) 70%);
+  border-color: var(--brand-red-tint-strong);
+  position: relative;
+  overflow: hidden;
+}
+.card--brand::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto auto;
+  width: 120px;
+  height: 120px;
+  background: radial-gradient(circle at top right, var(--brand-red-tint-strong) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+/* ========================================================================
+   Bottom-nav — active state with brand-red dot indicator + cleaner CTA glow.
+   ====================================================================== */
+
+.bottom-nav__item {
+  position: relative;
+}
+.bottom-nav__item[aria-current="page"]::before {
+  content: "";
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--brand-red);
+  box-shadow: 0 0 0 2px var(--brand-red-tint);
+}
+.bottom-nav__item[aria-current="page"] svg { color: var(--brand-red); }
+.bottom-nav__item[aria-current="page"] {
+  background: linear-gradient(180deg, transparent 0%, var(--brand-red-tint) 100%);
+}
+
+/* CTA pulse on first paint — subtle attention, respects reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .bottom-nav__item--cta {
+    animation: cta-breath 4.5s ease-in-out infinite;
+  }
+}
+@keyframes cta-breath {
+  0%, 100% { box-shadow: var(--shadow-brand); }
+  50%      { box-shadow: 0 12px 32px rgba(142, 31, 42, 0.36); }
+}
+
+/* ========================================================================
+   App header polish — wordmark, role pill, theme toggle smooth.
+   ====================================================================== */
+
+.app-header__role-badge {
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: var(--fs-caption2);
+  font-weight: var(--fw-semibold);
+}
+.app-header__role-badge[data-role="admin"] {
+  background: var(--brand-red);
+  color: var(--brand-on-red);
+  border-color: transparent;
+  box-shadow: var(--shadow-brand);
+}
+.app-header__role-badge[data-role="taller"],
+.app-header__role-badge[data-role="tienda"] {
+  background: var(--brand-red-tint);
+  color: var(--brand-red);
+  border-color: var(--brand-red-tint-strong);
+}
+
+html { transition: background-color var(--dur-base) var(--ease-glide), color var(--dur-base) var(--ease-glide); }
+body { transition: background-color var(--dur-base) var(--ease-glide), color var(--dur-base) var(--ease-glide); }
+
+/* ========================================================================
+   Forms — validation errors visual treatment.
+   ====================================================================== */
+
+.form-error {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: var(--fw-medium);
+}
+.form-error::before {
+  content: "•";
+  color: var(--brand-red);
+  font-size: 16px;
+  line-height: 0;
+}
+.input.has-error,
+.textarea.has-error,
+.select.has-error {
+  border-color: var(--brand-red);
+  box-shadow: 0 0 0 3px var(--brand-red-tint);
+}
+.required-marker { color: var(--brand-red); margin-left: 2px; }
+
+/* ========================================================================
+   Quote-compare — investor polish.
+   ====================================================================== */
+
+.quote-card--best {
+  border: 2px solid var(--brand-red);
+  box-shadow: var(--shadow-brand);
+  position: relative;
+  overflow: hidden;
+}
+.quote-card--best::before {
+  content: "Mejor opción";
+  position: absolute;
+  top: 12px;
+  right: -32px;
+  transform: rotate(35deg);
+  background: var(--brand-red);
+  color: var(--brand-on-red);
+  font-size: var(--fs-caption2);
+  font-weight: var(--fw-bold);
+  padding: 4px 36px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  box-shadow: var(--shadow-brand);
+  z-index: 1;
+}
+.quote-card .btn--accept {
+  transition: transform var(--dur-fast) var(--ease-spring), box-shadow var(--dur-base);
+}
+.quote-card .btn--accept:hover {
+  box-shadow: 0 12px 32px rgba(142, 31, 42, 0.32);
+  transform: translateY(-2px);
+}
+
+/* ========================================================================
+   Checkout success — generous spacing, animated check.
+   ====================================================================== */
+
+.checkout-success {
+  text-align: center;
+  padding: var(--space-7) var(--space-4);
+}
+.checkout-success__check {
+  width: 96px;
+  height: 96px;
+  margin: 0 auto var(--space-5);
+  border-radius: 50%;
+  background: var(--brand-red);
+  color: var(--brand-on-red);
+  display: grid;
+  place-items: center;
+  box-shadow: var(--shadow-brand);
+  animation: success-pop var(--dur-slower) var(--ease-spring) both;
+}
+.checkout-success__check svg { width: 48px; height: 48px; }
+@keyframes success-pop {
+  0%   { opacity: 0; transform: scale(0.5); }
+  60%  { opacity: 1; transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+
+/* ========================================================================
+   Garage card refinements — taller hero photo, brand CTA emphasis.
+   ====================================================================== */
+
+.garage-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--background-elevated);
+  border: 1px solid var(--separator);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  text-decoration: none;
+  color: var(--label);
+  transition: transform var(--dur-base) var(--ease-spring), box-shadow var(--dur-base);
+}
+.garage-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-2); }
+.garage-card__photo { aspect-ratio: 16 / 10; background: var(--fill-tertiary); display: grid; place-items: center; overflow: hidden; }
+.garage-card__photo img { width: 100%; height: 100%; object-fit: cover; }
+.garage-card__photo-placeholder { width: 64px; height: 64px; color: var(--label-tertiary); }
+.garage-card__photo-placeholder svg { width: 100%; height: 100%; }
+.garage-card__info { padding: var(--space-4); display: flex; flex-direction: column; gap: var(--space-2); }
+.garage-card__metrics { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-2); padding: 0; list-style: none; }
+.garage-card--detail { flex-direction: column; }
+@media (min-width: 768px) {
+  .garage-card--detail { flex-direction: row; }
+  .garage-card--detail .garage-card__photo { width: 50%; aspect-ratio: 4 / 3; }
+  .garage-card--detail .garage-card__info { flex: 1; padding: var(--space-5); }
+}
+.garage-card__metrics--detail {
+  display: grid;
+  gap: var(--space-3);
+  grid-template-columns: repeat(2, 1fr);
+  margin-top: var(--space-4);
+  padding: 0;
+  list-style: none;
+}
+.garage-card__metrics--detail li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.metric__label { font-size: var(--fs-caption); color: var(--label-secondary); text-transform: uppercase; letter-spacing: 0.04em; }
+.metric__value { font-size: var(--fs-callout); font-weight: var(--fw-semibold); color: var(--label); }
+
+/* ========================================================================
+   Empty states pulse (waiting for quotes)
+   ====================================================================== */
+
+.empty-state__pulse {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--brand-red-tint);
+  position: relative;
+  display: inline-block;
+  margin-bottom: var(--space-3);
+}
+.empty-state__pulse::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--brand-red-tint-strong);
+  animation: pulse 1.6s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%      { opacity: 0; transform: scale(1.4); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .empty-state__pulse::after { animation: none; }
+}
+
+/* ========================================================================
+   Compare results — investor polish summary.
+   ====================================================================== */
+
+.quote-compare__results { animation: spring-in var(--dur-slow) var(--ease-spring) both; }
+.compare-toast {
+  position: fixed;
+  bottom: calc(var(--bottom-nav-h) + var(--space-4));
+  left: 50%;
+  transform: translateX(-50%) translateY(8px);
+  background: var(--brand-red);
+  color: var(--brand-on-red);
+  padding: var(--space-3) var(--space-5);
+  border-radius: var(--radius-pill);
+  font-weight: var(--fw-medium);
+  box-shadow: var(--shadow-brand);
+  opacity: 0;
+  transition: opacity var(--dur-base), transform var(--dur-base) var(--ease-spring);
+  z-index: var(--z-toast);
+}
+.compare-toast--in { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* ========================================================================
+   Skeletons in dark mode — slightly brighter shimmer base.
+   ====================================================================== */
+
+@media (prefers-color-scheme: dark) {
+  .skeleton {
+    background: linear-gradient(90deg,
+      var(--fill-tertiary) 0%,
+      var(--fill) 50%,
+      var(--fill-tertiary) 100%);
+  }
+}
+
+/* ========================================================================
+   Page head pattern — used by listing pages.
+   ====================================================================== */
+
+.page-head { margin-bottom: var(--space-5); }
+.page-head h1 { margin-bottom: var(--space-1); }

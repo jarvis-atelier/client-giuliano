@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% from "partials/_form_field.html" import form_field %}
+
+{% block title %}Cotizar #{{ qr.id }} · {{ BRAND_NAME }}{% endblock %}
+
+{% block content %}
+<section class="form-shell">
+  <header class="form-shell__head">
+    <p class="label-tertiary text-footnote">Solicitud #{{ qr.id }} · {{ qr.created_at.strftime('%d/%m/%Y') }}</p>
+    <h1 class="title-1">Enviar cotización</h1>
+  </header>
+
+  <article class="card quote-detail__brief">
+    <p class="text-footnote label-secondary">Pedido del cliente</p>
+    <p class="text-callout">{{ qr.descripcion }}</p>
+    <div class="row row--wrap text-footnote label-secondary">
+      <span>Urgencia <b>{{ qr.urgencia.value }}</b></span>
+      {% if qr.expires_at %}<span>Expira {{ qr.expires_at.strftime('%d/%m/%Y') }}</span>{% endif %}
+    </div>
+  </article>
+
+  <form method="post" class="form-stack" novalidate>
+    {{ form.hidden_tag() }}
+
+    <div class="grid grid--2">
+      {{ form_field(form.precio_estimado, help_text='En soles peruanos (S/).') }}
+      {{ form_field(form.tiempo_estimado_dias, help_text='En días, 1 a 90.') }}
+    </div>
+    {{ form_field(form.descripcion_trabajo, help_text='Detallá qué incluye y qué no incluye el trabajo.') }}
+    {{ form_field(form.repuestos_sugeridos, help_text='Una línea por repuesto. Formato: nombre, cantidad, precio aprox.') }}
+
+    <div class="row row--between form-actions">
+      <a class="btn btn--ghost" href="{{ url_for('quotes.taller_pending') }}">Cancelar</a>
+      {{ form.submit(class_='btn btn--brand btn--lg') }}
+    </div>
+  </form>
+</section>
+{% endblock %}

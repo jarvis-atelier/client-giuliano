@@ -1,0 +1,9 @@
+{% extends "emails/_layout.html" %}
+{% block body %}
+  <h2 style="margin:0 0 12px;font-size:22px;color:#8E1F2A;">Tu cuenta está en revisión</h2>
+  <p>Hola {{ user.email }},</p>
+  <p>Recibimos tu registro como negocio en {{ BRAND_NAME }}. Estamos validando tus datos
+  manualmente — te avisaremos por email apenas la cuenta sea aprobada.</p>
+  <p>Mientras tanto no vas a poder iniciar sesión.</p>
+  <p style="color:#666;font-size:14px;">Gracias por sumarte.</p>
+{% endblock %}

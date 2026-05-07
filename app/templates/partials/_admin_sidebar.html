@@ -1,0 +1,78 @@
+{# Admin-only side navigation. Replaces bottom-nav for the admin role.
+   On mobile collapses to a drawer triggered via the .admin-drawer-toggle button. #}
+<aside class="admin-sidebar glass" id="admin-sidebar" aria-label="Navegación admin">
+  <header class="admin-sidebar__head">
+    <a class="admin-sidebar__brand" href="{{ url_for('admin.index') }}">
+      <span class="admin-sidebar__brand-mark">G</span>
+      <span class="admin-sidebar__brand-text">
+        <strong>AutoBit</strong>
+        <small class="label-secondary">Admin</small>
+      </span>
+    </a>
+    <button type="button" class="icon-btn admin-sidebar__close" data-action="admin-drawer-close" aria-label="Cerrar menú">
+      {% include "icons/x.svg" ignore missing %}
+    </button>
+  </header>
+
+  <nav class="admin-sidebar__nav">
+    {% set ep = (request.endpoint or '') %}
+    <a class="admin-sidebar__item {% if ep == 'admin.index' %}is-active{% endif %}" href="{{ url_for('admin.index') }}">
+      {% include "icons/home.svg" ignore missing %}
+      <span>Dashboard</span>
+    </a>
+    <a class="admin-sidebar__item {% if ep.startswith('admin.users') %}is-active{% endif %}" href="{{ url_for('admin.users_list') }}">
+      {% include "icons/user.svg" ignore missing %}
+      <span>Usuarios</span>
+    </a>
+    <a class="admin-sidebar__item {% if ep.startswith('admin.businesses') %}is-active{% endif %}" href="{{ url_for('admin.businesses_pending') }}">
+      {% include "icons/wrench.svg" ignore missing %}
+      <span>Talleres y tiendas</span>
+      {% if pending_businesses_count is defined and pending_businesses_count %}
+        <span class="admin-sidebar__badge">{{ pending_businesses_count }}</span>
+      {% endif %}
+    </a>
+    <a class="admin-sidebar__item {% if ep == 'tracking.admin_index' %}is-active{% endif %}" href="{{ url_for('tracking.admin_index') }}">
+      {% include "icons/clock.svg" ignore missing %}
+      <span>Trabajos</span>
+    </a>
+    <a class="admin-sidebar__item {% if ep == 'admin.transactions_list' %}is-active{% endif %}" href="{{ url_for('admin.transactions_list') }}">
+      {% include "icons/credit-card.svg" ignore missing %}
+      <span>Transacciones</span>
+    </a>
+    <a class="admin-sidebar__item {% if ep.startswith('admin.parts') %}is-active{% endif %}" href="{{ url_for('admin.parts_list') }}">
+      {% include "icons/package.svg" ignore missing %}
+      <span>Catálogo</span>
+    </a>
+    <a class="admin-sidebar__item {% if ep == 'admin.audit_log' %}is-active{% endif %}" href="{{ url_for('admin.audit_log') }}">
+      {% include "icons/alert-circle.svg" ignore missing %}
+      <span>Audit log</span>
+    </a>
+    <a class="admin-sidebar__item {% if ep == 'admin.email_log' %}is-active{% endif %}" href="{{ url_for('admin.email_log') }}">
+      {% include "icons/inbox.svg" ignore missing %}
+      <span>Email log</span>
+    </a>
+  </nav>
+
+  <footer class="admin-sidebar__foot">
+    <p class="text-footnote label-tertiary">Conectado como</p>
+    <p class="text-footnote"><strong>{{ current_user.email }}</strong></p>
+    <div class="admin-sidebar__foot-actions">
+      <button type="button" class="icon-btn" data-action="theme-toggle" aria-label="Cambiar tema">
+        <span class="theme-toggle__icon theme-toggle__icon--light" aria-hidden="true">
+          {% include "icons/sun.svg" ignore missing %}
+        </span>
+        <span class="theme-toggle__icon theme-toggle__icon--dark" aria-hidden="true">
+          {% include "icons/moon.svg" ignore missing %}
+        </span>
+      </button>
+      <form method="post" action="{{ url_for('auth.logout') }}" class="admin-sidebar__logout">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button type="submit" class="btn btn--ghost btn--block">
+          {% include "icons/log-out.svg" ignore missing %}
+          <span>Cerrar sesión</span>
+        </button>
+      </form>
+    </div>
+  </footer>
+</aside>
+<div class="admin-sidebar__scrim" data-action="admin-drawer-close" hidden></div>

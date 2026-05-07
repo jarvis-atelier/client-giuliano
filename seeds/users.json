@@ -1,0 +1,73 @@
+{
+  "_doc": "Seed users for AutoBit PMV (Perú). Passwords are plain in this file (dev-only) and bcrypt-hashed by app/cli.py at insert time. Idempotent natural key: email (lowercased). Country: Perú (PE). Currency: PEN. PASSWORDS MEMORABLES — login form acepta sin restriccion de longitud.",
+  "admin": {
+    "email": "admin@admin.com",
+    "password": "admin",
+    "role": "admin",
+    "status": "active",
+    "email_verified": true
+  },
+  "usuarios": [
+    {
+      "email": "usuario@usuario.com",
+      "password": "usuario",
+      "role": "usuario",
+      "status": "active",
+      "email_verified": true,
+      "vehicles": [
+        {"marca": "Toyota", "modelo": "Corolla", "anio": 2020, "kilometraje": 35000, "patente": "USR-001", "color": "Blanco", "combustible": "nafta", "transmision": "automatica"}
+      ]
+    },
+    {
+      "email": "carla.mendoza@example.pe",
+      "password": "usuario",
+      "role": "usuario",
+      "status": "active",
+      "email_verified": true,
+      "vehicles": [
+        {"marca": "Toyota", "modelo": "Yaris", "anio": 2019, "kilometraje": 48000, "patente": "AKM-721", "color": "Blanco", "combustible": "nafta", "transmision": "manual"}
+      ]
+    },
+    {
+      "email": "jorge.salazar@example.pe",
+      "password": "usuario",
+      "role": "usuario",
+      "status": "active",
+      "email_verified": true,
+      "vehicles": [
+        {"marca": "Hyundai", "modelo": "Accent", "anio": 2020, "kilometraje": 32000, "patente": "BTC-104", "color": "Gris", "combustible": "nafta", "transmision": "automatica"},
+        {"marca": "Kia", "modelo": "Rio", "anio": 2018, "kilometraje": 71000, "patente": "BLM-559", "color": "Rojo", "combustible": "nafta", "transmision": "manual"}
+      ]
+    },
+    {
+      "email": "lucia.fernandez@example.pe",
+      "password": "usuario",
+      "role": "usuario",
+      "status": "active",
+      "email_verified": true,
+      "vehicles": [
+        {"marca": "Nissan", "modelo": "Versa", "anio": 2021, "kilometraje": 22000, "patente": "AVK-912", "color": "Negro", "combustible": "nafta", "transmision": "automatica"}
+      ]
+    },
+    {
+      "email": "pedro.vargas@example.pe",
+      "password": "usuario",
+      "role": "usuario",
+      "status": "active",
+      "email_verified": true,
+      "vehicles": [
+        {"marca": "Chevrolet", "modelo": "Spark", "anio": 2017, "kilometraje": 89000, "patente": "AHJ-263", "color": "Azul", "combustible": "nafta", "transmision": "manual"}
+      ]
+    },
+    {
+      "email": "andrea.quispe@example.pe",
+      "password": "usuario",
+      "role": "usuario",
+      "status": "active",
+      "email_verified": true,
+      "vehicles": [
+        {"marca": "Mitsubishi", "modelo": "Mirage", "anio": 2022, "kilometraje": 12500, "patente": "AYE-887", "color": "Plata", "combustible": "nafta", "transmision": "automatica"}
+      ]
+    }
+  ]
+}

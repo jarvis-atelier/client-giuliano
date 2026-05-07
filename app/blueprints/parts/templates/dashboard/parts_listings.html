@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Mis repuestos — {{ BRAND_NAME }}{% endblock %}
+
+{% block content %}
+<section class="dashboard container">
+  <header class="dashboard__head">
+    <h1 class="title-1">Mis repuestos</h1>
+    <a class="btn btn--brand" href="{{ url_for('parts.dashboard_listing_new') }}">+ Nuevo repuesto</a>
+  </header>
+
+  {% if listings %}
+    <div class="listings-list">
+      {% for p in listings %}
+        <article class="listing-row-mgr {% if not p.active %}listing-row-mgr--off{% endif %}">
+          <div class="listing-row-mgr__media">
+            {% if p.foto_path %}
+              <img src="{{ url_for('media.serve', path=p.foto_path) }}" alt="{{ p.nombre }}">
+            {% else %}
+              {% include "icons/package.svg" ignore missing %}
+            {% endif %}
+          </div>
+          <div class="listing-row-mgr__info">
+            <h3>{{ p.nombre }}</h3>
+            <p class="label-secondary">
+              {{ p.marca or 'Marca s/d' }}{% if p.modelo_compatible %} · {{ p.modelo_compatible }}{% endif %}
+            </p>
+            <p class="label-tertiary">
+              ${{ '{:,.2f}'.format(p.precio).replace(',', 'X').replace('.', ',').replace('X', '.') }}
+              · stock {{ p.stock }} · entrega {{ p.dias_entrega }} día{{ 's' if p.dias_entrega != 1 else '' }}
+              {% if not p.active %} · <em>oculto</em>{% endif %}
+            </p>
+          </div>
+          <div class="listing-row-mgr__actions">
+            <a class="btn btn--ghost btn--sm" href="{{ url_for('parts.dashboard_listing_edit', listing_id=p.id) }}">Editar</a>
+            <form method="post" action="{{ url_for('parts.dashboard_listing_delete', listing_id=p.id) }}"
+                  data-confirm="¿Eliminar este repuesto del catálogo?">
+              {{ delete_form.hidden_tag() }}
+              <button type="submit" class="btn btn--ghost btn--sm btn--danger">Eliminar</button>
+            </form>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="empty-state">
+      {% include "icons/package.svg" ignore missing %}
+      <h3 class="title-3">Todavía no publicaste repuestos</h3>
+      <p class="label-secondary">Agregá tu primera pieza para que los usuarios puedan elegirte.</p>
+      <a class="btn btn--brand" href="{{ url_for('parts.dashboard_listing_new') }}">Crear repuesto</a>
+    </div>
+  {% endif %}
+</section>
+{% endblock %}

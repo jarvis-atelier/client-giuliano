@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% from "partials/_empty_state.html" import empty_state %}
+
+{% block title %}Cotización #{{ qr.id }} · {{ BRAND_NAME }}{% endblock %}
+
+{% block content %}
+<section class="quote-detail">
+  <header class="page-head row row--between">
+    <div>
+      <p class="label-tertiary text-footnote">Solicitud #{{ qr.id }} · {{ qr.created_at.strftime('%d/%m/%Y') }}</p>
+      <h1 class="title-1">Tu solicitud</h1>
+    </div>
+    <span class="badge badge--status badge--status-{{ qr.status.value }}">
+      {{ qr.status.value|replace('_', ' ') }}
+    </span>
+  </header>
+
+  <article class="card quote-detail__brief">
+    <p class="text-callout">{{ qr.descripcion }}</p>
+    <div class="row row--wrap text-footnote label-secondary">
+      <span>Urgencia <b>{{ qr.urgencia.value }}</b></span>
+      {% if qr.expires_at %}<span>Expira {{ qr.expires_at.strftime('%d/%m/%Y') }}</span>{% endif %}
+      <span>{{ qr.targets|length }} taller(es) notificado(s)</span>
+    </div>
+  </article>
+
+  {% if metrics.count > 0 %}
+    <div class="quote-detail__stats grid grid--3">
+      <div class="card">
+        <p class="text-footnote label-secondary">Respuestas</p>
+        <p class="title-2">{{ metrics.count }}</p>
+      </div>
+      <div class="card">
+        <p class="text-footnote label-secondary">Mejor precio</p>
+        <p class="title-2">$ {{ '{:,.0f}'.format(metrics.min_precio).replace(',', '.') }}</p>
+      </div>
+      <div class="card">
+        <p class="text-footnote label-secondary">Promedio</p>
+        <p class="title-2">$ {{ '{:,.0f}'.format(metrics.avg_precio).replace(',', '.') }}</p>
+      </div>
+    </div>
+
+    <div class="row form-actions">
+      <a class="btn btn--brand btn--lg" href="{{ url_for('quotes.compare', request_id=qr.id) }}">
+        Comparar y elegir
+      </a>
+    </div>
+  {% else %}
+    {{ empty_state(
+        icon='clock',
+        title='Estamos esperando respuestas',
+        body='Te avisamos por email cuando lleguen.',
+    ) }}
+  {% endif %}
+
+  {% if qr.user_id == current_user.id and qr.status.value == 'abierta' %}
+    <form method="post"
+          action="{{ url_for('quotes.cancel', request_id=qr.id) }}"
+          class="quote-detail__cancel"
+          data-confirm="¿Cancelar esta solicitud? Vamos a avisarles a los talleres y no vas a poder reabrirla.">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button type="submit" class="btn btn--ghost">Cancelar solicitud</button>
+    </form>
+  {% endif %}
+</section>
+{% endblock %}

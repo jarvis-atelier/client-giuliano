@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% from "partials/_empty_state.html" import empty_state %}
+
+{% block title %}Panel del taller · {{ BRAND_NAME }}{% endblock %}
+
+{% block content %}
+<section class="row row--between page-head">
+  <div>
+    <h1 class="title-1">Panel del taller</h1>
+    <p class="label-secondary">Gestioná tu perfil y respondé cotizaciones.</p>
+  </div>
+  <a class="btn btn--brand" href="{{ url_for('workshops.edit_profile') }}">Editar perfil</a>
+</section>
+
+{% if workshop %}
+  <article class="card ws-dashboard__card">
+    <h2 class="title-3">{{ workshop.nombre }}</h2>
+    <p class="label-secondary">{{ workshop.direccion }} · {{ workshop.ciudad }}</p>
+    <div class="row row--wrap">
+      <span class="badge">{{ workshop.rating_count }} reseñas</span>
+      <span class="badge badge--brand">{% if workshop.approved %}Publicado{% else %}Borrador{% endif %}</span>
+    </div>
+    <div class="row row--wrap form-actions">
+      <a class="btn btn--ghost" href="{{ url_for('workshops.detail', slug=workshop.slug) }}">Ver perfil público</a>
+      <a class="btn btn--ghost" href="{{ url_for('workshops.my_jobs') }}">Mis trabajos</a>
+    </div>
+  </article>
+{% else %}
+  {{ empty_state(
+      icon='wrench',
+      title='Configurá tu perfil',
+      body='Antes de aparecer en las búsquedas necesitamos tus datos.',
+      cta_label='Completar perfil',
+      cta_href=url_for('workshops.edit_profile'),
+  ) }}
+{% endif %}
+{% endblock %}

@@ -1,0 +1,113 @@
+{# Role-aware bottom-nav. Each role sees only the links it can actually access. #}
+{% set role = current_user.role.value if current_user.is_authenticated and current_user.role else 'guest' %}
+{% set ep = request.endpoint or '' %}
+
+{% if role == 'usuario' %}
+<nav class="bottom-nav" aria-label="Navegación principal">
+  <a class="bottom-nav__item" href="{{ url_for('core.index') }}"
+     {% if ep == 'core.index' %}aria-current="page"{% endif %}>
+    {% include "icons/home.svg" ignore missing %}
+    <span>Home</span>
+  </a>
+  <a class="bottom-nav__item" href="{{ url_for('workshops.index') }}"
+     {% if ep.startswith('workshops.') %}aria-current="page"{% endif %}>
+    {% include "icons/wrench.svg" ignore missing %}
+    <span>Servicios</span>
+  </a>
+  <a class="bottom-nav__item bottom-nav__item--cta" href="{{ url_for('quotes.new') }}" aria-label="Cotización nueva">
+    {% include "icons/plus-circle.svg" ignore missing %}
+  </a>
+  <a class="bottom-nav__item" href="{{ url_for('vehicles.index') }}"
+     {% if ep.startswith('vehicles.') %}aria-current="page"{% endif %}>
+    {% include "icons/car.svg" ignore missing %}
+    <span>Vehículos</span>
+  </a>
+  <a class="bottom-nav__item" href="{{ url_for('quotes.index') }}"
+     {% if ep == 'quotes.index' or ep == 'quotes.detail' or ep == 'quotes.compare' %}aria-current="page"{% endif %}>
+    {% include "icons/inbox.svg" ignore missing %}
+    <span>Pedidos</span>
+  </a>
+</nav>
+
+{% elif role == 'taller' %}
+<nav class="bottom-nav" aria-label="Navegación principal">
+  <a class="bottom-nav__item" href="{{ url_for('quotes.taller_pending') }}"
+     {% if ep == 'quotes.taller_pending' %}aria-current="page"{% endif %}>
+    {% include "icons/inbox.svg" ignore missing %}
+    <span>Cola</span>
+  </a>
+  <a class="bottom-nav__item" href="{{ url_for('tracking.dashboard') }}"
+     {% if ep.startswith('tracking.') %}aria-current="page"{% endif %}>
+    {% include "icons/clock.svg" ignore missing %}
+    <span>Trabajos</span>
+  </a>
+  <a class="bottom-nav__item bottom-nav__item--cta" href="{{ url_for('workshops.me') }}" aria-label="Mi taller">
+    {% include "icons/wrench.svg" ignore missing %}
+  </a>
+  <a class="bottom-nav__item" href="{{ url_for('workshops.index') }}"
+     {% if ep == 'workshops.index' or ep == 'workshops.detail' %}aria-current="page"{% endif %}>
+    {% include "icons/map-pin.svg" ignore missing %}
+    <span>Buscar</span>
+  </a>
+  <a class="bottom-nav__item" href="{{ url_for('workshops.me') }}"
+     {% if ep == 'workshops.me' %}aria-current="page"{% endif %}>
+    {% include "icons/user.svg" ignore missing %}
+    <span>Perfil</span>
+  </a>
+</nav>
+
+{% elif role == 'tienda' %}
+<nav class="bottom-nav" aria-label="Navegación principal">
+  <a class="bottom-nav__item" href="{{ url_for('parts.dashboard_listings') }}"
+     {% if ep == 'parts.dashboard_listings' %}aria-current="page"{% endif %}>
+    {% include "icons/package.svg" ignore missing %}
+    <span>Catálogo</span>
+  </a>
+  <a class="bottom-nav__item" href="{{ url_for('parts.search') }}"
+     {% if ep == 'parts.search' %}aria-current="page"{% endif %}>
+    {% include "icons/search.svg" ignore missing %}
+    <span>Buscar</span>
+  </a>
+  <a class="bottom-nav__item bottom-nav__item--cta" href="{{ url_for('parts.dashboard_listing_new') }}" aria-label="Agregar repuesto">
+    {% include "icons/plus-circle.svg" ignore missing %}
+  </a>
+  <a class="bottom-nav__item" href="{{ url_for('core.index') }}"
+     {% if ep == 'core.index' %}aria-current="page"{% endif %}>
+    {% include "icons/home.svg" ignore missing %}
+    <span>Home</span>
+  </a>
+  <a class="bottom-nav__item" href="{{ url_for('parts.dashboard_listings') }}"
+     {% if ep == 'parts.dashboard_listings' %}aria-current="page"{% endif %}>
+    {% include "icons/user.svg" ignore missing %}
+    <span>Perfil</span>
+  </a>
+</nav>
+
+{% else %}
+{# Guest — keep the original public-facing nav #}
+<nav class="bottom-nav" aria-label="Navegación principal">
+  <a class="bottom-nav__item" href="{{ url_for('core.index') }}"
+     {% if ep == 'core.index' %}aria-current="page"{% endif %}>
+    {% include "icons/home.svg" ignore missing %}
+    <span>Home</span>
+  </a>
+  <a class="bottom-nav__item" href="{{ url_for('workshops.index') }}"
+     {% if ep.startswith('workshops.') %}aria-current="page"{% endif %}>
+    {% include "icons/wrench.svg" ignore missing %}
+    <span>Servicios</span>
+  </a>
+  <a class="bottom-nav__item bottom-nav__item--cta" href="{{ url_for('auth.register') }}" aria-label="Crear cuenta">
+    {% include "icons/plus-circle.svg" ignore missing %}
+  </a>
+  <a class="bottom-nav__item" href="{{ url_for('parts.search') }}"
+     {% if ep == 'parts.search' %}aria-current="page"{% endif %}>
+    {% include "icons/package.svg" ignore missing %}
+    <span>Repuestos</span>
+  </a>
+  <a class="bottom-nav__item" href="{{ url_for('auth.login') }}"
+     {% if ep.startswith('auth.') %}aria-current="page"{% endif %}>
+    {% include "icons/user.svg" ignore missing %}
+    <span>Ingresar</span>
+  </a>
+</nav>
+{% endif %}

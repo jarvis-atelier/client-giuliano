@@ -1,0 +1,11 @@
+Nueva solicitud de cotización — {{ BRAND_NAME }}
+
+Un cliente solicitó una cotización a tu taller.
+
+{% if qr %}Solicitud: #{{ qr.id }}{% if qr.urgencia %} — urgencia {{ qr.urgencia.value }}{% endif %}{% endif %}
+
+Ingresá al panel: {{ url_for('quotes.taller_pending', _external=True) }}
+
+Respondé pronto para mejorar tu rating.
+
+— Equipo {{ BRAND_NAME }}

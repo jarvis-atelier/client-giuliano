@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+{% block title %}{{ part.nombre }} — {{ BRAND_NAME }}{% endblock %}
+
+{% block content %}
+<section class="part-detail container">
+  <a class="back-link" href="{{ url_for('parts.search') }}">← Ver más repuestos</a>
+
+  <article class="part-detail__hero card">
+    <div class="part-detail__media">
+      {% if part.foto_path %}
+        <img src="{{ url_for('media.serve', path=part.foto_path) }}" alt="{{ part.nombre }}">
+      {% else %}
+        <div class="part-detail__media-placeholder">{% include "icons/package.svg" ignore missing %}</div>
+      {% endif %}
+    </div>
+    <div class="part-detail__head">
+      <h1 class="title-1">{{ part.nombre }}</h1>
+      <p class="label-secondary">
+        {{ part.marca or 'Marca s/d' }}
+        {% if part.modelo_compatible %} · {{ part.modelo_compatible }}{% endif %}
+        {% if part.anio_compat_min or part.anio_compat_max %}
+          · Años {{ part.anio_compat_min or '—' }}–{{ part.anio_compat_max or '—' }}
+        {% endif %}
+      </p>
+      {% if part.codigo_oem %}<p class="label-tertiary">OEM: {{ part.codigo_oem }}</p>{% endif %}
+      {% if part.descripcion %}
+        <p class="part-detail__desc">{{ part.descripcion }}</p>
+      {% endif %}
+    </div>
+  </article>
+
+  {% if active_order %}
+    <div class="banner banner--brand-tint">
+      Estás agregando repuestos a la orden #{{ active_order.id }}.
+    </div>
+  {% endif %}
+
+  <section class="part-listings">
+    <h2 class="title-2">Opciones disponibles</h2>
+    <table class="listings-table desktop-only">
+      <thead>
+        <tr>
+          <th>Tienda</th>
+          <th>Precio</th>
+          <th>Stock</th>
+          <th>Entrega</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="listing-row best-price-card">
+          <td class="listing-row__store">
+            {{ part.store.nombre if part.store else 'Tienda' }}
+            <span class="badge badge--brand">Mejor precio</span>
+          </td>
+          <td class="listing-row__price">
+            ${{ '{:,.2f}'.format(part.precio).replace(',', 'X').replace('.', ',').replace('X', '.') }}
+          </td>
+          <td>
+            {% if available <= 0 %}
+              <span class="badge badge--danger">Sin stock</span>
+            {% elif available < 3 %}
+              <span class="badge badge--warn">{{ available }} disponibles</span>
+            {% else %}
+              <span class="badge badge--ok">{{ available }} disponibles</span>
+            {% endif %}
+          </td>
+          <td>{{ part.dias_entrega }} día{{ 's' if part.dias_entrega != 1 else '' }}</td>
+          <td>
+            {% if current_user.is_authenticated and (active_order or user_active_orders) %}
+              <form method="post" action="{{ url_for('parts.select', part_id=part.id) }}">
+                {{ select_form.hidden_tag() }}
+                <input type="hidden" name="listing_id" value="{{ part.id }}">
+                {% if active_order %}
+                  <input type="hidden" name="order_id" value="{{ active_order.id }}">
+                {% else %}
+                  <input type="hidden" name="order_id" value="{{ user_active_orders[0].id }}">
+                {% endif %}
+                <button type="submit" class="btn btn--brand btn--sm" {% if available <= 0 %}disabled{% endif %}>
+                  Elegir esta opción
+                </button>
+              </form>
+            {% elif current_user.is_authenticated %}
+              <span class="label-tertiary">Necesitás una orden activa</span>
+            {% else %}
+              <a class="btn btn--ghost btn--sm" href="{{ url_for('auth.login') }}">Iniciar sesión</a>
+            {% endif %}
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="listing-cards mobile-only">
+      <article class="listing-card best-price-card">
+        <header class="listing-card__head">
+          <h3>{{ part.store.nombre if part.store else 'Tienda' }}</h3>
+          <span class="badge badge--brand">Mejor precio</span>
+        </header>
+        <p class="listing-card__price">
+          ${{ '{:,.2f}'.format(part.precio).replace(',', 'X').replace('.', ',').replace('X', '.') }}
+        </p>
+        <p class="listing-card__meta label-secondary">
+          {% if available <= 0 %}
+            Sin stock
+          {% elif available < 3 %}
+            Quedan {{ available }} unidades
+          {% else %}
+            {{ available }} disponibles
+          {% endif %}
+          · entrega {{ part.dias_entrega }} día{{ 's' if part.dias_entrega != 1 else '' }}
+        </p>
+        {% if part.observaciones %}<p class="listing-card__notes">{{ part.observaciones }}</p>{% endif %}
+        {% if current_user.is_authenticated and (active_order or user_active_orders) %}
+          <form method="post" action="{{ url_for('parts.select', part_id=part.id) }}">
+            {{ select_form.hidden_tag() }}
+            <input type="hidden" name="listing_id" value="{{ part.id }}">
+            {% if active_order %}
+              <input type="hidden" name="order_id" value="{{ active_order.id }}">
+            {% else %}
+              <input type="hidden" name="order_id" value="{{ user_active_orders[0].id }}">
+            {% endif %}
+            <button type="submit" class="btn btn--brand btn--lg btn--block" {% if available <= 0 %}disabled{% endif %}>
+              Elegir esta opción
+            </button>
+          </form>
+        {% elif current_user.is_authenticated %}
+          <p class="label-tertiary">Necesitás tener una cotización aceptada para agregar este repuesto.</p>
+        {% else %}
+          <a class="btn btn--ghost btn--block" href="{{ url_for('auth.login') }}">Iniciar sesión</a>
+        {% endif %}
+      </article>
+    </div>
+  </section>
+</section>
+{% endblock %}

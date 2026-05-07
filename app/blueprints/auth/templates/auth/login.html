@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% from "partials/_form_field.html" import form_field %}
+{% block title %}Ingresar — {{ BRAND_NAME }}{% endblock %}
+
+{% block content %}
+<section class="auth-shell">
+  <div class="auth-card">
+    <header class="auth-card__head">
+      <h1 class="title-1">Hola de nuevo</h1>
+      <p class="label-secondary">Entrá a tu cuenta para continuar.</p>
+    </header>
+
+    <form method="post" novalidate class="auth-form" autocomplete="on">
+      {{ form.hidden_tag() }}
+      {% if request.args.get('next') %}
+        <input type="hidden" name="next" value="{{ request.args.get('next') }}">
+      {% endif %}
+
+      {{ form_field(form.email) }}
+      {{ form_field(form.password) }}
+
+      <label class="checkbox-row">
+        {{ form.remember() }}
+        <span>{{ form.remember.label.text }}</span>
+      </label>
+
+      <div class="auth-actions">
+        {{ form.submit(class_='btn btn--brand btn--lg btn--block') }}
+      </div>
+
+      <p class="auth-footer label-secondary">
+        <a href="{{ url_for('auth.forgot') }}">Olvidé mi contraseña</a>
+        <span aria-hidden="true">·</span>
+        ¿Sin cuenta? <a href="{{ url_for('auth.register') }}">Crearla</a>
+      </p>
+    </form>
+  </div>
+</section>
+{% endblock %}

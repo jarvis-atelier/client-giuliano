@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% from "partials/_empty_state.html" import empty_state %}
+
+{% block title %}Mis trabajos · {{ BRAND_NAME }}{% endblock %}
+
+{% block content %}
+<header class="page-head">
+  <h1 class="title-1">Mis trabajos</h1>
+  <p class="label-secondary">El historial completo se activa con el módulo de tracking (Lote 7).</p>
+</header>
+
+{{ empty_state(
+    icon='clock',
+    title='Próximamente',
+    body='Cuando recibas tu primer trabajo confirmado, vas a verlo acá.',
+) }}
+{% endblock %}

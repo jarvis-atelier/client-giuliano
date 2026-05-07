@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}Admin · Audit log — {{ BRAND_NAME }}{% endblock %}
+
+{% block content %}
+<section class="spring-in">
+  <header class="page-head">
+    <h1 class="title-1">Audit log</h1>
+    <p class="label-secondary">
+      {% if event_filter %}
+        Eventos filtrados por <code>{{ event_filter }}</code> — {{ events|length }} mostrado(s).
+      {% else %}
+        Últimos {{ events|length }} eventos del sistema (más reciente primero).
+      {% endif %}
+    </p>
+
+    {% if event_types %}
+      <form method="get" action="{{ url_for('admin.audit_log') }}" class="audit-event__filter">
+        <label for="event-filter" class="label-secondary text-footnote">Filtrar por tipo</label>
+        <select id="event-filter" name="event" onchange="this.form.submit()">
+          <option value="">Todos los eventos</option>
+          {% for et in event_types %}
+            <option value="{{ et }}" {% if event_filter == et %}selected{% endif %}>{{ et }}</option>
+          {% endfor %}
+        </select>
+        {% if event_filter %}
+          <a class="btn btn--ghost btn--sm" href="{{ url_for('admin.audit_log') }}">Limpiar filtro</a>
+        {% endif %}
+      </form>
+    {% endif %}
+  </header>
+
+  {% if not events %}
+    <div class="admin-empty">
+      <h3 class="title-3">Sin eventos registrados.</h3>
+      <p>
+        {% if event_filter %}
+          No hay eventos del tipo <code>{{ event_filter }}</code> en el archivo actual.
+        {% else %}
+          El archivo <code>instance/audit.log</code> está vacío o no existe.
+        {% endif %}
+      </p>
+    </div>
+  {% else %}
+    <div class="stack">
+      {% for ev in events %}
+        <article class="audit-event">
+          <header class="audit-event__head">
+            <span class="audit-event__type">{{ ev.event or '—' }}</span>
+            <span class="audit-event__time">{{ ev.ts or '' }}</span>
+            {% if ev.actor_id %}<span class="audit-event__actor">actor: #{{ ev.actor_id }}</span>{% endif %}
+            {% if ev.target_id %}<span class="audit-event__actor">target: #{{ ev.target_id }}</span>{% endif %}
+          </header>
+          <details>
+            <summary class="text-footnote label-secondary">Ver payload completo</summary>
+            <pre class="audit-event__payload">{{ ev|tojson(indent=2) }}</pre>
+          </details>
+        </article>
+      {% endfor %}
+    </div>
+  {% endif %}
+</section>
+{% endblock %}

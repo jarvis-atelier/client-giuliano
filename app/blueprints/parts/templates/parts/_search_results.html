@@ -1,0 +1,54 @@
+<div id="parts-results" class="parts-results">
+  {% if result.cards %}
+    <p class="parts-results__count label-secondary">{{ result.total }} resultado{{ 's' if result.total != 1 else '' }}</p>
+    <div class="parts-grid">
+      {% for card in result.cards %}
+        {% set p = card.part %}
+        <a class="part-card" href="{{ url_for('parts.detail', part_id=p.id) }}">
+          <div class="part-card__media">
+            {% if p.foto_path %}
+              <img src="{{ url_for('media.serve', path=p.foto_path) }}" alt="{{ p.nombre }}">
+            {% else %}
+              {% include "icons/package.svg" ignore missing %}
+            {% endif %}
+          </div>
+          <div class="part-card__body">
+            <h3 class="part-card__title">{{ p.nombre }}</h3>
+            <p class="part-card__sub label-secondary">
+              {{ p.marca or 'Marca s/d' }}{% if p.modelo_compatible %} · {{ p.modelo_compatible }}{% endif %}
+            </p>
+            <div class="part-card__price-row">
+              <span class="part-card__price">${{ '{:,.2f}'.format(p.precio).replace(',', 'X').replace('.', ',').replace('X', '.') }}</span>
+              {% if card.available <= 0 %}
+                <span class="badge badge--danger">Sin stock</span>
+              {% elif card.available < 3 %}
+                <span class="badge badge--warn">Quedan {{ card.available }}</span>
+              {% else %}
+                <span class="badge badge--ok">Disponible</span>
+              {% endif %}
+            </div>
+            <p class="part-card__delivery label-tertiary">Entrega ~{{ p.dias_entrega }} día{{ 's' if p.dias_entrega != 1 else '' }}</p>
+          </div>
+        </a>
+      {% endfor %}
+    </div>
+    {% set total_pages = ((result.total + result.per_page - 1) // result.per_page) if result.per_page else 1 %}
+    {% if total_pages > 1 %}
+      <nav class="pagination" aria-label="Paginación">
+        {% if result.page > 1 %}
+          <a class="btn btn--ghost btn--sm" href="?page={{ result.page - 1 }}{% if request.query_string %}&{{ request.query_string.decode() | replace('page=' ~ result.page, '') }}{% endif %}">Anterior</a>
+        {% endif %}
+        <span class="label-secondary">Página {{ result.page }} de {{ total_pages }}</span>
+        {% if result.page < total_pages %}
+          <a class="btn btn--ghost btn--sm" href="?page={{ result.page + 1 }}{% if request.query_string %}&{{ request.query_string.decode() | replace('page=' ~ result.page, '') }}{% endif %}">Siguiente</a>
+        {% endif %}
+      </nav>
+    {% endif %}
+  {% else %}
+    <div class="empty-state">
+      {% include "icons/inbox.svg" ignore missing %}
+      <h3 class="title-3">No encontramos repuestos</h3>
+      <p class="label-secondary">Probá con otra búsqueda o pedí una cotización al taller para que sugiera repuestos.</p>
+    </div>
+  {% endif %}
+</div>

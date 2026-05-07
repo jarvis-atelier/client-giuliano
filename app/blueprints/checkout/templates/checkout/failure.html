@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %}Pago no procesado · {{ BRAND_NAME }}{% endblock %}
+
+{% block content %}
+<section class="checkout-failure container">
+  <div class="checkout-failure__hero">
+    <div class="checkout-failure__icon" aria-hidden="true">
+      {% include "icons/alert-circle.svg" ignore missing %}
+    </div>
+    <h1 class="title-1">No pudimos procesar el pago</h1>
+    <p class="label-secondary">
+      No se realizó ningún cargo. Probá de nuevo desde el resumen del pedido o
+      contactanos si el problema persiste.
+    </p>
+  </div>
+
+  <article class="checkout-failure__summary card">
+    <h2 class="title-3">Pedido #{{ order.id }}</h2>
+    <p class="label-secondary">Total: {{ order.total|currency_pen }}</p>
+  </article>
+
+  <div class="checkout-failure__cta">
+    <a class="btn btn--brand btn--lg" href="{{ url_for('checkout.review', order_id=order.id) }}">
+      Reintentar pago
+    </a>
+    <a class="btn btn--ghost" href="{{ url_for('core.index') }}#faq">Ver FAQ</a>
+  </div>
+</section>
+{% endblock %}

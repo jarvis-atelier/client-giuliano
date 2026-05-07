@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% block title %}Admin · {{ user.email }} — {{ BRAND_NAME }}{% endblock %}
+
+{% block content %}
+<section class="spring-in">
+  <header class="page-head">
+    <a class="text-footnote" href="{{ url_for('admin.users_list') }}">← Volver al listado</a>
+    <h1 class="title-1">{{ user.email }}</h1>
+    <p class="label-secondary">
+      <span class="adm-badge">{{ user.role.value }}</span>
+      <span class="adm-badge adm-badge--{{ user.status.value }}">{{ user.status.value|replace('_',' ') }}</span>
+    </p>
+  </header>
+
+  <div class="grid grid--auto" style="gap:var(--space-4);">
+    <article class="metric-card">
+      <h3 class="title-3">Información</h3>
+      <dl class="stack">
+        <div><dt class="label-secondary">Email verificado</dt><dd>{{ 'Sí' if user.email_verified else 'No' }}</dd></div>
+        <div><dt class="label-secondary">Email opt-out</dt><dd>{{ 'Sí' if user.email_opted_out else 'No' }}</dd></div>
+        <div><dt class="label-secondary">Último login</dt><dd>{{ user.last_login_at.strftime('%d/%m/%Y %H:%M') if user.last_login_at else 'Nunca' }}</dd></div>
+        <div><dt class="label-secondary">Creado</dt><dd>{{ user.created_at.strftime('%d/%m/%Y %H:%M') }}</dd></div>
+      </dl>
+    </article>
+
+    {% if user.workshop_profile %}
+      <article class="metric-card">
+        <h3 class="title-3">Perfil taller</h3>
+        <dl class="stack">
+          <div><dt class="label-secondary">Aprobación</dt><dd><span class="adm-badge adm-badge--{{ user.workshop_profile.approval_status.value }}">{{ user.workshop_profile.approval_status.value }}</span></dd></div>
+          {% if user.workshop_profile.reject_reason %}
+            <div><dt class="label-secondary">Motivo rechazo</dt><dd>{{ user.workshop_profile.reject_reason }}</dd></div>
+          {% endif %}
+          {% if user.workshop_profile.approved_at %}
+            <div><dt class="label-secondary">Decidido</dt><dd>{{ user.workshop_profile.approved_at.strftime('%d/%m/%Y %H:%M') }}</dd></div>
+          {% endif %}
+        </dl>
+      </article>
+    {% endif %}
+
+    {% if user.store_profile %}
+      <article class="metric-card">
+        <h3 class="title-3">Perfil tienda</h3>
+        <dl class="stack">
+          <div><dt class="label-secondary">Aprobación</dt><dd><span class="adm-badge adm-badge--{{ user.store_profile.approval_status.value }}">{{ user.store_profile.approval_status.value }}</span></dd></div>
+          {% if user.store_profile.reject_reason %}
+            <div><dt class="label-secondary">Motivo rechazo</dt><dd>{{ user.store_profile.reject_reason }}</dd></div>
+          {% endif %}
+        </dl>
+      </article>
+    {% endif %}
+  </div>
+
+  <section class="metric-card" style="margin-top:var(--space-5);">
+    <h3 class="title-3">Acciones</h3>
+    <div class="row row--wrap" style="gap:var(--space-3);">
+      {% if user.status.value != 'suspended' and user.id != current_user.id %}
+        <form method="post" action="{{ url_for('admin.users_suspend', user_id=user.id) }}">
+          {{ action_form.hidden_tag() }}
+          <button type="submit" class="btn btn--ghost" data-confirm="¿Suspender {{ user.email }}?">Suspender cuenta</button>
+        </form>
+      {% endif %}
+      {% if user.status.value == 'suspended' %}
+        <form method="post" action="{{ url_for('admin.users_activate', user_id=user.id) }}">
+          {{ action_form.hidden_tag() }}
+          <button type="submit" class="btn btn--brand">Activar cuenta</button>
+        </form>
+      {% endif %}
+    </div>
+  </section>
+
+  <section class="metric-card" style="margin-top:var(--space-4);">
+    <h3 class="title-3">Cambiar rol</h3>
+    <p class="label-secondary text-footnote">Elevar a admin requiere confirmación.</p>
+    <form method="post" action="{{ url_for('admin.users_change_role', user_id=user.id) }}" class="row row--wrap" style="gap:var(--space-3);align-items:end;">
+      {{ role_form.hidden_tag() }}
+      <div class="form-group" style="margin:0;">
+        <label class="form-label" for="new_role">Nuevo rol</label>
+        {{ role_form.new_role(id="new_role", class_="select") }}
+      </div>
+      <button type="submit" class="btn btn--brand" data-confirm="¿Cambiar el rol de {{ user.email }}?">Aplicar cambio</button>
+    </form>
+  </section>
+</section>
+{% endblock %}

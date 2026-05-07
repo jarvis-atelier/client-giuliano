@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}Editar repuesto — {{ BRAND_NAME }}{% endblock %}
+
+{% block content %}
+<section class="spring-in" style="max-width:680px;margin:0 auto;">
+  <header class="page-head">
+    <a class="text-footnote" href="{{ url_for('admin.parts_list') }}">← Volver al catálogo</a>
+    <h1 class="title-1">Editar repuesto</h1>
+    <p class="label-secondary">{{ part.nombre }} — tienda #{{ part.store_id }}</p>
+  </header>
+
+  <form method="post" class="metric-card stack">
+    {{ form.hidden_tag() }}
+
+    <div class="form-group">
+      <label class="form-label" for="nombre">Nombre <span class="required-marker">*</span></label>
+      {{ form.nombre(id="nombre", class_="input" + (' has-error' if form.nombre.errors else '')) }}
+      {% for e in form.nombre.errors %}<small class="form-error">{{ e }}</small>{% endfor %}
+    </div>
+
+    <div class="grid grid--2">
+      <div class="form-group">
+        <label class="form-label" for="marca">Marca</label>
+        {{ form.marca(id="marca", class_="input") }}
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="modelo_compatible">Modelo compatible</label>
+        {{ form.modelo_compatible(id="modelo_compatible", class_="input") }}
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="sku">SKU</label>
+        {{ form.sku(id="sku", class_="input") }}
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="precio">Precio (PEN) <span class="required-marker">*</span></label>
+        {{ form.precio(id="precio", class_="input" + (' has-error' if form.precio.errors else '')) }}
+        {% for e in form.precio.errors %}<small class="form-error">{{ e }}</small>{% endfor %}
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="stock">Stock <span class="required-marker">*</span></label>
+        {{ form.stock(id="stock", class_="input" + (' has-error' if form.stock.errors else '')) }}
+        {% for e in form.stock.errors %}<small class="form-error">{{ e }}</small>{% endfor %}
+      </div>
+      <div class="form-group">
+        <label class="form-label">
+          {{ form.active() }} Visible en el catálogo público
+        </label>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label" for="descripcion">Descripción</label>
+      {{ form.descripcion(id="descripcion", class_="textarea", rows=4) }}
+    </div>
+
+    <div class="row" style="gap:var(--space-3);">
+      <button type="submit" class="btn btn--brand">Guardar cambios</button>
+      <a class="btn btn--ghost" href="{{ url_for('admin.parts_list') }}">Cancelar</a>
+    </div>
+  </form>
+</section>
+{% endblock %}

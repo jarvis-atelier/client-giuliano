@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% from "partials/_form_field.html" import form_field %}
+{% block title %}Recuperar contraseña — {{ BRAND_NAME }}{% endblock %}
+
+{% block content %}
+<section class="auth-shell">
+  <div class="auth-card">
+    <header class="auth-card__head">
+      <h1 class="title-1">Recuperar contraseña</h1>
+      <p class="label-secondary">Ingresá tu email y te enviamos un enlace para restablecerla.</p>
+    </header>
+
+    <form method="post" novalidate class="auth-form" autocomplete="on">
+      {{ form.hidden_tag() }}
+      {{ form_field(form.email) }}
+      <div class="auth-actions">
+        {{ form.submit(class_='btn btn--brand btn--lg btn--block') }}
+      </div>
+      <p class="auth-footer label-secondary">
+        <a href="{{ url_for('auth.login') }}">Volver a ingresar</a>
+      </p>
+    </form>
+  </div>
+</section>
+{% endblock %}

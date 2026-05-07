@@ -1,0 +1,10 @@
+{% macro form_field(field, help_text=None) %}
+  <div class="form-group">
+    {{ field.label(class_='form-label') }}
+    {{ field(class_='input') }}
+    {% if help_text %}<div class="form-help">{{ help_text }}</div>{% endif %}
+    {% if field.errors %}
+      {% for err in field.errors %}<div class="form-error">{{ err }}</div>{% endfor %}
+    {% endif %}
+  </div>
+{% endmacro %}

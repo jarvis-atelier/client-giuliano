@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% from "partials/_empty_state.html" import empty_state %}
+
+{% block title %}Solicitudes pendientes · {{ BRAND_NAME }}{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <h1 class="title-1">Solicitudes pendientes</h1>
+  <p class="label-secondary">Estos clientes están esperando tu cotización.</p>
+</section>
+
+{% if result.entries %}
+  <ol class="taller-pending">
+    {% for qr, target in result.entries %}
+      <li class="taller-pending__item spring-in">
+        <a class="card taller-pending__link" href="{{ url_for('quotes.respond', request_id=qr.id) }}">
+          <header class="row row--between">
+            <h3 class="card__title">Solicitud #{{ qr.id }}</h3>
+            <span class="badge badge--brand">Urgencia {{ qr.urgencia.value }}</span>
+          </header>
+          <p class="text-callout">{{ qr.descripcion[:160] }}{% if qr.descripcion|length > 160 %}…{% endif %}</p>
+          <p class="text-footnote label-secondary">
+            Recibida {{ qr.created_at.strftime('%d/%m %H:%M') }}
+            {% if qr.expires_at %} · Expira {{ qr.expires_at.strftime('%d/%m') }}{% endif %}
+            {% if target.viewed_at %} · Vista{% else %} · <b>Nueva</b>{% endif %}
+          </p>
+        </a>
+      </li>
+    {% endfor %}
+  </ol>
+{% else %}
+  {{ empty_state(
+      icon='inbox',
+      title='No hay solicitudes pendientes',
+      body='Cuando llegue una nueva, la vas a ver acá.',
+  ) }}
+{% endif %}
+{% endblock %}

@@ -1,0 +1,53 @@
+/* Order created (post-acceptance placeholder until Lote 6 ships /checkout/<id>) */
+
+.order-success {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-7) 0;
+}
+.order-success__hero {
+  max-width: 560px;
+  width: 100%;
+  text-align: center;
+  padding: var(--space-7) var(--space-5);
+  border-radius: var(--radius-xl);
+  background: var(--background-elevated);
+  border: 1px solid var(--separator);
+  box-shadow: var(--shadow-2);
+}
+.order-success__check {
+  display: inline-grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: rgba(16, 185, 129, 0.16);
+  color: #10b981;
+  margin-bottom: var(--space-4);
+}
+.order-success__check svg { width: 36px; height: 36px; }
+
+.order-success__summary {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+  margin: var(--space-5) 0;
+}
+.order-success__summary > div {
+  padding: var(--space-3);
+  background: var(--background-secondary);
+  border-radius: var(--radius-md);
+}
+.order-success__summary dt {
+  font-size: var(--fs-caption);
+  color: var(--label-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.order-success__summary dd {
+  margin: var(--space-1) 0 0;
+  font-size: var(--fs-title2);
+  font-weight: var(--fw-bold);
+  color: var(--label);
+}

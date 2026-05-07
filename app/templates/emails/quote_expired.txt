@@ -1,0 +1,10 @@
+Tu solicitud expiró — {{ BRAND_NAME }}
+
+Hola {{ user.email }},
+
+Tu solicitud de cotización venció sin que selecciones un taller. Si seguís
+necesitando el servicio, podés crear una nueva.
+
+Crear nueva solicitud: {{ url_for('quotes.new', _external=True) }}
+
+— Equipo {{ BRAND_NAME }}

@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block title %}{{ vehicle.marca }} {{ vehicle.modelo }} · {{ BRAND_NAME }}{% endblock %}
+
+{% block content %}
+<section class="garage-card garage-card--detail spring-in">
+  <div class="garage-card__photo garage-card__photo--lg">
+    {% if vehicle.foto_path %}
+      <img src="{{ url_for('media.serve', path=vehicle.foto_path) }}" alt="{{ vehicle.marca }} {{ vehicle.modelo }}">
+    {% else %}
+      <div class="garage-card__photo-placeholder" aria-hidden="true">
+        {% include "icons/car.svg" ignore missing %}
+      </div>
+    {% endif %}
+  </div>
+
+  <div class="garage-card__info">
+    <h1 class="title-1">{{ vehicle.marca }} {{ vehicle.modelo }}</h1>
+    <p class="label-secondary">{{ vehicle.anio }}{% if vehicle.color %} · {{ vehicle.color }}{% endif %}</p>
+    {% if vehicle.patente %}<p class="badge">{{ vehicle.patente }}</p>{% endif %}
+
+    <ul class="garage-card__metrics garage-card__metrics--detail">
+      {% if vehicle.kilometraje is not none %}
+        <li><span class="metric__label">Kilometraje</span><span class="metric__value">{{ '{:,}'.format(vehicle.kilometraje).replace(',', '.') }} km</span></li>
+      {% endif %}
+      {% if vehicle.proxima_revision %}
+        <li><span class="metric__label">Próx. revisión</span><span class="metric__value">{{ vehicle.proxima_revision.strftime('%d/%m/%Y') }}</span></li>
+      {% endif %}
+      {% if vehicle.ultimo_aceite_km is not none %}
+        <li><span class="metric__label">Último aceite</span><span class="metric__value">{{ '{:,}'.format(vehicle.ultimo_aceite_km).replace(',', '.') }} km</span></li>
+      {% endif %}
+      {% if vehicle.presion_psi is not none %}
+        <li><span class="metric__label">Presión recomendada</span><span class="metric__value">{{ vehicle.presion_psi }} psi</span></li>
+      {% endif %}
+      {% if vehicle.combustible %}
+        <li><span class="metric__label">Combustible</span><span class="metric__value">{{ vehicle.combustible.value|capitalize }}</span></li>
+      {% endif %}
+      {% if vehicle.transmision %}
+        <li><span class="metric__label">Transmisión</span><span class="metric__value">{{ vehicle.transmision.value|capitalize }}</span></li>
+      {% endif %}
+    </ul>
+
+    {% if vehicle.notas %}
+      <p class="vehicle-notes">{{ vehicle.notas }}</p>
+    {% endif %}
+
+    <div class="row row--wrap form-actions">
+      <a class="btn btn--brand" href="{{ url_for('quotes.index') }}">Pedir cotización</a>
+      <a class="btn btn--ghost" href="{{ url_for('vehicles.edit', vehicle_id=vehicle.id) }}">Editar</a>
+      <form method="post" action="{{ url_for('vehicles.delete', vehicle_id=vehicle.id) }}"
+            data-confirm="¿Eliminar este vehículo? Esta acción no se puede deshacer." class="inline-form">
+        {{ delete_form.hidden_tag() }}
+        <button type="submit" class="btn btn--ghost btn--danger">Eliminar</button>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}

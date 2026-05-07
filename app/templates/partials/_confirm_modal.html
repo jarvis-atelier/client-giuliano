@@ -1,0 +1,14 @@
+{# Reusable confirm modal — replaces native confirm() across the app.
+   Wired by app/static/js/confirm_modal.js: any element with [data-confirm]
+   intercepts the click, shows the modal with that message, and submits the
+   parent form on confirm. #}
+<dialog class="confirm-modal" id="app-confirm-modal" aria-labelledby="app-confirm-title" aria-describedby="app-confirm-body">
+  <form method="dialog" class="confirm-modal__inner glass">
+    <h2 class="confirm-modal__title" id="app-confirm-title">¿Confirmás la acción?</h2>
+    <p class="confirm-modal__body" id="app-confirm-body">Esta acción no se puede deshacer.</p>
+    <div class="confirm-modal__actions">
+      <button type="button" class="btn btn--ghost" value="cancel" data-confirm-cancel>Cancelar</button>
+      <button type="button" class="btn btn--brand" value="confirm" data-confirm-ok>Confirmar</button>
+    </div>
+  </form>
+</dialog>

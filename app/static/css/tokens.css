@@ -1,0 +1,214 @@
+:root {
+  /* BRAND (AUTOBIT — protagonista) */
+  --brand-red: #8E1F2A;
+  --brand-red-hover: #7A1923;
+  --brand-red-pressed: #66131C;
+  --brand-red-tint: rgba(142, 31, 42, 0.08);
+  --brand-red-tint-strong: rgba(142, 31, 42, 0.16);
+  --brand-on-red: #FFFFFF;
+
+  /* APPLE SEMANTIC PALETTE (light) */
+  --label: rgba(0, 0, 0, 0.92);
+  --label-secondary: rgba(60, 60, 67, 0.72);
+  --label-tertiary: rgba(60, 60, 67, 0.50);
+  --label-quaternary: rgba(60, 60, 67, 0.28);
+
+  --background: #FFFFFF;
+  --background-secondary: #F2F2F7;
+  --background-tertiary: #FFFFFF;
+  --background-elevated: #FFFFFF;
+
+  --separator: rgba(60, 60, 67, 0.18);
+  --separator-opaque: #C6C6C8;
+
+  --fill: rgba(120, 120, 128, 0.16);
+  --fill-secondary: rgba(120, 120, 128, 0.12);
+  --fill-tertiary: rgba(120, 120, 128, 0.08);
+  --fill-glass: rgba(255, 255, 255, 0.72);
+
+  --system-blue: #007AFF;
+  --system-green: #34C759;
+  --system-red: #FF3B30;
+  --system-orange: #FF9500;
+  --system-yellow: #FFCC00;
+
+  /* TYPOGRAPHY */
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
+               "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --fs-caption2: 11px;
+  --fs-caption: 12px;
+  --fs-footnote: 13px;
+  --fs-subhead: 15px;
+  --fs-callout: 16px;
+  --fs-body: 17px;
+  --fs-headline: 17px;
+  --fs-title3: 20px;
+  --fs-title2: 22px;
+  --fs-title1: 28px;
+  --fs-large-title: 34px;
+
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+
+  --lh-tight: 1.2;
+  --lh-normal: 1.4;
+  --lh-relaxed: 1.55;
+
+  --tracking-tight: -0.02em;
+  --tracking-normal: -0.01em;
+
+  /* SPACING (4-pt grid) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+
+  /* RADII */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-pill: 9999px;
+
+  /* SHADOWS */
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.04), 0 1px 3px rgba(0, 0, 0, 0.06);
+  --shadow-2: 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 24px rgba(0, 0, 0, 0.08);
+  --shadow-3: 0 4px 12px rgba(0, 0, 0, 0.08), 0 24px 48px rgba(0, 0, 0, 0.12);
+  --shadow-brand: 0 8px 24px rgba(142, 31, 42, 0.24);
+
+  /* Z-INDEX */
+  --z-base: 0;
+  --z-sticky: 100;
+  --z-bottom-nav: 200;
+  --z-header: 300;
+  --z-overlay: 400;
+  --z-modal: 500;
+  --z-toast: 600;
+  --z-tooltip: 700;
+
+  /* EASINGS */
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-glide: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --ease-snap: cubic-bezier(0.4, 0, 0.2, 1);
+
+  --dur-fast: 120ms;
+  --dur-base: 200ms;
+  --dur-slow: 320ms;
+  --dur-slower: 480ms;
+
+  /* GLASSMORPHISM */
+  --blur-thin: blur(8px) saturate(140%);
+  --blur-regular: blur(16px) saturate(160%);
+  --blur-thick: blur(24px) saturate(180%);
+
+  /* APP DIMENSIONS */
+  --bottom-nav-h: 68px;
+  --header-h: 56px;
+  --container-max: 1200px;
+  --container-pad: var(--space-4);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --label: rgba(255, 255, 255, 0.92);
+    --label-secondary: rgba(235, 235, 245, 0.72);
+    --label-tertiary: rgba(235, 235, 245, 0.50);
+    --label-quaternary: rgba(235, 235, 245, 0.28);
+
+    --background: #000000;
+    --background-secondary: #1C1C1E;
+    --background-tertiary: #2C2C2E;
+    --background-elevated: #1C1C1E;
+
+    --separator: rgba(84, 84, 88, 0.65);
+    --separator-opaque: #38383A;
+
+    --fill: rgba(120, 120, 128, 0.36);
+    --fill-secondary: rgba(120, 120, 128, 0.32);
+    --fill-tertiary: rgba(120, 120, 128, 0.24);
+    --fill-glass: rgba(28, 28, 30, 0.72);
+
+    /* Dark-mode brand-red lifted for WCAG AA contrast (4.5:1) on
+       --background-elevated #1C1C1E. The original #B53541 fell short. */
+    --brand-red: #E5616E;
+    --brand-red-hover: #F0707D;
+    --brand-red-pressed: #C84A57;
+    --brand-red-tint: rgba(229, 97, 110, 0.14);
+    --brand-red-tint-strong: rgba(229, 97, 110, 0.28);
+
+    --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.5);
+    --shadow-2: 0 8px 24px rgba(0, 0, 0, 0.6);
+    --shadow-3: 0 24px 48px rgba(0, 0, 0, 0.7);
+    --shadow-brand: 0 8px 24px rgba(229, 97, 110, 0.36);
+  }
+}
+
+[data-theme="dark"] {
+  --label: rgba(255, 255, 255, 0.92);
+  --label-secondary: rgba(235, 235, 245, 0.72);
+  --label-tertiary: rgba(235, 235, 245, 0.50);
+  --label-quaternary: rgba(235, 235, 245, 0.28);
+  --background: #000000;
+  --background-secondary: #1C1C1E;
+  --background-tertiary: #2C2C2E;
+  --background-elevated: #1C1C1E;
+  --separator: rgba(84, 84, 88, 0.65);
+  --separator-opaque: #38383A;
+  --fill: rgba(120, 120, 128, 0.36);
+  --fill-secondary: rgba(120, 120, 128, 0.32);
+  --fill-tertiary: rgba(120, 120, 128, 0.24);
+  --fill-glass: rgba(28, 28, 30, 0.72);
+  --brand-red: #E5616E;
+  --brand-red-hover: #F0707D;
+  --brand-red-pressed: #C84A57;
+  --brand-red-tint: rgba(229, 97, 110, 0.14);
+  --brand-red-tint-strong: rgba(229, 97, 110, 0.28);
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.5);
+  --shadow-2: 0 8px 24px rgba(0, 0, 0, 0.6);
+  --shadow-3: 0 24px 48px rgba(0, 0, 0, 0.7);
+  --shadow-brand: 0 8px 24px rgba(229, 97, 110, 0.36);
+}
+
+[data-theme="light"] {
+  --label: rgba(0, 0, 0, 0.92);
+  --label-secondary: rgba(60, 60, 67, 0.72);
+  --label-tertiary: rgba(60, 60, 67, 0.50);
+  --label-quaternary: rgba(60, 60, 67, 0.28);
+  --background: #FFFFFF;
+  --background-secondary: #F2F2F7;
+  --background-tertiary: #FFFFFF;
+  --background-elevated: #FFFFFF;
+  --separator: rgba(60, 60, 67, 0.18);
+  --separator-opaque: #C6C6C8;
+  --fill: rgba(120, 120, 128, 0.16);
+  --fill-secondary: rgba(120, 120, 128, 0.12);
+  --fill-tertiary: rgba(120, 120, 128, 0.08);
+  --fill-glass: rgba(255, 255, 255, 0.72);
+  --brand-red: #8E1F2A;
+  --brand-red-hover: #7A1923;
+  --brand-red-pressed: #66131C;
+  --brand-red-tint: rgba(142, 31, 42, 0.08);
+  --brand-red-tint-strong: rgba(142, 31, 42, 0.16);
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.04), 0 1px 3px rgba(0, 0, 0, 0.06);
+  --shadow-2: 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 24px rgba(0, 0, 0, 0.08);
+  --shadow-3: 0 4px 12px rgba(0, 0, 0, 0.08), 0 24px 48px rgba(0, 0, 0, 0.12);
+  --shadow-brand: 0 8px 24px rgba(142, 31, 42, 0.24);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0ms;
+    --dur-base: 0ms;
+    --dur-slow: 0ms;
+    --dur-slower: 0ms;
+  }
+}

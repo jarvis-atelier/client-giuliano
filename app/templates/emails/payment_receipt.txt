@@ -1,0 +1,16 @@
+Comprobante de pago — {{ BRAND_NAME }}
+
+Hola {{ user.email }},
+
+Recibimos tu pago para el pedido #{{ order.id }}. Guardá este email como comprobante.
+
+Pedido: #{{ order.id }}
+Total: {{ CURRENCY_SYMBOL }} {{ '%.2f'|format(order.total|float) }}
+{% if order.mp_payment_id %}Referencia: {{ order.mp_payment_id }}
+{% endif %}{% if order.paid_at %}Fecha: {{ order.paid_at.strftime('%d/%m/%Y %H:%M') }}
+{% endif %}
+Ver tracking: {{ url_for('tracking.detail', order_id=order.id, _external=True) }}
+
+Pago simulado para PMV — no se cargó dinero real.
+
+— Equipo {{ BRAND_NAME }}

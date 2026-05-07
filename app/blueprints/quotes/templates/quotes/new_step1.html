@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% from "partials/_form_field.html" import form_field %}
+
+{% block title %}Nueva cotización · {{ BRAND_NAME }}{% endblock %}
+
+{% block content %}
+<section class="form-shell quote-flow">
+  <header class="form-shell__head">
+    <ol class="quote-flow__steps" aria-label="Pasos">
+      <li class="quote-flow__step quote-flow__step--active" aria-current="step">
+        <span class="quote-flow__step-num">1</span>
+        <span>Vehículo y problema</span>
+      </li>
+      <li class="quote-flow__step">
+        <span class="quote-flow__step-num">2</span>
+        <span>Elegí talleres</span>
+      </li>
+    </ol>
+    <h1 class="title-1">¿Qué necesita tu vehículo?</h1>
+    <p class="label-secondary">Cuanta más info, mejores cotizaciones recibís.</p>
+  </header>
+
+  <form method="post" enctype="multipart/form-data" class="form-stack" novalidate>
+    {{ form.hidden_tag() }}
+
+    {{ form_field(form.vehicle_id) }}
+    {{ form_field(form.descripcion, help_text='Mínimo 20 caracteres. Detalles ayudan a recibir cotizaciones más precisas.') }}
+    {{ form_field(form.urgencia) }}
+
+    <div class="form-group">
+      {{ form.fotos.label(class_='form-label') }}
+      {{ form.fotos(class_='input', accept='image/jpeg,image/png,image/webp', multiple=True) }}
+      <div class="form-help">Hasta 3 fotos. JPG / PNG / WEBP — máx. 5 MB cada una.</div>
+      {% if form.fotos.errors %}
+        {% for err in form.fotos.errors %}<div class="form-error">{{ err }}</div>{% endfor %}
+      {% endif %}
+    </div>
+
+    <div class="row row--between form-actions">
+      <a class="btn btn--ghost" href="{{ url_for('quotes.index') }}">Cancelar</a>
+      {{ form.submit(class_='btn btn--brand btn--lg') }}
+    </div>
+  </form>
+</section>
+{% endblock %}

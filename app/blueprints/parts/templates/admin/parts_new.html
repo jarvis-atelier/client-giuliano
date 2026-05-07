@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Nuevo repuesto canónico — Admin{% endblock %}
+
+{% block content %}
+<section class="admin-form container">
+  <header class="admin-form__head">
+    <h1 class="title-1">Crear repuesto canónico</h1>
+    <p class="label-secondary">
+      Esto crea una entrada de catálogo (oculta hasta que una tienda la publique con precio + stock real).
+    </p>
+  </header>
+
+  {% if not stores %}
+    <div class="empty-state">
+      <h3 class="title-3">No hay tiendas aprobadas</h3>
+      <p class="label-secondary">Aprobá una tienda primero para alojar el catálogo canónico.</p>
+    </div>
+  {% else %}
+    <form method="post" enctype="multipart/form-data" class="form-stack">
+      {{ form.hidden_tag() }}
+
+      <div class="form-field">
+        <label for="store_id">Tienda host del catálogo</label>
+        <select id="store_id" name="store_id" class="input">
+          {% for s in stores %}<option value="{{ s.id }}">{{ s.nombre }}</option>{% endfor %}
+        </select>
+        <small class="label-tertiary">El registro queda oculto hasta que la tienda lo active y le ponga precio.</small>
+      </div>
+
+      <div class="form-field">{{ form.nombre.label }} {{ form.nombre(class="input") }}</div>
+      <div class="form-row">
+        <div class="form-field">{{ form.marca.label }} {{ form.marca(class="input") }}</div>
+        <div class="form-field">{{ form.modelo_compatible.label }} {{ form.modelo_compatible(class="input") }}</div>
+      </div>
+      <div class="form-row">
+        <div class="form-field">{{ form.anio_compat_min.label }} {{ form.anio_compat_min(class="input") }}</div>
+        <div class="form-field">{{ form.anio_compat_max.label }} {{ form.anio_compat_max(class="input") }}</div>
+      </div>
+      <div class="form-field">{{ form.codigo_oem.label }} {{ form.codigo_oem(class="input") }}</div>
+      <div class="form-field">{{ form.descripcion.label }} {{ form.descripcion(class="input", rows="3") }}</div>
+      <div class="form-field">{{ form.foto.label }} {{ form.foto() }}</div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn--brand">Crear entrada canónica</button>
+      </div>
+    </form>
+  {% endif %}
+</section>
+{% endblock %}

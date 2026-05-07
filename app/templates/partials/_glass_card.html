@@ -1,0 +1,7 @@
+{% macro glass_card(title='', subtitle='') %}
+  <article class="card card--glass">
+    {% if title %}<h3 class="card__title">{{ title }}</h3>{% endif %}
+    {% if subtitle %}<p class="card__subtitle">{{ subtitle }}</p>{% endif %}
+    {{ caller() }}
+  </article>
+{% endmacro %}

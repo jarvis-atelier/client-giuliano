@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% block title %}Admin · Dashboard — {{ BRAND_NAME }}{% endblock %}
+
+{% block content %}
+<section class="admin-dash spring-in">
+  <header class="admin-dash__head">
+    <h1 class="title-1">Panel admin</h1>
+    <p class="label-secondary">Resumen operativo en tiempo real.</p>
+  </header>
+
+  <div class="metric-grid">
+    <article class="metric-card">
+      <span class="metric-card__label">Usuarios activos</span>
+      <span class="metric-card__value">{{ metrics.users_active }}</span>
+      <span class="metric-card__hint">{{ metrics.users_total }} en total · {{ metrics.users_active_today }} hoy</span>
+    </article>
+
+    <article class="metric-card">
+      <span class="metric-card__label">Talleres aprobados</span>
+      <span class="metric-card__value">{{ metrics.talleres_approved }}</span>
+      {% if metrics.talleres_pending %}
+        <span class="metric-card__badge">{{ metrics.talleres_pending }} pendientes</span>
+      {% else %}
+        <span class="metric-card__hint">Sin pendientes</span>
+      {% endif %}
+    </article>
+
+    <article class="metric-card">
+      <span class="metric-card__label">Tiendas aprobadas</span>
+      <span class="metric-card__value">{{ metrics.tiendas_approved }}</span>
+      {% if metrics.tiendas_pending %}
+        <span class="metric-card__badge">{{ metrics.tiendas_pending }} pendientes</span>
+      {% else %}
+        <span class="metric-card__hint">Sin pendientes</span>
+      {% endif %}
+    </article>
+
+    <article class="metric-card metric-card--featured">
+      <span class="metric-card__label">Comisión acumulada</span>
+      <span class="metric-card__value metric-card__value--brand">{{ metrics.paid_comision|currency_pen }}</span>
+      <span class="metric-card__hint">{{ metrics.paid_orders }} órdenes pagadas · {{ metrics.txs_total }} transacciones</span>
+    </article>
+
+    <article class="metric-card">
+      <span class="metric-card__label">Cotizaciones (30 días)</span>
+      <span class="metric-card__value">{{ metrics.qr_30d }}</span>
+      <span class="metric-card__hint">{{ metrics.qr_cerradas }} cerradas (todas las épocas)</span>
+    </article>
+
+    <article class="metric-card">
+      <span class="metric-card__label">Total transado</span>
+      <span class="metric-card__value">{{ metrics.paid_total|currency_pen }}</span>
+      <span class="metric-card__hint">Pagos confirmados</span>
+    </article>
+
+    <article class="metric-card">
+      <span class="metric-card__label">Catálogo de repuestos</span>
+      <span class="metric-card__value">{{ metrics.parts_active }}</span>
+      <span class="metric-card__hint">{{ metrics.parts_total }} totales (incluye ocultos)</span>
+    </article>
+
+    <article class="metric-card">
+      <span class="metric-card__label">Pendientes a revisar</span>
+      <span class="metric-card__value metric-card__value--brand">{{ metrics.talleres_pending + metrics.tiendas_pending }}</span>
+      <a class="btn btn--brand btn--sm" href="{{ url_for('admin.businesses_pending') }}">Ir a la cola</a>
+    </article>
+  </div>
+
+  <section class="admin-dash__shortcuts">
+    <h2 class="title-2">Accesos rápidos</h2>
+    <div class="metric-grid">
+      <a class="metric-card" href="{{ url_for('admin.users_list') }}">
+        <span class="metric-card__label">Gestión de usuarios</span>
+        <span class="metric-card__value" style="font-size:var(--fs-title2);">Ver y moderar</span>
+      </a>
+      <a class="metric-card" href="{{ url_for('tracking.admin_index') }}">
+        <span class="metric-card__label">Trabajos</span>
+        <span class="metric-card__value" style="font-size:var(--fs-title2);">Tracking global</span>
+      </a>
+      <a class="metric-card" href="{{ url_for('admin.transactions_list') }}">
+        <span class="metric-card__label">Transacciones</span>
+        <span class="metric-card__value" style="font-size:var(--fs-title2);">Auditoría pagos</span>
+      </a>
+      <a class="metric-card" href="{{ url_for('admin.audit_log') }}">
+        <span class="metric-card__label">Audit log</span>
+        <span class="metric-card__value" style="font-size:var(--fs-title2);">Eventos del sistema</span>
+      </a>
+    </div>
+  </section>
+</section>
+{% endblock %}

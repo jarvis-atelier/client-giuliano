@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% from "partials/_form_field.html" import form_field %}
+{% block title %}Crear cuenta — {{ BRAND_NAME }}{% endblock %}
+
+{% block content %}
+<section class="auth-shell">
+  <div class="auth-card">
+    <header class="auth-card__head">
+      <h1 class="title-1">Creá tu cuenta</h1>
+      <p class="label-secondary">Elegí cómo querés usar AutoBit.</p>
+    </header>
+
+    <form method="post" novalidate class="auth-form" autocomplete="on">
+      {{ form.hidden_tag() }}
+
+      <fieldset class="role-picker" role="radiogroup" aria-label="Tipo de cuenta">
+        <legend class="visually-hidden">Tipo de cuenta</legend>
+        {% for value, label, sub in [
+          ('usuario', 'Usuario', 'Cotizá y comprá repuestos para tu auto'),
+          ('taller', 'Taller', 'Recibí pedidos y cotizá servicios'),
+          ('tienda', 'Tienda', 'Vendé repuestos a usuarios y talleres'),
+        ] %}
+          <label class="role-card {% if form.role_choice.data == value %}role-card--active{% endif %}">
+            <input type="radio" name="role_choice" value="{{ value }}"
+                   {% if form.role_choice.data == value %}checked{% endif %}>
+            <span class="role-card__title">{{ label }}</span>
+            <span class="role-card__sub label-secondary">{{ sub }}</span>
+          </label>
+        {% endfor %}
+      </fieldset>
+      {% if form.role_choice.errors %}
+        {% for err in form.role_choice.errors %}<div class="form-error">{{ err }}</div>{% endfor %}
+      {% endif %}
+
+      {{ form_field(form.email) }}
+      {{ form_field(form.password, help_text='Mínimo 10 caracteres con letras y números.') }}
+      {{ form_field(form.password_confirm) }}
+
+      <div class="auth-actions">
+        {{ form.submit(class_='btn btn--brand btn--lg btn--block') }}
+      </div>
+
+      <p class="auth-footer label-secondary">
+        ¿Ya tenés cuenta? <a href="{{ url_for('auth.login') }}">Ingresá</a>
+      </p>
+    </form>
+  </div>
+</section>
+{% endblock %}

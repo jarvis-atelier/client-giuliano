@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}404 · {{ BRAND_NAME }}{% endblock %}
+{% block content %}
+<section class="empty-state spring-in">
+  <div class="empty-state__icon">{% include "icons/inbox.svg" %}</div>
+  <h1 class="title-1">No encontramos esta página</h1>
+  <p class="label-secondary">El enlace que seguiste no existe o se movió.</p>
+  <a class="btn btn--brand" href="{{ url_for('core.index') }}">Volver al inicio</a>
+</section>
+{% endblock %}

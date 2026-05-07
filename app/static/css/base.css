@@ -1,0 +1,82 @@
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  line-height: var(--lh-relaxed);
+  letter-spacing: var(--tracking-normal);
+  color: var(--label);
+  background: var(--background);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  margin: 0 0 var(--space-3);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tracking-tight);
+  line-height: var(--lh-tight);
+}
+
+h1, .title-1 { font-size: var(--fs-title1); }
+h2, .title-2 { font-size: var(--fs-title2); }
+h3, .title-3 { font-size: var(--fs-title3); }
+.large-title { font-size: var(--fs-large-title); font-weight: var(--fw-bold); }
+
+p { margin: 0 0 var(--space-3); }
+
+.label-secondary { color: var(--label-secondary); }
+.label-tertiary { color: var(--label-tertiary); }
+.text-caption { font-size: var(--fs-caption); color: var(--label-secondary); }
+.text-footnote { font-size: var(--fs-footnote); color: var(--label-secondary); }
+
+a {
+  color: var(--brand-red);
+  text-decoration: none;
+  transition: color var(--dur-fast) var(--ease-snap);
+}
+a:hover { color: var(--brand-red-hover); }
+
+img, svg { max-width: 100%; height: auto; display: block; }
+
+:focus-visible {
+  outline: 2px solid var(--brand-red);
+  outline-offset: 2px;
+  border-radius: var(--radius-xs);
+}
+
+/* Skip-to-main link — hidden until keyboard focus pulls it on screen. */
+.skip-to-main {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: var(--space-3) var(--space-4);
+  background: var(--brand-red);
+  color: var(--brand-on-red);
+  font-weight: var(--fw-semibold);
+  z-index: var(--z-toast);
+  transform: translateY(-110%);
+  transition: transform var(--dur-fast) var(--ease-snap);
+  border-radius: 0 0 var(--radius-md) 0;
+  text-decoration: none;
+}
+.skip-to-main:focus,
+.skip-to-main:focus-visible {
+  transform: translateY(0);
+  outline: 2px solid var(--brand-red);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: var(--brand-red-tint-strong);
+  color: var(--label);
+}
+
+hr {
+  border: none;
+  border-top: 1px solid var(--separator);
+  margin: var(--space-5) 0;
+}

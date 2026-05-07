@@ -1,0 +1,369 @@
+/* App header — glass surface */
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-header);
+  height: var(--header-h);
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 0 var(--container-pad);
+  background: var(--fill-glass);
+  backdrop-filter: var(--blur-regular);
+  -webkit-backdrop-filter: var(--blur-regular);
+  border-bottom: 1px solid var(--separator);
+}
+
+.app-header__logo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--tracking-tight);
+  color: var(--label);
+  font-size: var(--fs-title3);
+}
+.app-header__logo-mark {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-sm);
+  background: var(--brand-red);
+  color: var(--brand-on-red);
+  display: grid;
+  place-items: center;
+  font-weight: var(--fw-bold);
+  font-size: var(--fs-callout);
+  box-shadow: var(--shadow-brand);
+}
+
+.app-header__role-badge {
+  font-size: var(--fs-caption);
+  color: var(--label-secondary);
+  padding: 2px var(--space-2);
+  border: 1px solid var(--separator);
+  border-radius: var(--radius-pill);
+}
+
+.app-header__actions { margin-left: auto; display: flex; gap: var(--space-2); align-items: center; }
+.header-logout-form { display: inline-flex; margin: 0; }
+
+.icon-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-md);
+  background: transparent;
+  border: 0;
+  color: var(--label-secondary);
+  cursor: pointer;
+  transition: background var(--dur-fast) var(--ease-snap), color var(--dur-fast);
+}
+.icon-btn:hover { background: var(--fill-secondary); color: var(--label); }
+
+/* Bottom nav — SOLID surface on every viewport.
+   Glass + backdrop-filter caused two distinct bugs:
+     1) On long pages (e.g. /workshops with 21 cards), the backdrop blur
+        sometimes promoted the element off the visual viewport in Brave
+        Android, anchoring it to the scroll position instead.
+     2) Even when positioned right, the translucent surface let the page
+        bleed through and the bar read as "blank space".
+   Solid background + soft top shadow matches the screenshot the user
+   approved (vehiculos.png). */
+.bottom-nav {
+  position: fixed !important;
+  left: 0;
+  right: 0;
+  bottom: 0 !important;
+  z-index: var(--z-bottom-nav);
+  height: var(--bottom-nav-h);
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  align-items: center;
+  background: var(--background-elevated);
+  border-top: 1px solid var(--separator);
+  box-shadow: 0 -2px 12px rgba(0, 0, 0, 0.06);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.bottom-nav__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  font-size: var(--fs-caption2);
+  color: var(--label-secondary);
+  padding: var(--space-2);
+  text-decoration: none;
+  transition: color var(--dur-fast) var(--ease-snap);
+  min-height: 44px;
+  /* On narrow phones the labels can wrap to 2 lines and break the grid.
+     Allow the text to ellipse instead and prevent overflow from pushing
+     siblings off-screen. */
+  min-width: 0;
+}
+.bottom-nav__item span {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.bottom-nav__item:hover { color: var(--label); }
+.bottom-nav__item[aria-current="page"] { color: var(--brand-red); }
+.bottom-nav__item svg { width: 22px; height: 22px; }
+
+.bottom-nav__item--cta {
+  align-self: center;
+  justify-self: center;
+  width: 56px;
+  height: 56px;
+  margin-top: -16px;
+  border-radius: 50%;
+  background: var(--brand-red);
+  color: var(--brand-on-red);
+  box-shadow: var(--shadow-brand);
+}
+.bottom-nav__item--cta:hover { color: var(--brand-on-red); background: var(--brand-red-hover); }
+.bottom-nav__item--cta svg { width: 28px; height: 28px; }
+
+/* Mobile refinements — tighter padding, smaller icons on narrow phones */
+@media (max-width: 480px) {
+  .bottom-nav__item {
+    padding: var(--space-1) 4px;
+    font-size: 11px;
+    gap: 1px;
+  }
+  .bottom-nav__item svg { width: 20px; height: 20px; }
+  .bottom-nav__item--cta {
+    width: 52px;
+    height: 52px;
+    margin-top: -14px;
+  }
+  .bottom-nav__item--cta svg { width: 26px; height: 26px; }
+}
+
+/* Glass surface */
+.glass {
+  background: var(--fill-glass);
+  backdrop-filter: var(--blur-regular);
+  -webkit-backdrop-filter: var(--blur-regular);
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass,
+  .app-header,
+  .bottom-nav {
+    background: var(--background-elevated);
+  }
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  font-family: inherit;
+  font-size: var(--fs-callout);
+  font-weight: var(--fw-medium);
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  background: var(--fill);
+  color: var(--label);
+  cursor: pointer;
+  transition: transform var(--dur-fast) var(--ease-spring),
+              background var(--dur-fast) var(--ease-snap),
+              box-shadow var(--dur-base);
+  min-height: 44px;
+  text-decoration: none;
+  user-select: none;
+}
+.btn:hover { background: var(--fill-secondary); transform: translateY(-1px); }
+.btn:active { transform: translateY(0); }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+.btn--brand {
+  background: var(--brand-red);
+  color: var(--brand-on-red);
+  box-shadow: var(--shadow-brand);
+}
+.btn--brand:hover { background: var(--brand-red-hover); color: var(--brand-on-red); }
+.btn--brand:active { background: var(--brand-red-pressed); color: var(--brand-on-red); }
+
+.btn--ghost { background: transparent; border-color: var(--separator); }
+.btn--ghost:hover { background: var(--fill-tertiary); }
+
+.btn--lg { padding: var(--space-3) var(--space-5); font-size: var(--fs-headline); min-height: 52px; }
+.btn--block { width: 100%; }
+
+/* Card */
+.card {
+  background: var(--background-elevated);
+  border: 1px solid var(--separator);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4);
+  transition: transform var(--dur-base) var(--ease-spring),
+              box-shadow var(--dur-base) var(--ease-snap);
+}
+.card:hover { transform: translateY(-2px); box-shadow: var(--shadow-2); }
+
+.card--glass {
+  background: var(--fill-glass);
+  backdrop-filter: var(--blur-thin);
+  -webkit-backdrop-filter: var(--blur-thin);
+}
+
+.card__title {
+  font-size: var(--fs-headline);
+  font-weight: var(--fw-semibold);
+  margin: 0 0 var(--space-1);
+}
+.card__subtitle { color: var(--label-secondary); font-size: var(--fs-subhead); margin: 0 0 var(--space-3); }
+.card__media {
+  margin: calc(-1 * var(--space-4)) calc(-1 * var(--space-4)) var(--space-3);
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  background: var(--fill-tertiary);
+}
+.card__meta { display: flex; gap: var(--space-2); flex-wrap: wrap; }
+
+/* Badge / chip */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px var(--space-2);
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-medium);
+  border-radius: var(--radius-pill);
+  background: var(--fill-secondary);
+  color: var(--label-secondary);
+}
+.badge svg { width: 14px; height: 14px; }
+.badge--brand { background: var(--brand-red-tint); color: var(--brand-red); }
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-1) var(--space-3);
+  font-size: var(--fs-footnote);
+  font-weight: var(--fw-medium);
+  border: 1px solid var(--separator);
+  border-radius: var(--radius-pill);
+  background: var(--background-elevated);
+  color: var(--label);
+  cursor: pointer;
+  transition: background var(--dur-fast) var(--ease-snap), border-color var(--dur-fast);
+  min-height: 32px;
+}
+.chip:hover { background: var(--fill-tertiary); }
+.chip[aria-selected="true"], .chip--active {
+  background: var(--brand-red-tint);
+  border-color: var(--brand-red-tint-strong);
+  color: var(--brand-red);
+}
+
+/* Forms */
+.form-group { display: flex; flex-direction: column; gap: var(--space-2); margin-bottom: var(--space-4); }
+.form-label { font-size: var(--fs-subhead); font-weight: var(--fw-medium); color: var(--label); }
+.form-help { font-size: var(--fs-footnote); color: var(--label-secondary); }
+.form-error { font-size: var(--fs-footnote); color: var(--system-red); }
+
+.input, .textarea, .select {
+  font-family: inherit;
+  font-size: var(--fs-callout);
+  color: var(--label);
+  background: var(--background-elevated);
+  border: 1px solid var(--separator);
+  border-radius: var(--radius-md);
+  padding: var(--space-3);
+  width: 100%;
+  transition: border-color var(--dur-fast) var(--ease-snap),
+              box-shadow var(--dur-fast);
+  min-height: 44px;
+}
+.input:focus, .textarea:focus, .select:focus {
+  outline: none;
+  border-color: var(--brand-red);
+  box-shadow: 0 0 0 4px var(--brand-red-tint-strong);
+}
+.textarea { min-height: 96px; resize: vertical; }
+
+/* Empty state */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: var(--space-7) var(--space-4);
+  gap: var(--space-3);
+  color: var(--label-secondary);
+}
+.empty-state__icon {
+  width: 56px;
+  height: 56px;
+  color: var(--label-tertiary);
+}
+
+/* Skeleton */
+.skeleton-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border-radius: var(--radius-lg);
+  background: var(--background-elevated);
+  border: 1px solid var(--separator);
+}
+.skeleton {
+  background: linear-gradient(90deg,
+    var(--fill-tertiary) 0%,
+    var(--fill-secondary) 50%,
+    var(--fill-tertiary) 100%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite linear;
+  border-radius: var(--radius-sm);
+}
+.skeleton--media { aspect-ratio: 16 / 9; }
+.skeleton--line { height: 14px; }
+.skeleton--short { width: 50%; }
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* Flash messages */
+.flash-stack {
+  position: fixed;
+  bottom: calc(var(--bottom-nav-h) + var(--space-3));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: var(--z-toast);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  width: min(420px, 90vw);
+}
+.flash {
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--background-elevated);
+  border: 1px solid var(--separator);
+  box-shadow: var(--shadow-2);
+  font-size: var(--fs-subhead);
+}
+.flash--error { border-color: var(--system-red); color: var(--system-red); }
+.flash--success { border-color: var(--system-green); color: var(--system-green); }
+
+/* Spring-in animation */
+@keyframes spring-in {
+  0% { opacity: 0; transform: translateY(8px) scale(0.98); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+.spring-in { animation: spring-in var(--dur-slow) var(--ease-spring) both; }

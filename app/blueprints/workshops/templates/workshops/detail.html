@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block title %}{{ workshop.nombre }} · {{ BRAND_NAME }}{% endblock %}
+
+{% block content %}
+<article class="ws-detail spring-in">
+  <header class="ws-detail__hero">
+    {% if workshop.banner_path %}
+      <img class="ws-detail__banner" src="{{ url_for('media.serve', path=workshop.banner_path) }}" alt="">
+    {% endif %}
+    <div class="ws-detail__hero-body">
+      {% if workshop.logo_path %}
+        <img class="ws-detail__logo" src="{{ url_for('media.serve', path=workshop.logo_path) }}" alt="Logo {{ workshop.nombre }}">
+      {% endif %}
+      <div>
+        <h1 class="title-1">{{ workshop.nombre }}</h1>
+        <p class="label-secondary">{{ workshop.direccion }} · {{ workshop.barrio or workshop.ciudad }}</p>
+        <div class="row row--wrap">
+          <span class="badge">
+            {% include "icons/star.svg" ignore missing %}
+            {{ '%.1f'|format(workshop.rating_avg|float) }}
+            <span class="label-tertiary">({{ workshop.rating_count }})</span>
+          </span>
+          {% if workshop.telefono %}
+            <span class="badge">{{ workshop.telefono }}</span>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="ws-detail__grid">
+    <section class="card">
+      <h2 class="title-3">Sobre el taller</h2>
+      <p>{{ workshop.descripcion or 'Sin descripción.' }}</p>
+      {% if workshop.horario_json %}
+        <h3 class="title-3">Horarios</h3>
+        <p class="text-footnote">{{ workshop.horario_json }}</p>
+      {% endif %}
+    </section>
+
+    {% if workshop.services %}
+    <section class="card">
+      <h2 class="title-3">Servicios</h2>
+      <ul class="ws-detail__services">
+        {% for s in workshop.services %}<li class="chip">{{ s.nombre }}</li>{% endfor %}
+      </ul>
+    </section>
+    {% endif %}
+
+    <section class="card ws-detail__cta">
+      <h2 class="title-3">¿Necesitás un servicio?</h2>
+      <p class="label-secondary">Pedile cotización a este taller en menos de un minuto.</p>
+      <a class="btn btn--brand btn--lg btn--block" href="{{ url_for('quotes.index') }}">Pedir cotización</a>
+    </section>
+  </div>
+</article>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends "emails/_layout.html" %}
+{% block body %}
+  <h2 style="margin:0 0 12px;font-size:22px;color:#8E1F2A;">Comprobante de pago</h2>
+  <p>Hola {{ user.email }},</p>
+  <p>Recibimos tu pago para el pedido <strong>#{{ order.id }}</strong>. Guardá este email
+  como comprobante.</p>
+  <table role="presentation" style="width:100%;margin:16px 0;border:1px solid #EAEAEA;border-radius:12px;padding:14px;">
+    <tr><td style="padding:6px 0;"><strong>Pedido:</strong></td>
+        <td style="padding:6px 0;text-align:right;">#{{ order.id }}</td></tr>
+    <tr><td style="padding:6px 0;"><strong>Total pagado:</strong></td>
+        <td style="padding:6px 0;text-align:right;">{{ CURRENCY_SYMBOL }} {{ '%.2f'|format(order.total|float) }}</td></tr>
+    {% if order.mp_payment_id %}
+      <tr><td style="padding:6px 0;"><strong>Referencia:</strong></td>
+          <td style="padding:6px 0;text-align:right;font-family:monospace;font-size:13px;">{{ order.mp_payment_id }}</td></tr>
+    {% endif %}
+    {% if order.paid_at %}
+      <tr><td style="padding:6px 0;"><strong>Fecha:</strong></td>
+          <td style="padding:6px 0;text-align:right;">{{ order.paid_at.strftime('%d/%m/%Y %H:%M') }}</td></tr>
+    {% endif %}
+  </table>
+  <p style="margin:20px 0;">
+    <a href="{{ url_for('tracking.detail', order_id=order.id, _external=True) }}"
+       style="display:inline-block;background:#8E1F2A;color:#FFFFFF;text-decoration:none;
+              padding:12px 22px;border-radius:12px;font-weight:600;">Ver tracking</a>
+  </p>
+  <p style="color:#666;font-size:14px;">Pago simulado para PMV — no se cargó dinero real.</p>
+{% endblock %}

@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Partners · {{ BRAND_NAME }}{% endblock %}
+{% block content %}
+<h1 class="title-1">¿Querés sumar tu taller o tienda?</h1>
+<p class="label-secondary">Sumate al marketplace. Te validamos y publicamos tu perfil.</p>
+<a class="btn btn--brand" href="{{ url_for('auth.register') }}">Crear cuenta</a>
+{% endblock %}

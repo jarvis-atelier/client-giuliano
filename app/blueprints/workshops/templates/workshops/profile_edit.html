@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% from "partials/_form_field.html" import form_field %}
+
+{% block title %}Editar perfil del taller · {{ BRAND_NAME }}{% endblock %}
+
+{% block content %}
+<section class="form-shell">
+  <header class="form-shell__head">
+    <h1 class="title-1">Editar perfil</h1>
+    <p class="label-secondary">Tu vidriera frente a miles de usuarios.</p>
+  </header>
+
+  <form method="post" enctype="multipart/form-data" class="form-stack" novalidate>
+    {{ form.hidden_tag() }}
+
+    <div class="grid grid--2">
+      {{ form_field(form.nombre) }}
+      {{ form_field(form.cuit) }}
+      {{ form_field(form.direccion) }}
+      {{ form_field(form.ciudad) }}
+      {{ form_field(form.barrio) }}
+      {{ form_field(form.telefono) }}
+      {{ form_field(form.email_negocio) }}
+      {{ form_field(form.web) }}
+    </div>
+
+    {{ form_field(form.descripcion) }}
+    {{ form_field(form.horarios, help_text='Texto libre, ej.: Lun-Vie 9-18.') }}
+
+    <div class="grid grid--2">
+      {{ form_field(form.lat, help_text='Si la dirección es nueva, lo geocodificamos automáticamente.') }}
+      {{ form_field(form.lng) }}
+    </div>
+
+    <fieldset class="services-picker">
+      <legend class="form-label">Servicios ofrecidos</legend>
+      <div class="row row--wrap">
+        {% for value, label in form.services.choices %}
+          <label class="chip">
+            <input type="checkbox" name="services" value="{{ value }}"
+                   {% if form.services.data and value in form.services.data %}checked{% endif %}
+                   class="visually-hidden">
+            {{ label }}
+          </label>
+        {% endfor %}
+      </div>
+    </fieldset>
+
+    <div class="grid grid--2">
+      <div class="form-group">
+        {{ form.foto_logo.label(class_='form-label') }}
+        {{ form.foto_logo(class_='input', accept='image/jpeg,image/png,image/webp') }}
+        <div class="form-help">Cuadrado, máx. 5 MB.</div>
+        {% if form.foto_logo.errors %}{% for e in form.foto_logo.errors %}<div class="form-error">{{ e }}</div>{% endfor %}{% endif %}
+      </div>
+      <div class="form-group">
+        {{ form.foto_banner.label(class_='form-label') }}
+        {{ form.foto_banner(class_='input', accept='image/jpeg,image/png,image/webp') }}
+        <div class="form-help">Apaisada, máx. 5 MB.</div>
+        {% if form.foto_banner.errors %}{% for e in form.foto_banner.errors %}<div class="form-error">{{ e }}</div>{% endfor %}{% endif %}
+      </div>
+    </div>
+
+    <div class="row row--between form-actions">
+      <a class="btn btn--ghost" href="{{ url_for('workshops.me') }}">Cancelar</a>
+      {{ form.submit(class_='btn btn--brand btn--lg') }}
+    </div>
+  </form>
+</section>
+{% endblock %}

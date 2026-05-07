@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}400 · {{ BRAND_NAME }}{% endblock %}
+{% block content %}
+<section class="empty-state spring-in">
+  <div class="empty-state__icon">{% include "icons/alert-circle.svg" %}</div>
+  <h1 class="title-1">Solicitud inválida</h1>
+  <p class="label-secondary">Los datos enviados no parecen estar bien. Volvé y revisalos.</p>
+  <a class="btn btn--brand" href="{{ url_for('core.index') }}">Volver al inicio</a>
+</section>
+{% endblock %}

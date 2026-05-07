@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Cuenta en revisión — {{ BRAND_NAME }}{% endblock %}
+
+{% block content %}
+<section class="auth-shell">
+  <div class="auth-card auth-card--info">
+    <div class="auth-icon-wrap">
+      {% include "icons/clock.svg" ignore missing %}
+    </div>
+    <h1 class="title-1">Estamos validando tu negocio</h1>
+    <p class="label-secondary">
+      Recibimos tu registro{% if email %} para <strong>{{ email }}</strong>{% endif %}.
+      Nuestro equipo está revisando los datos manualmente.
+      Te avisaremos por email apenas la cuenta sea aprobada.
+    </p>
+
+    <ul class="auth-checklist">
+      <li>Validamos identidad y datos del negocio.</li>
+      <li>Mientras tanto, no podés iniciar sesión.</li>
+      <li>El proceso suele tomar menos de 24 horas hábiles.</li>
+    </ul>
+
+    <div class="auth-actions">
+      <a class="btn btn--ghost btn--block" href="{{ url_for('core.index') }}">Volver al inicio</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

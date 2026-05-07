@@ -1,0 +1,12 @@
+{% extends "emails/_layout.html" %}
+{% block body %}
+  <h2 style="margin:0 0 12px;font-size:22px;color:#8E1F2A;">El cliente canceló su solicitud</h2>
+  <p>Hola,</p>
+  <p>El cliente decidió cancelar la solicitud de cotización. No es necesario que respondas.
+  Gracias por tomarte el tiempo, vas a tener más oportunidades pronto.</p>
+  <p style="margin:20px 0;">
+    <a href="{{ url_for('quotes.taller_pending', _external=True) }}"
+       style="display:inline-block;background:#8E1F2A;color:#FFFFFF;text-decoration:none;
+              padding:12px 22px;border-radius:12px;font-weight:600;">Ver otras solicitudes</a>
+  </p>
+{% endblock %}

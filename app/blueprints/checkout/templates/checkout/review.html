@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block title %}Pagar pedido #{{ order.id }} · {{ BRAND_NAME }}{% endblock %}
+
+{% block content %}
+<section class="checkout container">
+  <header class="checkout__head">
+    <p class="label-tertiary text-footnote">Pedido #{{ order.id }}</p>
+    <h1 class="title-1">Revisá y pagá</h1>
+    <p class="checkout__pmv-disclaimer" role="note">
+      <span class="badge badge--brand">PMV</span>
+      Pago simulado para validación. La pasarela real se integra en producción.
+    </p>
+  </header>
+
+  <article class="checkout-card card">
+    <header class="checkout-card__head">
+      <h2 class="title-3">Resumen del pedido</h2>
+    </header>
+
+    <ul class="checkout-card__items" role="list">
+      {% for item in order.items %}
+        <li class="checkout-card__row">
+          <div class="checkout-card__info">
+            <span class="checkout-card__type" data-type="{{ item.type.value }}">
+              {% if item.type.value == 'service' %}Servicio{% else %}Repuesto{% endif %}
+            </span>
+            <strong class="checkout-card__desc">{{ item.descripcion }}</strong>
+            <span class="label-tertiary text-footnote">x{{ item.qty }}</span>
+          </div>
+          <div class="checkout-card__amount">
+            {{ item.subtotal|currency_pen }}
+          </div>
+        </li>
+      {% else %}
+        <li class="checkout-card__row checkout-card__row--empty">
+          <span class="label-secondary">Este pedido no tiene items todavía.</span>
+        </li>
+      {% endfor %}
+    </ul>
+
+    <footer class="checkout-card__total">
+      <span class="checkout-card__total-label">Total a pagar</span>
+      <strong class="checkout-card__total-amount">{{ order.total|currency_pen }}</strong>
+    </footer>
+  </article>
+
+  <form class="checkout__cta-form"
+        method="post"
+        action="{{ url_for('checkout.pay_simulated', order_id=order.id) }}">
+    {{ form.hidden_tag() }}
+    <button type="submit" class="btn btn--brand btn--lg btn--block btn--pay">
+      Pagar {{ order.total|currency_pen }} <span class="checkout__cta-tag">(PMV — pago simulado)</span>
+    </button>
+  </form>
+
+  <p class="checkout__legal text-footnote label-tertiary">
+    Al pagar aceptás los términos del servicio. En esta versión PMV no se realiza
+    ningún cargo real — el flujo simula un pago aprobado para validar el resto de
+    la experiencia.
+  </p>
+</section>
+{% endblock %}

@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}Admin · Cola de aprobación — {{ BRAND_NAME }}{% endblock %}
+
+{% block content %}
+<section class="spring-in">
+  <header class="page-head row row--between">
+    <div>
+      <h1 class="title-1">Cola de aprobación</h1>
+      <p class="label-secondary">{{ result.total }} cuenta(s) esperando revisión.</p>
+    </div>
+    <a class="btn btn--ghost" href="{{ url_for('admin.businesses_list') }}">Ver todas</a>
+  </header>
+
+  {% if not result.entries %}
+    <div class="admin-empty">
+      <h3 class="title-3">No hay nada pendiente.</h3>
+      <p>¡Buen trabajo!</p>
+    </div>
+  {% else %}
+    <div class="grid grid--auto" style="gap:var(--space-4);">
+      {% for prof, user, kind, biz in result.entries %}
+        <article class="pending-card">
+          <header class="pending-card__head">
+            <span class="pending-card__type">{{ kind }}</span>
+            <span class="adm-badge adm-badge--pending">pendiente</span>
+          </header>
+          <p class="pending-card__email">{{ user.email }}</p>
+          <p class="pending-card__meta">
+            Solicitud: {{ user.created_at.strftime('%d/%m/%Y %H:%M') }}
+            {% if biz and biz.nombre %} · {{ biz.nombre }}{% endif %}
+            {% if biz and biz.ciudad %} · {{ biz.ciudad }}{% endif %}
+          </p>
+
+          <div class="pending-card__actions">
+            <form method="post" action="{{ url_for('admin.businesses_approve', user_id=user.id) }}">
+              {{ action_form.hidden_tag() }}
+              <button type="submit" class="btn btn--brand" data-confirm="¿Aprobar la cuenta de {{ user.email }}? Le enviaremos un email.">Aprobar</button>
+            </form>
+            <a class="btn btn--ghost" href="{{ url_for('admin.users_detail', user_id=user.id) }}">Ver perfil</a>
+          </div>
+
+          <div class="pending-card__reject">
+            <details>
+              <summary>Rechazar con motivo</summary>
+              <form method="post" action="{{ url_for('admin.businesses_reject', user_id=user.id) }}" class="stack">
+                {{ reject_form.hidden_tag() }}
+                <textarea name="reason" class="textarea" minlength="10" maxlength="500"
+                          placeholder="Documentación incompleta, RUC inválido, etc. (mín 10 caracteres)" required></textarea>
+                <button type="submit" class="btn btn--ghost btn--sm">Confirmar rechazo</button>
+              </form>
+            </details>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+
+    {% if result.pages > 1 %}
+      <nav class="row row--center" style="margin-top:var(--space-4);gap:var(--space-3);">
+        {% if result.has_prev %}<a class="btn btn--ghost btn--sm" href="?page={{ result.page - 1 }}">Anterior</a>{% endif %}
+        <span class="label-secondary">Página {{ result.page }} de {{ result.pages }}</span>
+        {% if result.has_next %}<a class="btn btn--ghost btn--sm" href="?page={{ result.page + 1 }}">Siguiente</a>{% endif %}
+      </nav>
+    {% endif %}
+  {% endif %}
+</section>
+{% endblock %}

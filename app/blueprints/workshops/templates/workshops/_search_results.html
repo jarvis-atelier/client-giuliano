@@ -1,0 +1,63 @@
+{% from "partials/_empty_state.html" import empty_state %}
+<section id="ws-results" class="ws-results">
+  {% if result.entries %}
+    <div class="grid grid--auto" id="ws-grid">
+      {% for w, dist in result.entries %}
+        <a class="ws-card" data-ws-card data-id="{{ w.id }}"
+           data-lat="{{ w.lat }}" data-lng="{{ w.lng }}"
+           data-name="{{ w.nombre|e }}"
+           data-url="{{ url_for('workshops.detail', slug=w.slug) }}"
+           href="{{ url_for('workshops.detail', slug=w.slug) }}">
+          <div class="ws-card__media">
+            {% if w.banner_path %}
+              <img src="{{ url_for('media.serve', path=w.banner_path) }}" alt="">
+            {% elif w.logo_path %}
+              <img src="{{ url_for('media.serve', path=w.logo_path) }}" alt="">
+            {% else %}
+              <div class="ws-card__media-placeholder" aria-hidden="true">
+                {% include "icons/wrench.svg" ignore missing %}
+              </div>
+            {% endif %}
+          </div>
+          <div class="ws-card__body">
+            <h3 class="ws-card__title">{{ w.nombre }}</h3>
+            <p class="text-footnote">{{ w.barrio or w.ciudad }}</p>
+            <div class="ws-card__meta">
+              <span class="badge">
+                {% include "icons/star.svg" ignore missing %}
+                {{ '%.1f'|format(w.rating_avg|float) }}
+                <span class="label-tertiary">({{ w.rating_count }})</span>
+              </span>
+              {% if dist is not none %}
+                <span class="badge badge--brand">A {{ '%.1f'|format(dist) }} km</span>
+              {% endif %}
+            </div>
+            {% if w.services %}
+              <div class="ws-card__chips">
+                {% for s in w.services[:4] %}<span class="chip">{{ s.nombre }}</span>{% endfor %}
+              </div>
+            {% endif %}
+          </div>
+        </a>
+      {% endfor %}
+    </div>
+    <p class="ws-results__count text-footnote">{{ result.total }} resultado(s)</p>
+
+    {# Map: desktop only — wrapped in its own block, hidden via CSS on mobile.
+       This was previously inside a 2-column grid sibling to the results list,
+       which complicated the mobile layout. Now it's a separate sticky block
+       that only appears on wide viewports. #}
+    <aside class="ws-results__map" aria-hidden="true">
+      <div id="ws-map"
+           class="leaflet-frame"
+           data-lat="{{ center_lat or (result.entries[0][0].lat if result.entries else -12.0464) }}"
+           data-lng="{{ center_lng or (result.entries[0][0].lng if result.entries else -77.0428) }}"></div>
+    </aside>
+  {% else %}
+    {{ empty_state(
+        icon='inbox',
+        title='Sin resultados',
+        body='Probá ampliar el radio o quitar filtros.',
+    ) }}
+  {% endif %}
+</section>

@@ -1,0 +1,9 @@
+Tu servicio está {{ to_status }} — {{ BRAND_NAME }}
+
+Hola {{ user.email }},
+
+El estado del servicio del pedido #{{ order.id }} cambió de {{ from_status }} a {{ to_status }}.
+
+Ver tracking: {{ url_for('tracking.detail', order_id=order.id, _external=True) }}
+
+— Equipo {{ BRAND_NAME }}

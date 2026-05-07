@@ -1,0 +1,530 @@
+/* Landing page — public hero, value proposition, and audience-targeted CTAs.
+
+   Sections:
+     .landing-hero          — main slogan + features + mockup
+     .landing-how           — 3 steps numbered
+     .landing-why           — 6-card value-prop grid
+     .landing-audience      — 3 audience cards (user / taller / tienda)
+     .landing-final-cta     — closing call to action
+
+   Visual language: AUTOBIT brand red on a soft tinted background, generous
+   whitespace, subtle blobs in the hero, glassy cards in the why/audience
+   sections, large headline type with em-emphasis on the key verbs.
+*/
+
+.landing {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-9, 96px);
+  /* Bleed to the page edges so the hero/cta backgrounds reach the full width
+     even though .app-main has horizontal padding. */
+  margin-inline: calc(-1 * var(--container-pad));
+}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+
+.landing-hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-6);
+  align-items: center;
+  padding: var(--space-7) var(--container-pad) var(--space-8);
+  overflow: hidden;
+  background:
+    radial-gradient(1200px 600px at 100% -10%, rgba(142, 31, 42, 0.10), transparent 60%),
+    radial-gradient(800px 400px at 0% 110%, rgba(142, 31, 42, 0.06), transparent 60%),
+    var(--background-secondary);
+}
+
+@media (min-width: 900px) {
+  .landing-hero {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    padding: var(--space-9) var(--container-pad);
+  }
+}
+
+.landing-hero__copy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  max-width: 60ch;
+}
+
+.landing-hero__pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  align-self: flex-start;
+  padding: 4px 12px;
+  background: var(--brand-red-tint, rgba(142, 31, 42, 0.10));
+  color: var(--brand-red);
+  font-size: var(--fs-footnote, 13px);
+  font-weight: var(--fw-semibold, 600);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border-radius: var(--radius-pill, 999px);
+}
+
+.landing-hero__title {
+  font-size: clamp(36px, 6vw, 64px);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  font-weight: var(--fw-bold, 700);
+  margin: 0;
+  color: var(--label);
+}
+
+.landing-hero__title em {
+  font-style: normal;
+  color: var(--brand-red);
+  position: relative;
+  white-space: nowrap;
+}
+
+.landing-hero__lead {
+  font-size: clamp(16px, 1.7vw, 19px);
+  line-height: 1.55;
+  color: var(--label-secondary);
+  margin: 0;
+  max-width: 50ch;
+}
+
+.landing-hero__features {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  margin-top: var(--space-2);
+}
+
+.landing-hero__feature {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--fs-body, 15px);
+  color: var(--label);
+}
+
+.landing-hero__feature-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--brand-red);
+  color: var(--brand-on-red, #fff);
+  flex-shrink: 0;
+}
+
+.landing-hero__feature-icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.landing-hero__cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+}
+
+.landing-hero__tags {
+  list-style: none;
+  margin: var(--space-4) 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  font-size: var(--fs-footnote, 13px);
+  color: var(--label-tertiary);
+}
+
+/* Visual / mockup column */
+.landing-hero__visual {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 420px;
+}
+
+.landing-hero__phone {
+  position: relative;
+  z-index: 2;
+  width: 280px;
+  max-width: 100%;
+  border-radius: 36px;
+  overflow: hidden;
+  border: 8px solid #1c1c1e;
+  background: #1c1c1e;
+  box-shadow:
+    0 30px 60px -20px rgba(142, 31, 42, 0.35),
+    0 18px 36px -10px rgba(0, 0, 0, 0.18);
+  transform: rotate(-3deg);
+  transition: transform var(--dur-slow, 360ms) var(--ease-spring, cubic-bezier(0.2, 0.9, 0.3, 1.2));
+}
+
+.landing-hero__phone:hover {
+  transform: rotate(0deg) translateY(-4px);
+}
+
+.landing-hero__phone img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 28px;
+}
+
+/* Decorative gradient blobs behind the phone. Pointer-events none so they
+   never intercept clicks. */
+.landing-hero__blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(50px);
+  opacity: 0.45;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.landing-hero__blob--a {
+  width: 320px;
+  height: 320px;
+  background: var(--brand-red);
+  top: -40px;
+  right: -40px;
+}
+
+.landing-hero__blob--b {
+  width: 240px;
+  height: 240px;
+  background: #ffb199;
+  bottom: -40px;
+  left: -20px;
+}
+
+@media (max-width: 899px) {
+  .landing-hero__visual {
+    min-height: 360px;
+  }
+  .landing-hero__phone { width: 220px; }
+}
+
+/* ============================================================
+   HOW IT WORKS — 3 numbered steps
+   ============================================================ */
+
+.landing-how {
+  padding: 0 var(--container-pad);
+  max-width: var(--container-max);
+  margin: 0 auto;
+  width: 100%;
+}
+
+.landing-how__head {
+  text-align: center;
+  margin-bottom: var(--space-6);
+}
+
+.landing-how__eyebrow,
+.landing-why__eyebrow,
+.landing-audience__eyebrow {
+  display: block;
+  font-size: var(--fs-footnote, 13px);
+  font-weight: var(--fw-semibold, 600);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--brand-red);
+  margin-bottom: var(--space-2);
+}
+
+.landing-how__title,
+.landing-why__title,
+.landing-audience__title {
+  font-size: clamp(28px, 3.4vw, 40px);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  font-weight: var(--fw-bold, 700);
+  margin: 0 0 var(--space-2);
+  color: var(--label);
+}
+
+.landing-how__steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: 1fr;
+  counter-reset: step;
+}
+
+@media (min-width: 768px) {
+  .landing-how__steps { grid-template-columns: repeat(3, 1fr); }
+}
+
+.landing-how__step {
+  position: relative;
+  padding: var(--space-5) var(--space-4) var(--space-4);
+  background: var(--background-elevated);
+  border: 1px solid var(--separator);
+  border-radius: var(--radius-lg);
+}
+
+.landing-how__num {
+  position: absolute;
+  top: -22px;
+  left: var(--space-4);
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--brand-red);
+  color: var(--brand-on-red, #fff);
+  font-size: 20px;
+  font-weight: var(--fw-bold, 700);
+  box-shadow: 0 6px 14px rgba(142, 31, 42, 0.30);
+}
+
+.landing-how__step-title {
+  font-size: var(--fs-title-3, 20px);
+  font-weight: var(--fw-semibold, 600);
+  margin: 0 0 var(--space-2);
+  letter-spacing: -0.01em;
+}
+
+.landing-how__step-body {
+  margin: 0;
+  color: var(--label-secondary);
+  line-height: 1.5;
+}
+
+/* ============================================================
+   WHY (value props) — 6 cards
+   ============================================================ */
+
+.landing-why {
+  padding: 0 var(--container-pad);
+  max-width: var(--container-max);
+  margin: 0 auto;
+  width: 100%;
+}
+
+.landing-why__head {
+  text-align: center;
+  margin-bottom: var(--space-6);
+  max-width: 60ch;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.landing-why__lead {
+  margin: 0;
+  color: var(--label-secondary);
+  font-size: var(--fs-headline, 17px);
+  line-height: 1.5;
+}
+
+.landing-why__grid {
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 600px) {
+  .landing-why__grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (min-width: 1024px) {
+  .landing-why__grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+.landing-card {
+  padding: var(--space-5);
+  background: var(--background-elevated);
+  border: 1px solid var(--separator);
+  border-radius: var(--radius-lg);
+  transition:
+    transform var(--dur-base, 200ms) var(--ease-spring, cubic-bezier(0.2,0.9,0.3,1.2)),
+    border-color var(--dur-fast, 120ms),
+    box-shadow var(--dur-base, 200ms);
+}
+
+.landing-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--brand-red-tint-strong, rgba(142, 31, 42, 0.30));
+  box-shadow: 0 12px 28px -10px rgba(142, 31, 42, 0.18);
+}
+
+.landing-card__icon {
+  display: inline-grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: var(--brand-red-tint, rgba(142, 31, 42, 0.10));
+  color: var(--brand-red);
+  margin-bottom: var(--space-3);
+}
+
+.landing-card__icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.landing-card__title {
+  font-size: var(--fs-title-3, 20px);
+  font-weight: var(--fw-semibold, 600);
+  margin: 0 0 var(--space-2);
+  letter-spacing: -0.01em;
+}
+
+.landing-card__body {
+  margin: 0;
+  color: var(--label-secondary);
+  line-height: 1.5;
+}
+
+/* ============================================================
+   AUDIENCE — 3 audience cards (user/taller/tienda)
+   ============================================================ */
+
+.landing-audience {
+  padding: 0 var(--container-pad);
+  max-width: var(--container-max);
+  margin: 0 auto;
+  width: 100%;
+}
+
+.landing-audience__head {
+  text-align: center;
+  margin-bottom: var(--space-6);
+}
+
+.landing-audience__grid {
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 768px) {
+  .landing-audience__grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+.landing-audience__card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-6) var(--space-5);
+  border-radius: var(--radius-xl, 20px);
+  border: 1px solid var(--separator);
+  background: var(--background-elevated);
+  transition: transform var(--dur-base, 200ms) var(--ease-spring);
+}
+
+.landing-audience__card:hover { transform: translateY(-4px); }
+
+/* The "for you" card stands out — brand-tinted background to anchor the eye. */
+.landing-audience__card--user {
+  background: linear-gradient(180deg, var(--brand-red), #6e1820);
+  color: var(--brand-on-red, #fff);
+  border-color: transparent;
+}
+.landing-audience__card--user .landing-audience__card-tag,
+.landing-audience__card--user .landing-audience__list { color: rgba(255, 255, 255, 0.85); }
+.landing-audience__card--user .landing-audience__list li::before { color: rgba(255, 255, 255, 0.95); }
+.landing-audience__card--user .btn--brand {
+  background: var(--brand-on-red, #fff);
+  color: var(--brand-red);
+}
+.landing-audience__card--user .btn--brand:hover {
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--brand-red);
+}
+
+.landing-audience__card-title {
+  font-size: var(--fs-title-2, 28px);
+  font-weight: var(--fw-bold, 700);
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+
+.landing-audience__card-tag {
+  font-size: var(--fs-footnote, 13px);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--label-tertiary);
+  margin: 0;
+  font-weight: var(--fw-semibold, 600);
+}
+
+.landing-audience__list {
+  list-style: none;
+  padding: 0;
+  margin: var(--space-2) 0 var(--space-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  color: var(--label-secondary);
+}
+
+.landing-audience__list li {
+  position: relative;
+  padding-left: 22px;
+}
+
+.landing-audience__list li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: var(--brand-red);
+  font-weight: var(--fw-bold, 700);
+}
+
+.landing-audience__card .btn { align-self: flex-start; margin-top: auto; }
+
+/* ============================================================
+   FINAL CTA
+   ============================================================ */
+
+.landing-final-cta {
+  padding: var(--space-8) var(--container-pad);
+  text-align: center;
+  background:
+    radial-gradient(800px 400px at 50% 0%, rgba(142, 31, 42, 0.18), transparent 70%),
+    var(--background-secondary);
+  border-top: 1px solid var(--separator);
+}
+
+.landing-final-cta__title {
+  font-size: clamp(28px, 4vw, 44px);
+  font-weight: var(--fw-bold, 700);
+  letter-spacing: -0.02em;
+  margin: 0 0 var(--space-3);
+  color: var(--label);
+}
+
+.landing-final-cta__body {
+  margin: 0 auto var(--space-5);
+  max-width: 56ch;
+  color: var(--label-secondary);
+  font-size: var(--fs-headline, 17px);
+}
+
+.landing-final-cta__btn {
+  background: var(--brand-red);
+  color: var(--brand-on-red, #fff);
+  padding-inline: var(--space-6);
+  box-shadow: 0 10px 24px -8px rgba(142, 31, 42, 0.45);
+}
+
+.landing-final-cta__btn:hover {
+  background: var(--brand-red-hover, #761923);
+  color: var(--brand-on-red, #fff);
+  transform: translateY(-2px);
+}

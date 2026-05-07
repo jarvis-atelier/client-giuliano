@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% from "partials/_form_field.html" import form_field %}
+
+{% block title %}{% if mode == 'edit' %}Editar vehículo{% else %}Agregar vehículo{% endif %} · {{ BRAND_NAME }}{% endblock %}
+
+{% block content %}
+<section class="form-shell">
+  <header class="form-shell__head">
+    <h1 class="title-1">
+      {% if mode == 'edit' %}Editar vehículo{% else %}Agregar vehículo{% endif %}
+    </h1>
+    <p class="label-secondary">
+      Cuanta más info cargues, mejores cotizaciones recibís.
+    </p>
+  </header>
+
+  <form method="post" enctype="multipart/form-data" class="form-stack" novalidate>
+    {{ form.hidden_tag() }}
+
+    <div class="grid grid--2">
+      {{ form_field(form.marca) }}
+      {{ form_field(form.modelo) }}
+      {{ form_field(form.anio) }}
+      {{ form_field(form.kilometraje, help_text='En kilómetros, sin puntos.') }}
+      {{ form_field(form.patente, help_text='Formato AR: AB123CD o ABC123.') }}
+      {{ form_field(form.color) }}
+      {{ form_field(form.combustible) }}
+      {{ form_field(form.transmision) }}
+      {{ form_field(form.proxima_revision) }}
+      {{ form_field(form.ultimo_aceite_km) }}
+      {{ form_field(form.presion_psi, help_text='Recomendada del fabricante (psi).') }}
+    </div>
+
+    <label class="checkbox-row">
+      {{ form.patente_extranjera() }} <span>No es patente argentina (omitir validación)</span>
+    </label>
+
+    {{ form_field(form.notas, help_text='Detalles que quieras compartir con los talleres.') }}
+
+    <div class="form-group">
+      {{ form.foto.label(class_='form-label') }}
+      {{ form.foto(class_='input', accept='image/jpeg,image/png,image/webp') }}
+      <div class="form-help">JPG / PNG / WEBP — máx. 5 MB.</div>
+      {% if form.foto.errors %}
+        {% for err in form.foto.errors %}<div class="form-error">{{ err }}</div>{% endfor %}
+      {% endif %}
+      {% if mode == 'edit' and vehicle and vehicle.foto_path %}
+        <p class="text-footnote">Foto actual cargada — subir una nueva la reemplaza.</p>
+      {% endif %}
+    </div>
+
+    <div class="row row--between form-actions">
+      <a class="btn btn--ghost" href="{{ url_for('vehicles.index') }}">Cancelar</a>
+      {{ form.submit(class_='btn btn--brand btn--lg') }}
+    </div>
+  </form>
+</section>
+{% endblock %}

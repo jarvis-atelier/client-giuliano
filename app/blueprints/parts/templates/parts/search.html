@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Repuestos — {{ BRAND_NAME }}{% endblock %}
+
+{% block content %}
+<section class="parts-search container">
+  <header class="parts-search__head">
+    <h1 class="title-1">Repuestos</h1>
+    <p class="label-secondary">
+      Buscá la pieza por nombre, marca o modelo. Los resultados se ordenan por mejor precio.
+    </p>
+  </header>
+
+  <form class="parts-search__bar" method="get" action="{{ url_for('parts.search') }}"
+        hx-get="{{ url_for('parts.search') }}"
+        hx-trigger="input delay:350ms from:input[name=q], change from:input[name=marca], change from:input[name=modelo], change from:input[name=anio]"
+        hx-target="#parts-results"
+        hx-select="#parts-results"
+        hx-push-url="true">
+    <div class="parts-search__main">
+      {% include "icons/search.svg" ignore missing %}
+      <input class="input parts-search__q" type="search" name="q" value="{{ q }}"
+             placeholder="Pastillas, filtro de aceite, alternador…" autocomplete="off">
+    </div>
+    <div class="parts-search__filters">
+      <input class="input chip-input" type="text" name="marca" value="{{ marca }}" placeholder="Marca compatible">
+      <input class="input chip-input" type="text" name="modelo" value="{{ modelo }}" placeholder="Modelo">
+      <input class="input chip-input" type="number" name="anio" value="{{ anio }}" placeholder="Año" min="1950" max="2100">
+      <button type="submit" class="btn btn--ghost btn--sm">Filtrar</button>
+    </div>
+  </form>
+
+  <div id="parts-results">
+    {% include "parts/_search_results.html" %}
+  </div>
+</section>
+{% endblock %}

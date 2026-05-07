@@ -1,0 +1,139 @@
+{% extends "base.html" %}
+{% block title %}Trabajo #{{ order.id }} — {{ BRAND_NAME }}{% endblock %}
+
+{% block content %}
+<section class="container tracking-detail">
+  <a class="back-link" href="{{ url_for('tracking.index') }}">‹ Volver</a>
+
+  <header class="tracking-detail__head">
+    <h1 class="title-1">Trabajo #{{ order.id }}</h1>
+    <span class="status-badge status-badge--{{ (order.service_status.value if order.service_status else 'pendiente') }}">
+      {% if order.service_status and order.service_status.value == 'en_proceso' %}En proceso
+      {% elif order.service_status and order.service_status.value == 'finalizado' %}Finalizado
+      {% else %}Pendiente{% endif %}
+    </span>
+  </header>
+
+  <article class="card card--glass tracking-summary">
+    <h2 class="title-3">Resumen del pedido</h2>
+    <dl class="tracking-summary__rows">
+      <div><dt>Total</dt><dd>{{ order.total|currency_pen }}</dd></div>
+      <div><dt>Pagado el</dt><dd>{{ order.paid_at.strftime('%d/%m/%Y %H:%M') if order.paid_at else '—' }}</dd></div>
+      <div><dt>Taller</dt><dd>
+        {% if workshop %}
+          <a href="{{ url_for('workshops.detail', slug=workshop.slug) }}">{{ workshop.nombre }}</a>
+          {% if workshop.telefono %}<br><span class="label-secondary">{{ workshop.telefono }}</span>{% endif %}
+        {% else %}
+          —
+        {% endif %}
+      </dd></div>
+    </dl>
+
+    {% if order.items %}
+      <ul class="tracking-summary__items">
+        {% for item in order.items %}
+          <li>
+            <span>{{ item.descripcion }}</span>
+            <span>{{ item.subtotal|currency_pen }}</span>
+          </li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+  </article>
+
+  {% if is_assigned_taller or is_admin %}
+    <article class="card tracking-actions">
+      <h2 class="title-3">Acciones</h2>
+      <form method="post" action="{{ url_for('tracking.transition', order_id=order.id) }}" class="tracking-actions__form">
+        {{ transition_form.hidden_tag() }}
+        <div class="tracking-actions__buttons">
+          {% set current = order.service_status.value if order.service_status else 'pendiente' %}
+          {% if current == 'pendiente' %}
+            <button class="btn btn--brand" name="to_status" value="en_proceso">Marcar en proceso</button>
+          {% elif current == 'en_proceso' %}
+            <button class="btn btn--brand" name="to_status" value="finalizado">Marcar finalizado</button>
+          {% endif %}
+
+          {% if is_admin %}
+            <details class="tracking-actions__admin">
+              <summary class="btn btn--secondary">Acciones de admin</summary>
+              <div class="tracking-actions__admin-body">
+                <label for="reason">Motivo (obligatorio para revertir)</label>
+                <textarea id="reason" name="reason" maxlength="500" placeholder="Indicá el motivo si revertís el estado…"></textarea>
+                <div class="tracking-actions__admin-buttons">
+                  <button class="btn btn--secondary" name="to_status" value="pendiente">Volver a pendiente</button>
+                  <button class="btn btn--secondary" name="to_status" value="en_proceso">Volver a en proceso</button>
+                  <button class="btn btn--secondary" name="to_status" value="finalizado">Marcar finalizado</button>
+                </div>
+              </div>
+            </details>
+          {% endif %}
+        </div>
+      </form>
+    </article>
+  {% endif %}
+
+  {% if existing_review %}
+    <article class="card tracking-review tracking-review--submitted">
+      <h2 class="title-3">Tu reseña</h2>
+      <p class="tracking-review__rating" aria-label="Puntuación: {{ existing_review.rating }} de 5">
+        {% for n in range(1, 6) %}
+          <span class="tracking-review__star{% if n <= existing_review.rating %} tracking-review__star--filled{% endif %}" aria-hidden="true">★</span>
+        {% endfor %}
+        <span class="label-secondary">({{ existing_review.rating }}/5)</span>
+      </p>
+      {% if existing_review.comentario %}
+        <p class="tracking-review__comment">{{ existing_review.comentario }}</p>
+      {% endif %}
+    </article>
+  {% elif can_submit_review %}
+    <article class="card tracking-review">
+      <h2 class="title-3">Calificá el servicio</h2>
+      <p class="label-secondary">El trabajo está finalizado. Tu reseña ayuda a otros usuarios.</p>
+      <form method="post" action="{{ url_for('tracking.review', order_id=order.id) }}" class="tracking-review__form">
+        {{ review_form.hidden_tag() }}
+        <fieldset class="tracking-review__rating-input" aria-label="Puntuación del servicio">
+          <legend class="visually-hidden">Puntuación del servicio</legend>
+          {% for n in range(1, 6) %}
+            <label class="tracking-review__star-label">
+              <input type="radio" name="rating" value="{{ n }}" {% if n == 5 %}checked{% endif %} required>
+              <span class="tracking-review__star" aria-hidden="true">★</span>
+              <span class="visually-hidden">{{ n }} de 5</span>
+            </label>
+          {% endfor %}
+        </fieldset>
+        <label for="comentario" class="form-label">Comentario (opcional)</label>
+        <textarea id="comentario" name="comentario" rows="3" maxlength="1000" placeholder="Contanos cómo te atendieron..."></textarea>
+        <button class="btn btn--brand" type="submit">Enviar reseña</button>
+      </form>
+    </article>
+  {% endif %}
+
+  <article class="card tracking-timeline">
+    <h2 class="title-3">Historial</h2>
+    {% if not history %}
+      <p class="label-secondary">Aún no hay eventos registrados.</p>
+    {% else %}
+      <ol class="timeline">
+        {% for ev in history %}
+          <li class="timeline__item timeline__item--{{ ev.status.value if ev.status else 'pendiente' }}">
+            <span class="timeline__dot" aria-hidden="true"></span>
+            <div class="timeline__body">
+              <p class="timeline__title">
+                {% if ev.status.value == 'en_proceso' %}En proceso
+                {% elif ev.status.value == 'finalizado' %}Finalizado
+                {% else %}Pendiente{% endif %}
+              </p>
+              <p class="timeline__meta">
+                {{ ev.created_at.strftime('%d/%m/%Y %H:%M') if ev.created_at else '' }}
+                {% if ev.by_user_id %} · por usuario #{{ ev.by_user_id }}{% endif %}
+              </p>
+              {% if ev.notes %}<p class="timeline__notes">{{ ev.notes }}</p>{% endif %}
+            </div>
+          </li>
+        {% endfor %}
+      </ol>
+    {% endif %}
+  </article>
+</section>
+{% endblock %}

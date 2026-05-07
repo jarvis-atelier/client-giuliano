@@ -1,0 +1,6 @@
+¡Buenas noticias, {{ user.email }}!
+
+Tu cuenta de negocio en AutoBit fue aprobada. Ya podés iniciar sesión y
+empezar a operar.
+
+— Equipo AutoBit

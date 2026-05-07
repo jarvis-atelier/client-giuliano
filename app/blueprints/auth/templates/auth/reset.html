@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% from "partials/_form_field.html" import form_field %}
+{% block title %}Nueva contraseña — {{ BRAND_NAME }}{% endblock %}
+
+{% block content %}
+<section class="auth-shell">
+  <div class="auth-card">
+    <header class="auth-card__head">
+      <h1 class="title-1">Elegí una nueva contraseña</h1>
+      <p class="label-secondary">Mínimo 10 caracteres con letras y números.</p>
+    </header>
+
+    <form method="post" novalidate class="auth-form" autocomplete="on">
+      {{ form.hidden_tag() }}
+      {{ form_field(form.password) }}
+      {{ form_field(form.password_confirm) }}
+      <div class="auth-actions">
+        {{ form.submit(class_='btn btn--brand btn--lg btn--block') }}
+      </div>
+    </form>
+  </div>
+</section>
+{% endblock %}

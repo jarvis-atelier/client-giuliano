@@ -1,0 +1,10 @@
+Hola {{ user.email }},
+
+Lamentablemente no pudimos aprobar tu cuenta de negocio en AutoBit.
+
+Motivo: {{ reason }}
+
+Si creés que hay un error o necesitás más información, escribinos respondiendo
+este email.
+
+— Equipo AutoBit

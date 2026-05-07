@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Admin · Trabajos — {{ BRAND_NAME }}{% endblock %}
+
+{% block content %}
+<section class="spring-in">
+  <header class="page-head row row--between">
+    <div>
+      <h1 class="title-1">Trabajos</h1>
+      <p class="label-secondary">{{ result.total }} trabajo(s) coincidente(s).</p>
+    </div>
+  </header>
+
+  <nav class="tracking-filters" aria-label="Filtrar por estado">
+    <a class="chip {% if not status %}chip--active{% endif %}" href="{{ url_for('tracking.admin_index') }}">Todos</a>
+    <a class="chip {% if status == 'pendiente' %}chip--active{% endif %}" href="{{ url_for('tracking.admin_index', status='pendiente') }}">Pendientes</a>
+    <a class="chip {% if status == 'en_proceso' %}chip--active{% endif %}" href="{{ url_for('tracking.admin_index', status='en_proceso') }}">En proceso</a>
+    <a class="chip {% if status == 'finalizado' %}chip--active{% endif %}" href="{{ url_for('tracking.admin_index', status='finalizado') }}">Finalizados</a>
+  </nav>
+
+  {% if not result.entries %}
+    <div class="admin-empty"><p>Sin trabajos en esta vista.</p></div>
+  {% else %}
+    <div class="admin-table-wrap">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Usuario</th>
+            <th>Taller</th>
+            <th>Total</th>
+            <th>Pagado</th>
+            <th>Estado</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for order in result.entries %}
+            {% set svc = order.service_status.value if order.service_status else 'pendiente' %}
+            <tr>
+              <td>#{{ order.id }}</td>
+              <td><a href="{{ url_for('admin.users_detail', user_id=order.user_id) }}">#{{ order.user_id }}</a></td>
+              <td>{% if order.workshop_id %}#{{ order.workshop_id }}{% else %}—{% endif %}</td>
+              <td><strong>{{ order.total|currency_pen }}</strong></td>
+              <td>{{ order.paid_at.strftime('%d/%m/%Y') if order.paid_at else '—' }}</td>
+              <td>
+                <span class="adm-badge adm-badge--{% if svc == 'finalizado' %}approved{% elif svc == 'en_proceso' %}pending{% else %}inactive{% endif %}">
+                  {% if svc == 'en_proceso' %}En proceso{% elif svc == 'finalizado' %}Finalizado{% else %}Pendiente{% endif %}
+                </span>
+              </td>
+              <td><a class="btn btn--ghost btn--sm" href="{{ url_for('tracking.detail', order_id=order.id) }}">Ver</a></td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% endif %}
+</section>
+{% endblock %}

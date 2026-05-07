@@ -1,0 +1,8 @@
+No fuiste seleccionado esta vez — {{ BRAND_NAME }}
+
+Esta vez el cliente eligió otra opción. ¡Gracias por tomarte el tiempo de cotizar!
+Mantené tu rating alto y vas a tener más oportunidades.
+
+Ver otras solicitudes: {{ url_for('quotes.taller_pending', _external=True) }}
+
+— Equipo {{ BRAND_NAME }}

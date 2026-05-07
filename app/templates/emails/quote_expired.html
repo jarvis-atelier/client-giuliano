@@ -1,0 +1,12 @@
+{% extends "emails/_layout.html" %}
+{% block body %}
+  <h2 style="margin:0 0 12px;font-size:22px;color:#8E1F2A;">Tu solicitud expiró</h2>
+  <p>Hola {{ user.email }},</p>
+  <p>Tu solicitud de cotización venció sin que selecciones un taller. Si seguís necesitando
+  el servicio, podés crear una nueva.</p>
+  <p style="margin:20px 0;">
+    <a href="{{ url_for('quotes.new', _external=True) }}"
+       style="display:inline-block;background:#8E1F2A;color:#FFFFFF;text-decoration:none;
+              padding:12px 22px;border-radius:12px;font-weight:600;">Crear nueva solicitud</a>
+  </p>
+{% endblock %}

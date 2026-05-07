@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es-PE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ subject or BRAND_NAME }}</title>
+</head>
+<body style="margin:0;padding:0;background:#F2F2F7;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;color:#111;">
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#F2F2F7;">
+    <tr>
+      <td align="center" style="padding:24px 12px;">
+        <table role="presentation" width="600" cellspacing="0" cellpadding="0"
+               style="max-width:600px;width:100%;background:#FFFFFF;border-radius:16px;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,0.08);">
+          <!-- Brand band -->
+          <tr>
+            <td style="background:#8E1F2A;color:#FFFFFF;padding:20px 24px;">
+              <table role="presentation" width="100%"><tr>
+                <td style="font-size:18px;font-weight:700;letter-spacing:-0.01em;">
+                  {{ BRAND_NAME or 'AutoBit' }}
+                </td>
+                <td align="right" style="font-size:12px;opacity:0.85;">
+                  Plataforma automotriz
+                </td>
+              </tr></table>
+            </td>
+          </tr>
+
+          <!-- Body -->
+          <tr>
+            <td style="padding:28px 28px 16px;font-size:16px;line-height:1.55;color:#111;">
+              {% block body %}{% endblock %}
+            </td>
+          </tr>
+
+          <!-- Footer -->
+          <tr>
+            <td style="padding:16px 28px 28px;font-size:12px;color:#666;border-top:1px solid #EAEAEA;">
+              <p style="margin:0 0 8px;">© {{ BRAND_NAME or 'AutoBit' }} — Lima, Perú.</p>
+              {% if unsubscribe_url %}
+                <p style="margin:0;">
+                  ¿No querés recibir más estos emails?
+                  <a href="{{ unsubscribe_url }}" style="color:#8E1F2A;text-decoration:underline;">Cancelar suscripción</a>.
+                </p>
+              {% endif %}
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>

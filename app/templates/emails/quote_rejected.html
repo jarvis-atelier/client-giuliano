@@ -1,0 +1,12 @@
+{% extends "emails/_layout.html" %}
+{% block body %}
+  <h2 style="margin:0 0 12px;font-size:22px;color:#8E1F2A;">No fuiste seleccionado esta vez</h2>
+  <p>Hola,</p>
+  <p>Esta vez el cliente eligió otra opción. ¡Gracias por tomarte el tiempo de cotizar!
+  Mantené tu rating alto y vas a tener más oportunidades.</p>
+  <p style="margin:20px 0;">
+    <a href="{{ url_for('quotes.taller_pending', _external=True) }}"
+       style="display:inline-block;background:#8E1F2A;color:#FFFFFF;text-decoration:none;
+              padding:12px 22px;border-radius:12px;font-weight:600;">Ver otras solicitudes</a>
+  </p>
+{% endblock %}

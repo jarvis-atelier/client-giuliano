@@ -1,0 +1,233 @@
+/* Workshops module — search form + cards.
+
+   Template structure mirrors vehicles/list.html:
+     <section.page-head>
+     <form.ws-search-form>
+       <div.ws-search-form__row>  search input + (address) + geo button
+       <div.ws-chip-row>          service chips (swipe horizontally on mobile)
+       <div.ws-chip-row>          sort chips (Distancia / Mejor rating)
+     <section#ws-results>
+       <div.grid.grid--auto>      cards grid (responsive auto-fill)
+         <a.ws-card>              one card per workshop
+       <p.ws-results__count>
+       <aside.ws-results__map>    desktop only
+*/
+
+/* ---------- search form (plain panel — no sticky, no backdrop-filter) ---------- */
+
+.ws-search-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  margin-bottom: var(--space-4);
+  background: var(--background-elevated);
+  border: 1px solid var(--separator);
+  border-radius: var(--radius-lg);
+}
+
+.ws-search-form__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: var(--space-2);
+  align-items: stretch;
+}
+
+@media (max-width: 768px) {
+  .ws-search-form__row {
+    grid-template-columns: 1fr 44px;
+  }
+}
+
+.ws-search-form__field {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.ws-search-form__field svg {
+  position: absolute;
+  left: 12px;
+  width: 18px; height: 18px;
+  color: var(--label-tertiary);
+  pointer-events: none;
+}
+
+.ws-search-form__field input { padding-left: 40px; }
+
+@media (max-width: 768px) {
+  .ws-search-form__geo {
+    padding: 0;
+    width: 44px;
+    min-width: 44px;
+    aspect-ratio: 1 / 1;
+    display: inline-grid;
+    place-items: center;
+  }
+  .ws-search-form__geo svg { width: 20px; height: 20px; }
+}
+
+/* Chip rows (services, sort). On mobile the service row swipes horizontally. */
+.ws-chip-row {
+  display: flex;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+@media (max-width: 768px) {
+  /* Service chips horizontally scrollable; sort row stays wrap-able (only 2). */
+  .ws-chip-row:first-of-type {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+    max-width: 100%;
+    padding-block: 2px;
+  }
+  .ws-chip-row:first-of-type::-webkit-scrollbar { display: none; }
+  .ws-chip-row:first-of-type > .chip {
+    flex-shrink: 0;
+    scroll-snap-align: start;
+  }
+}
+
+/* ---------- results ---------- */
+
+.ws-results { display: contents; }
+.ws-results__count { margin-top: var(--space-3); color: var(--label-tertiary); }
+
+/* ---------- cards ---------- */
+
+/* The card is now a single <a> that lays out as a 2-column grid (photo | body)
+   on desktop and stacks vertically on mobile. No nested .ws-card__inner — the
+   <a> itself is the grid container. Cleaner and avoids the aspect-ratio
+   conflicts the previous nested layout had. */
+.ws-card {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  background: var(--background-elevated);
+  border: 1px solid var(--separator);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+  transition: transform var(--dur-base) var(--ease-spring),
+              box-shadow var(--dur-base) var(--ease-snap),
+              border-color var(--dur-fast);
+}
+.ws-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-2); }
+.ws-card--highlight { border-color: var(--brand-red); box-shadow: var(--shadow-brand); }
+
+.ws-card__media {
+  position: relative;
+  background: var(--fill-tertiary);
+  aspect-ratio: 1 / 1;
+  min-height: 120px;
+}
+.ws-card__media img { width: 100%; height: 100%; object-fit: cover; }
+.ws-card__media-placeholder {
+  position: absolute; inset: 0;
+  display: grid; place-items: center;
+  color: var(--label-quaternary);
+}
+.ws-card__media-placeholder svg { width: 48px; height: 48px; }
+
+.ws-card__body {
+  padding: var(--space-3) var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+.ws-card__title { font-size: var(--fs-headline); font-weight: var(--fw-semibold); margin: 0; }
+.ws-card__meta { display: flex; gap: var(--space-2); flex-wrap: wrap; }
+.ws-card__chips { display: flex; flex-wrap: wrap; gap: var(--space-1); margin-top: var(--space-1); }
+.ws-card__chips .chip { font-size: var(--fs-caption); }
+
+@media (max-width: 768px) {
+  /* Stack vertically on mobile — photo hero on top, info below. */
+  .ws-card {
+    grid-template-columns: 1fr;
+  }
+  .ws-card__media {
+    width: 100%;
+    height: 140px;
+    aspect-ratio: auto;
+    min-height: 0;
+  }
+  .ws-card__media-placeholder svg { width: 36px; height: 36px; }
+  .ws-card__body {
+    padding: var(--space-3) var(--space-4);
+    gap: var(--space-1);
+  }
+  .ws-card__chips .chip {
+    font-size: var(--fs-caption-2, 11px);
+    padding: 2px 8px;
+  }
+}
+
+/* ---------- map (desktop only) ---------- */
+.ws-results__map { display: none; }
+@media (min-width: 1024px) {
+  .ws-results__map { display: block; margin-top: var(--space-4); }
+}
+.leaflet-frame {
+  width: 100%;
+  height: 540px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--separator);
+}
+
+/* ---------- detail page (unchanged) ---------- */
+.ws-detail { display: flex; flex-direction: column; gap: var(--space-4); }
+.ws-detail__hero {
+  position: relative;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  background: var(--background-elevated);
+  border: 1px solid var(--separator);
+}
+.ws-detail__banner {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  display: block;
+}
+.ws-detail__hero-body {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-4);
+}
+.ws-detail__logo {
+  width: 80px;
+  height: 80px;
+  border-radius: var(--radius-lg);
+  object-fit: cover;
+  background: var(--fill-tertiary);
+  border: 2px solid var(--background-elevated);
+  box-shadow: var(--shadow-1);
+}
+.ws-detail__grid {
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (min-width: 768px) {
+  .ws-detail__grid { grid-template-columns: 2fr 1fr; }
+}
+.ws-detail__services { list-style: none; padding: 0; margin: var(--space-3) 0 0; display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.ws-detail__cta { background: var(--brand-red-tint); border-color: var(--brand-red-tint-strong); }
+
+.services-picker { border: 0; padding: 0; margin: var(--space-3) 0; }
+.services-picker .chip { cursor: pointer; }
+.services-picker .chip:has(input:checked) {
+  background: var(--brand-red-tint);
+  border-color: var(--brand-red);
+  color: var(--brand-red);
+}
+
+.ws-dashboard__card { display: flex; flex-direction: column; gap: var(--space-3); }
